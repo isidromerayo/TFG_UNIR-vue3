@@ -171,6 +171,41 @@ check_package "typescript"
 check_package "axios"
 check_package "vitest"
 
+# 8. Syft + Grype (SBOM CycloneDX + gate de vulnerabilidades)
+print_section "8️⃣  Syft + Grype (SBOM CycloneDX)"
+
+if [ -f .sca-tools.env ]; then
+    # shellcheck disable=SC1091
+    . ./.sca-tools.env
+fi
+
+if command -v syft &> /dev/null && command -v grype &> /dev/null; then
+    SYFT_LOCAL="$(syft version 2>/dev/null | awk '/^Version:/{print $2}')"
+    GRYPE_LOCAL="$(grype version 2>/dev/null | awk '/^Version:/{print $2}')"
+    echo "  Syft:  ${SYFT_LOCAL} (esperado ${SYFT_VERSION:-?})"
+    echo "  Grype: ${GRYPE_LOCAL} (esperado ${GRYPE_VERSION:-?})"
+    if [ "${SYFT_LOCAL}" != "${SYFT_VERSION:-$SYFT_LOCAL}" ] || [ "${GRYPE_LOCAL}" != "${GRYPE_VERSION:-$GRYPE_LOCAL}" ]; then
+        echo -e "${YELLOW}⚠️  Versiones locales distintas de .sca-tools.env${NC}"
+    fi
+
+    if syft dir:. -o cyclonedx-json --exclude './node_modules/**' -q > sbom.cdx.json 2>/dev/null; then
+        echo "  SBOM: sbom.cdx.json ($(jq -r '.components | length' sbom.cdx.json 2>/dev/null || echo '?') componentes)"
+    else
+        echo -e "${RED}❌ Syft no pudo generar el SBOM${NC}"
+        TOOLS_FAILED=$((TOOLS_FAILED + 1))
+    fi
+
+    if grype "sbom:sbom.cdx.json" --config .grype.yaml --only-fixed --fail-on high -q; then
+        echo -e "${GREEN}✅ Grype: sin CRITICAL/HIGH fijables${NC}"
+    else
+        echo -e "${RED}❌ Grype: CRITICAL/HIGH fijables detectados${NC}"
+        TOOLS_FAILED=$((TOOLS_FAILED + 1))
+        TOTAL_VULNS=$((TOTAL_VULNS + 1))
+    fi
+else
+    echo -e "${YELLOW}⚠️  syft/grype no instalados. Ver https://oss.anchore.com/docs/installation/${NC}"
+fi
+
 # Resumen final
 print_section "📊 Resumen Final"
 
@@ -190,6 +225,13 @@ if command -v osv-scanner &> /dev/null; then
 else
     echo "  • OSV Scanner: ⚠️  (not installed)"
 fi
+
+if command -v syft &> /dev/null && command -v grype &> /dev/null; then
+    echo "  • Syft + Grype: ✅"
+else
+    echo "  • Syft + Grype: ⚠️  (not installed)"
+fi
+
 
 echo ""
 echo "Resultados:"

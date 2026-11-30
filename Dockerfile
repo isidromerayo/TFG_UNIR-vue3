@@ -3,7 +3,7 @@
 # -----------------------------------------------------------------------------
 # Etapa 1: build de Vue 3 con Vite y pnpm (version fijada en package.json)
 # -----------------------------------------------------------------------------
-FROM docker.io/library/node:24-alpine AS build
+FROM docker.io/library/node:24-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5 AS build
 WORKDIR /app
 
 # corepack instala la version exacta de pnpm declarada en packageManager.
@@ -21,7 +21,7 @@ RUN pnpm run build
 # -----------------------------------------------------------------------------
 # Etapa 2: runtime estatico con nginx no privilegiado
 # -----------------------------------------------------------------------------
-FROM docker.io/nginxinc/nginx-unprivileged:1.30-alpine AS runtime
+FROM docker.io/nginxinc/nginx-unprivileged:1.30-alpine@sha256:f5116ed4606f3eb015dd4a8e28cb9b351476dc0ad4bc6e9f93b19cec130cdf03 AS runtime
 
 ARG VERSION=0.0.0
 LABEL org.opencontainers.image.title="TFG UNIR Vue 3 frontend"

@@ -88,3 +88,18 @@ updates:
 
     commit-message:
       prefix: "ci"
+
+  # Mantener actualizada la imagen base fijada en el Dockerfile
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Europe/Madrid"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "automated"
+    commit-message:
+      prefix: "ci"
