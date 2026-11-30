@@ -60,16 +60,29 @@ jobs:
       
       # 1. Auditoría de producción con pnpm (npm Advisory Database) — GATE DURO
       #    `ACCEPTED` lista paquetes sin parche upstream cuyo riesgo se documenta
-      #    en SECURITY_AUDIT_ANALYSIS.md; cualquier otra vulnerabilidad de
+      #    en docs/security/accepted-advisories.md; cualquier otra vulnerabilidad de
       #    producción hace fallar el job. Se usa el exit code de pnpm para
-      #    respetar `pnpm.auditConfig.ignoreCves`.
+      #    respetar `pnpm.auditConfig.ignoreCves`. Un fallo de la propia
+      #    auditoría (informe no parseable) falla con su propio `::error` y sin
+      #    output `vulnerabilities`, para no confundirlo con advisories reales.
       - name: pnpm audit (production gate)
         id: pnpm-audit-prod
         run: |
           echo "## pnpm audit --prod results" >> $GITHUB_STEP_SUMMARY
           ACCEPTED=""
           AUDIT_EXIT=0
-          pnpm audit --prod --json > pnpm-audit-prod.json 2>/dev/null || AUDIT_EXIT=$?
+          pnpm audit --prod --json > pnpm-audit-prod.json || AUDIT_EXIT=$?
+
+          # Un informe vacío o no parseable significa que la auditoría en sí
+          # falló (red, registro, salida inesperada), no que haya
+          # vulnerabilidades. Se marca con su propio error y sin emitir el
+          # output `vulnerabilities` para que los pasos de issue/comentario no
+          # se disparen por un fallo de infraestructura.
+          if ! jq -e '.actions' pnpm-audit-prod.json >/dev/null 2>&1; then
+            echo "pnpm audit --prod did not produce a parseable report (pnpm exit code: $AUDIT_EXIT)" >> $GITHUB_STEP_SUMMARY
+            echo "::error::pnpm audit --prod failed (exit $AUDIT_EXIT) without a parseable JSON report. The production gate cannot be evaluated; inspect the step log for the underlying cause."
+            exit 1
+          fi
 
           if [ "$AUDIT_EXIT" -ne 0 ]; then
             PROD_VULNS=$(jq -r --arg a "$ACCEPTED" '($a | split(" ")) as $acc | [.actions[]? | select(.module as $m | ($acc | index($m) | not))] | length' pnpm-audit-prod.json 2>/dev/null || echo 1)
@@ -80,7 +93,7 @@ jobs:
               echo "::error::Found $PROD_VULNS production vulnerabilities. Fix them before merging."
               exit 1
             fi
-            echo "::warning::Only accepted production advisories found ($ACCEPTED). See SECURITY_AUDIT_ANALYSIS.md."
+            echo "::warning::Only accepted production advisories found ($ACCEPTED). See docs/security/accepted-advisories.md."
           else
             echo "No production vulnerabilities found" >> $GITHUB_STEP_SUMMARY
             echo "vulnerabilities=0" >> $GITHUB_OUTPUT
@@ -94,7 +107,7 @@ jobs:
           pnpm audit --json > pnpm-audit.json || true
 
           if [ -s pnpm-audit.json ]; then
-            # Accepted dev-only packages without upstream patch (see SECURITY_AUDIT_ANALYSIS.md)
+            # Accepted dev-only packages without upstream patch (see docs/security/accepted-advisories.md)
             ACCEPTED=""
             TOTAL=$(jq -r '.metadata.vulnerabilities | add // 0' pnpm-audit.json 2>/dev/null || echo 0)
             ACCEPTED_COUNT=$(jq '[.advisories[] | select(.module_name as $m | ("'$ACCEPTED'" | split(" ") | index($m)))] | length' pnpm-audit.json 2>/dev/null || echo 0)
@@ -104,7 +117,7 @@ jobs:
             echo "Total vulnerabilities found: $TOTAL (accepted: $ACCEPTED_COUNT)" >> $GITHUB_STEP_SUMMARY
             echo "vulnerabilities=$DEV_VULNS" >> $GITHUB_OUTPUT
             if [ "$DEV_VULNS" -gt 0 ]; then
-              echo "::warning::Vulnerabilities found ($DEV_VULNS non-accepted, $TOTAL total, $ACCEPTED_COUNT accepted dev-only: $ACCEPTED). Production gate passed. See SECURITY_AUDIT_ANALYSIS.md for accepted risks."
+              echo "::warning::Vulnerabilities found ($DEV_VULNS non-accepted, $TOTAL total, $ACCEPTED_COUNT accepted dev-only: $ACCEPTED). Production gate passed. See docs/security/accepted-advisories.md for accepted risks."
             fi
           else
             echo "No vulnerabilities found" >> $GITHUB_STEP_SUMMARY
@@ -263,7 +276,7 @@ jobs:
       - name: Warn on dev vulnerabilities
         if: steps.pnpm-audit-dev.outputs.vulnerabilities != '' && steps.pnpm-audit-dev.outputs.vulnerabilities != '0'
         run: |
-          echo "::warning::Dev/toolchain vulnerabilities found (${{ steps.pnpm-audit-dev.outputs.vulnerabilities }}). Production gate passed; review accepted risks in SECURITY_AUDIT_ANALYSIS.md."
+          echo "::warning::Dev/toolchain vulnerabilities found (${{ steps.pnpm-audit-dev.outputs.vulnerabilities }}). Production gate passed; review accepted risks in docs/security/accepted-advisories.md."
 
       # 10. Advisories aceptados (sin parche upstream): falla si ya hay fix publicado
       #     Regla y registro: docs/security/accepted-advisories.md
