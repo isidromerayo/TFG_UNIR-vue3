@@ -37,7 +37,7 @@ jobs:
           format: cyclonedx-json
           output-file: ${{ github.event.repository.name }}-sbom.cdx.json
           artifact-name: ${{ github.event.repository.name }}-sbom.cdx.json
-          syft-version: ${{ env.SYFT_VERSION }}
+          syft-version: v${{ env.SYFT_VERSION }}
 
       # Gate duro: CRITICAL/HIGH con parche hacen fallar el job.
       - name: Scan SBOM with Grype
@@ -50,7 +50,7 @@ jobs:
           fail-build: true
           output-format: json
           output-file: grype-repository.json
-          grype-version: ${{ env.GRYPE_VERSION }}
+          grype-version: v${{ env.GRYPE_VERSION }}
 
       - name: Resumen de hallazgos
         if: always()
@@ -88,7 +88,7 @@ jobs:
           fail-build: true
           output-format: json
           output-file: grype-image.json
-          grype-version: ${{ env.GRYPE_VERSION }}
+          grype-version: v${{ env.GRYPE_VERSION }}
 
       - name: Resumen de hallazgos
         if: always()
@@ -130,4 +130,4 @@ jobs:
           format: cyclonedx-json
           output-file: ${{ github.event.repository.name }}-sbom.cdx.json
           artifact-name: ${{ github.event.repository.name }}-sbom.cdx.json
-          syft-version: ${{ env.SYFT_VERSION }}
+          syft-version: v${{ env.SYFT_VERSION }}
