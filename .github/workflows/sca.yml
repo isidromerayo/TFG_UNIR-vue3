@@ -1,0 +1,133 @@
+name: SCA (Syft + Grype)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  # Vigilancia diaria de la imagen ya publicada: detecta CVEs nuevos en
+  # imágenes antiguas sin reconstruirlas.
+  schedule:
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+env:
+  IMAGE: isidromerayo/frontend-vue-tfg
+  SYFT_VERSION: 1.57.2
+  GRYPE_VERSION: 0.122.1
+
+jobs:
+  repository:
+    name: SBOM + Grype (repositorio)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # Syft cataloga pnpm-lock.yaml sin necesidad de instalar dependencias.
+      - name: Generate SBOM (CycloneDX)
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+        with:
+          path: .
+          format: cyclonedx-json
+          output-file: ${{ github.event.repository.name }}-sbom.cdx.json
+          artifact-name: ${{ github.event.repository.name }}-sbom.cdx.json
+          syft-version: v${{ env.SYFT_VERSION }}
+
+      # Gate duro: CRITICAL/HIGH con parche hacen fallar el job.
+      - name: Scan SBOM with Grype
+        id: grype
+        uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
+        with:
+          sbom: ${{ github.event.repository.name }}-sbom.cdx.json
+          severity-cutoff: high
+          only-fixed: true
+          fail-build: true
+          output-format: json
+          output-file: grype-repository.json
+          grype-version: v${{ env.GRYPE_VERSION }}
+
+      - name: Resumen de hallazgos
+        if: always()
+        run: |
+          {
+            echo "## Grype — repositorio"
+            if [ -s grype-repository.json ]; then
+              jq -r '.matches[]? | "- `\(.artifact.name)@\(.artifact.version)` \(.vulnerability.severity) \(.vulnerability.id) -> \(.vulnerability.fix.versions[0] // "sin fix")"' grype-repository.json || echo "No se pudo parsear el informe."
+            else
+              echo "No se generó grype-repository.json."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload Grype report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: grype-repository
+          path: grype-repository.json
+          retention-days: 30
+          if-no-files-found: warn
+
+  published-image:
+    name: Imagen publicada
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Scan published image with Grype
+        id: grype
+        uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
+        with:
+          image: ${{ env.IMAGE }}:latest
+          severity-cutoff: high
+          only-fixed: true
+          fail-build: true
+          output-format: json
+          output-file: grype-image.json
+          grype-version: v${{ env.GRYPE_VERSION }}
+
+      - name: Resumen de hallazgos
+        if: always()
+        run: |
+          {
+            echo "## Grype — imagen publicada"
+            if [ -s grype-image.json ]; then
+              jq -r '.matches[]? | "- `\(.artifact.name)@\(.artifact.version)` \(.vulnerability.severity) \(.vulnerability.id) -> \(.vulnerability.fix.versions[0] // "sin fix")"' grype-image.json || echo "No se pudo parsear el informe."
+            else
+              echo "No se generó grype-image.json."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload Grype report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: grype-image
+          path: grype-image.json
+          retention-days: 30
+          if-no-files-found: warn
+
+  release-sbom:
+    name: SBOM del release
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # sbom-action detecta el evento release y adjunta el SBOM como asset.
+      - name: Generate and attach SBOM (CycloneDX)
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+        with:
+          path: .
+          format: cyclonedx-json
+          output-file: ${{ github.event.repository.name }}-sbom.cdx.json
+          artifact-name: ${{ github.event.repository.name }}-sbom.cdx.json
+          syft-version: v${{ env.SYFT_VERSION }}

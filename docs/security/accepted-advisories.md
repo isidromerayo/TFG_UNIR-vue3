@@ -12,6 +12,10 @@ ya tiene versión parcheada, o si ya no aplica a la versión registrada.
 **Un advisory CON parche nunca se acepta**: se corrige con un override (`pnpm-workspace.yaml` →
 `overrides`) — ver `AGENTS.md` → *pnpm & security*.
 
+**Excepciones de Grype**: los `ignore` de `.grype.yaml` también son silencios. Cada regla debe
+registrarse aquí con el mismo `vulnerability` como `id`; `./scripts/check-accepted-advisories.sh`
+falla si una regla de `.grype.yaml` no tiene entrada en el registro.
+
 ## Cómo se acepta (checklist)
 
 1. Comprobar que es *unfixable*: `first_patched_version: null` / `patched_versions: <0.0.0`, y que

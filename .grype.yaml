@@ -1,0 +1,12 @@
+# Excepciones de Grype (SCA). Formato:
+#
+#   ignore:
+#     - vulnerability: CVE-XXXX-YYYY
+#       package:
+#         name: paquete
+#       reason: motivo y alcance
+#
+# Regla: cada regla DEBE tener una entrada con el mismo `id` en
+# docs/security/accepted-advisories.md. scripts/check-accepted-advisories.sh
+# falla si falta, y sólo se admite mientras no exista parche upstream.
+ignore: []

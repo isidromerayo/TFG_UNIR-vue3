@@ -121,3 +121,11 @@ pnpm security:outdated  # pnpm outdated
   (drop the `Linter` type import and `satisfies`) in its own PR, then
   `codacy tool eslint9 --configuration-file true` and reanalyze.
 
+
+## SCA (Syft + Grype)
+
+- `./scripts/security-check.sh` ejecuta Syft y Grype además del resto de comprobaciones.
+- Workflow `sca.yml`: SBOM CycloneDX + Grype (`CRITICAL`/`HIGH` con parche bloquean) y cron diario de la imagen publicada.
+- Versiones en `.sca-tools.env`; imágenes base fijadas por digest y renovadas por Dependabot (`docker`).
+- Excepciones en `.grype.yaml`, siempre registradas en `docs/security/accepted-advisories.md`.
+- Detalle: `docs/security/sca-tooling.md`.
