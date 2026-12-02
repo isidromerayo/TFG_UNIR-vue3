@@ -18,10 +18,12 @@ permissions:
 
 env:
   IMAGE: isidromerayo/frontend-vue-tfg
-  SYFT_VERSION: 1.57.2
-  GRYPE_VERSION: 0.122.1
 
 jobs:
+  # Las versiones de Syft/Grype viven en .sca-tools.env (fuente única que
+  # comparten CI y scripts locales) y cada job las carga en $GITHUB_ENV.
+  # El job se omite en eventos release: release-sbom es quien adjunta el SBOM,
+  # y dos jobs sbom-action en el mismo release compiten por el mismo asset.
   repository:
     name: SBOM + Grype (repositorio)
     if: github.event_name != 'release'
@@ -29,6 +31,9 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Cargar versiones SCA
+        run: grep -vE "^\s*(#|$)" .sca-tools.env >> "$GITHUB_ENV"
 
       # Syft cataloga pnpm-lock.yaml sin necesidad de instalar dependencias.
       - name: Generate SBOM (CycloneDX)
@@ -79,6 +84,12 @@ jobs:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Cargar versiones SCA
+        run: grep -vE "^\s*(#|$)" .sca-tools.env >> "$GITHUB_ENV"
+
       - name: Scan published image with Grype
         id: grype
         uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
@@ -122,6 +133,9 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Cargar versiones SCA
+        run: grep -vE "^\s*(#|$)" .sca-tools.env >> "$GITHUB_ENV"
 
       # sbom-action detecta el evento release y adjunta el SBOM como asset.
       - name: Generate and attach SBOM (CycloneDX)
