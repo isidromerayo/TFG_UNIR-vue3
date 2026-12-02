@@ -24,6 +24,7 @@ env:
 jobs:
   repository:
     name: SBOM + Grype (repositorio)
+    if: github.event_name != 'release'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
