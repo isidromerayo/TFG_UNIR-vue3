@@ -186,18 +186,21 @@ jobs:
             --build-arg VERSION="${{ inputs.release_version }}" \
             -t "isidromerayo/frontend-vue-tfg:${{ inputs.release_version }}" .
 
+      # Imagen construida una sola vez con los tags finales: se escanea este
+      # mismo tag local y el push publica exactamente lo escaneado (sin rebuild).
       - name: Build image for SCA scan
         if: inputs.dry_run == false
         run: |
           docker build \
             --build-arg VERSION="${{ inputs.release_version }}" \
-            -t "local/frontend-vue-sca:${{ inputs.release_version }}" .
+            -t "isidromerayo/frontend-vue-tfg:${{ inputs.release_version }}" \
+            -t "isidromerayo/frontend-vue-tfg:latest" .
 
       - name: Scan image with Grype
         if: inputs.dry_run == false
         uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
         with:
-          image: local/frontend-vue-sca:${{ inputs.release_version }}
+          image: isidromerayo/frontend-vue-tfg:${{ inputs.release_version }}
           severity-cutoff: high
           only-fixed: true
           fail-build: true
@@ -208,10 +211,6 @@ jobs:
       - name: Publish Docker image
         if: inputs.dry_run == false
         run: |
-          docker build \
-            --build-arg VERSION="${{ inputs.release_version }}" \
-            -t "isidromerayo/frontend-vue-tfg:${{ inputs.release_version }}" \
-            -t "isidromerayo/frontend-vue-tfg:latest" .
           docker push "isidromerayo/frontend-vue-tfg:${{ inputs.release_version }}"
           docker push "isidromerayo/frontend-vue-tfg:latest"
 
