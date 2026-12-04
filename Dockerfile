@@ -23,6 +23,12 @@ RUN pnpm run build
 # -----------------------------------------------------------------------------
 FROM docker.io/nginxinc/nginx-unprivileged:1.31-alpine@sha256:b5047b9b76845eac124358373c6852377c52e4b05834a47647e955dd91cb8f1e AS runtime
 
+# El tag fijado por digest puede ser anterior a los parches de los repos Alpine
+# (OpenSSL, curl, libxml2...). apk upgrade trae esos parches en el build para que
+# el gate de Grype (HIGH/CRITICAL con parche) no falle sobre la imagen publicada.
+USER root
+RUN apk upgrade --no-cache
+
 ARG VERSION=0.0.0
 LABEL org.opencontainers.image.title="TFG UNIR Vue 3 frontend"
 LABEL org.opencontainers.image.version="${VERSION}"
