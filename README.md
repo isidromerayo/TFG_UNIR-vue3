@@ -69,7 +69,7 @@ Aplicación web frontend desarrollada en Vue 3 con Vite para un sistema de gesti
 ### Prerequisitos
 
 - Node.js 24.23.0 (LTS Krypton)
-- pnpm 10.17.1 (fijada en `packageManager`, resuelta con corepack)
+- pnpm 10.34.9 (fijada en `packageManager`, resuelta con corepack)
 
 ### Instalar pnpm
 
