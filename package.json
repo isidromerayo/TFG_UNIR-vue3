@@ -2,7 +2,7 @@
   "name": "frontend-vue",
   "version": "0.3.1",
   "private": true,
-  "packageManager": "pnpm@10.17.1",
+  "packageManager": "pnpm@10.34.9",
   "engines": {
     "node": ">=24.23.0 <25"
   },
