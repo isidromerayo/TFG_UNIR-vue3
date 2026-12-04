@@ -282,3 +282,37 @@ jobs:
       #     Regla y registro: docs/security/accepted-advisories.md
       - name: Accepted advisories recheck (unpatched only)
         run: ./scripts/check-accepted-advisories.sh
+
+  trivy-scan:
+    name: Trivy filesystem scan
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # Gate duro: CRITICAL/HIGH con parche hacen fallar el job. La versión se
+      # declara explícitamente para no heredar el default de la acción.
+      - name: Trivy filesystem scan
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: 'fs'
+          scan-ref: '.'
+          format: 'json'
+          output: 'trivy-report.json'
+          severity: 'CRITICAL,HIGH'
+          ignore-unfixed: true
+          exit-code: '1'
+          version: 'v0.77.0'
+
+      - name: Upload Trivy report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: trivy-report
+          path: trivy-report.json
+          retention-days: 30
+          if-no-files-found: warn
