@@ -68,7 +68,7 @@ Aplicación web frontend desarrollada en Vue 3 con Vite para un sistema de gesti
 
 ### Prerequisitos
 
-- Node.js 22.x o superior
+- Node.js 24.23.0 (LTS Krypton)
 - pnpm 10.17.1 (fijada en `packageManager`, resuelta con corepack)
 
 ### Instalar pnpm
@@ -310,7 +310,7 @@ pnpm build
 
 El proyecto incluye workflows de CI/CD configurados en `.github/workflows/`:
 
-Todos los workflows usan **Node.js 22.x** (vía `actions/setup-node@v7`) y `pnpm` 10.x, y fijan las actions a commits SHA completos para garantizar builds inmutables.
+Todos los workflows usan **Node.js 24.23.0** (vía `actions/setup-node@v7`) y `pnpm` 10.x, y fijan las actions a commits SHA completos para garantizar builds inmutables.
 
 #### Pipeline de Tests (tests.yml)
 
@@ -328,7 +328,7 @@ Se ejecuta automáticamente en:
 
 **Pasos**:
 1. **Checkout** - Descarga el código
-2. **Setup Node.js** - Configura Node.js 22.x
+2. **Setup Node.js** - Configura Node.js 24.23.0
 3. **Install pnpm** - Instala pnpm 10.x
 4. **Cache** - Cachea el store de pnpm
 5. **Install** - Instala dependencias con `--frozen-lockfile`
@@ -433,5 +433,5 @@ Este proyecto es parte del TFG de UNIR - Frameworks frontend JavaScript: Anális
 ---
 
 **Versión**: 0.3.1  
-**Node.js**: 22.x  
+**Node.js**: 24.23.0  
 **Package Manager**: pnpm
