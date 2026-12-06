@@ -80,6 +80,7 @@ pnpm lint && pnpm type-check && pnpm test-headless && pnpm cypress:component && 
 - CI uses **pnpm 10.x** and **Node 24.23.0**; both respect `pnpm-workspace.yaml` overrides/allowBuilds.
 - **Dependabot strips overrides from the lockfile** (known bug). Fix any Dependabot branch with `pnpm install --lockfile-only` and push.
 - `axios` version is aligned across all frontend applications — do not update it unilaterally in this repo.
+- `sweetalert2` is aligned across the three frontend applications (vue3, react, angular) with caret range (`^`) in all three `package.json` files — bump it in all three repos in the same iteration, do not update it unilaterally in this repo.
 
 ```bash
 pnpm security           # multi-tool audit script (pnpm audit, npm audit, outdated, optional snyk/osv)
