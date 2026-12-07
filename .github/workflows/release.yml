@@ -44,15 +44,19 @@ permissions:
 
 jobs:
   release:
-    name: Release v${{ inputs.release_version }}
+    name: Release
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
     steps:
       - name: Validate inputs
+        # Aikido "Template Injection in GitHub Workflows": los inputs de
+        # workflow_dispatch nunca se interpolan directos en el script; via env.
+        env:
+          RELEASE_VERSION: ${{ inputs.release_version }}
         run: |
-          if ! echo "${{ inputs.release_version }}" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
-            echo "::error::Version invalida: '${{ inputs.release_version }}' (formato esperado X.Y.Z, sin prefijo v)"
+          if ! echo "$RELEASE_VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "::error::Version invalida: '$RELEASE_VERSION' (formato esperado X.Y.Z, sin prefijo v)"
             exit 1
           fi
 
@@ -181,19 +185,23 @@ jobs:
 
       - name: Build frontend image (dry run)
         if: inputs.dry_run == true
+        env:
+          RELEASE_VERSION: ${{ inputs.release_version }}
         run: |
           docker build \
-            --build-arg VERSION="${{ inputs.release_version }}" \
-            -t "isidromerayo/frontend-vue-tfg:${{ inputs.release_version }}" .
+            --build-arg VERSION="$RELEASE_VERSION" \
+            -t "isidromerayo/frontend-vue-tfg:$RELEASE_VERSION" .
 
       # Imagen construida una sola vez con los tags finales: se escanea este
       # mismo tag local y el push publica exactamente lo escaneado (sin rebuild).
       - name: Build image for SCA scan
         if: inputs.dry_run == false
+        env:
+          RELEASE_VERSION: ${{ inputs.release_version }}
         run: |
           docker build \
-            --build-arg VERSION="${{ inputs.release_version }}" \
-            -t "isidromerayo/frontend-vue-tfg:${{ inputs.release_version }}" \
+            --build-arg VERSION="$RELEASE_VERSION" \
+            -t "isidromerayo/frontend-vue-tfg:$RELEASE_VERSION" \
             -t "isidromerayo/frontend-vue-tfg:latest" .
 
       - name: Scan image with Grype
@@ -210,16 +218,19 @@ jobs:
 
       - name: Publish Docker image
         if: inputs.dry_run == false
+        env:
+          RELEASE_VERSION: ${{ inputs.release_version }}
         run: |
-          docker push "isidromerayo/frontend-vue-tfg:${{ inputs.release_version }}"
+          docker push "isidromerayo/frontend-vue-tfg:$RELEASE_VERSION"
           docker push "isidromerayo/frontend-vue-tfg:latest"
 
       - name: Create GitHub release
         if: inputs.dry_run == false
         env:
           GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+          RELEASE_VERSION: ${{ inputs.release_version }}
         run: |
-          tag="v${{ inputs.release_version }}"
+          tag="v$RELEASE_VERSION"
           if gh release view "${tag}" >/dev/null 2>&1; then
             echo "La GitHub Release ${tag} ya existe; continuo"
           else
