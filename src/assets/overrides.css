@@ -112,3 +112,16 @@ button:focus-visible {
   outline: 2px solid var(--color-primary, #0d42ff);
   outline-offset: 2px;
 }
+
+/*--------------------------------------------------------------
+# F2.2 El vendido colorea el titulo del logo con .header .logo h1
+(main.css:302); al pasar a <span> se hereda su estilo para no
+perder contraste sobre el header.
+--------------------------------------------------------------*/
+.header .logo .logo-text {
+  font-size: 30px;
+  margin: 0;
+  font-weight: 700;
+  color: #0a0d13;
+  font-family: var(--font-primary);
+}

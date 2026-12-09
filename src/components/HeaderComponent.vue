@@ -17,7 +17,7 @@
         <i class="bi bi-list" aria-hidden="true"></i>
       </button>
       <button type="button" class="mobile-nav-toggle mobile-nav-hide" data-cy="mobile-nav-close"
-        :class="{ 'd-none': !navAbierto }" aria-controls="navbar" aria-expanded="true" aria-label="Cerrar menú"
+        :class="{ 'd-none': !navAbierto }" aria-controls="navbar" :aria-expanded="navAbierto ? 'true' : 'false'" aria-label="Cerrar menú"
         @click="toggleNav">
         <i class="bi bi-x" aria-hidden="true"></i>
       </button>
