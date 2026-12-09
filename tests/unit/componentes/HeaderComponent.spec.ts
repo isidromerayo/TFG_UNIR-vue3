@@ -1,7 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import HeaderComponent from '@/components/HeaderComponent.vue'
-import Swal from 'sweetalert2'
 import axios from 'axios'
 import { getToken, removeToken, removeUser } from '@/services/session'
 
@@ -25,13 +24,15 @@ const mockRouter = {
   push: vi.fn(),
   replace: vi.fn()
 }
+const mockRoute = { fullPath: '/home', params: {}, query: {} }
 
 vi.mock('vue-router', () => ({
   RouterLink: {
     template: '<a><slot /></a>',
     props: ['to', 'active-class']
   },
-  useRouter: () => mockRouter
+  useRouter: () => mockRouter,
+  useRoute: () => mockRoute
 }))
 
 // Mock de location
@@ -114,21 +115,93 @@ describe('HeaderComponent', () => {
 
   it('maneja el logout correctamente', async () => {
     vi.mocked(getToken).mockReturnValue('fake-token')
+    const { default: SwalMock } = (await import('sweetalert2')) as any
+    SwalMock.fire.mockImplementation((opts: any) =>
+      Promise.resolve(typeof opts === 'object' && opts.showCancelButton ? { isConfirmed: true } : undefined)
+    )
     
     wrapper = mount(HeaderComponent)
     await wrapper.vm.$nextTick()
 
-    // Simular click en desconectar
-    const logoutLink = wrapper.find('a[href="#"]')
-    await logoutLink.trigger('click')
+    // F2.9 (M7): logout es un <button>, no un enlace
+    const logoutButton = wrapper.find('button.logout-enlace')
+    expect(logoutButton.exists()).toBe(true)
+    await logoutButton.trigger('click')
 
-    // Verificar que se llamaron las funciones de logout
-    expect(removeToken).toHaveBeenCalled()
-    expect(removeUser).toHaveBeenCalled()
-    expect(Swal.fire).toHaveBeenCalledWith('Acceso', 'Cierre de sesion correcta')
-    // SPA: navega con el router, sin recarga dura via location.replace
-    expect(mockRouter.replace).toHaveBeenCalledWith('/home')
-    expect(window.location.replace).not.toHaveBeenCalled()
+    // F2.9: la confirmación precede a la limpieza de sesión
+    expect(SwalMock.fire).toHaveBeenCalledWith(expect.objectContaining({ showCancelButton: true }))
+    await vi.waitFor(() => {
+      expect(removeToken).toHaveBeenCalled()
+      expect(removeUser).toHaveBeenCalled()
+      expect(SwalMock.fire).toHaveBeenCalledWith('Acceso', 'Cierre de sesion correcta')
+      // SPA: navega con el router, sin recarga dura via location.replace
+      expect(mockRouter.replace).toHaveBeenCalledWith('/home')
+      expect(window.location.replace).not.toHaveBeenCalled()
+    })
+  })
+
+  it('cancelar la confirmación no cierra la sesión (F2.9)', async () => {
+    vi.mocked(getToken).mockReturnValue('fake-token')
+    const { default: SwalMock } = (await import('sweetalert2')) as any
+    SwalMock.fire.mockResolvedValue({ isConfirmed: false })
+
+    wrapper = mount(HeaderComponent)
+    await wrapper.vm.$nextTick()
+
+    await wrapper.find('button.logout-enlace').trigger('click')
+
+    await vi.waitFor(() => {
+      expect(removeToken).not.toHaveBeenCalled()
+      expect(mockRouter.replace).not.toHaveBeenCalled()
+    })
+  })
+
+  it('la hamburguesa es un botón que alterna aria-expanded (F2.1)', async () => {
+    vi.mocked(getToken).mockReturnValue(null)
+
+    wrapper = mount(HeaderComponent)
+    await wrapper.vm.$nextTick()
+
+    const toggle = wrapper.find('button.mobile-nav-toggle')
+    expect(toggle.exists()).toBe(true)
+    expect(toggle.attributes('aria-controls')).toBe('navbar')
+    expect(toggle.attributes('aria-expanded')).toBe('false')
+
+    await toggle.trigger('click')
+    expect(toggle.attributes('aria-expanded')).toBe('true')
+    expect(document.body.classList.contains('mobile-nav-active')).toBe(true)
+
+    await toggle.trigger('click')
+    expect(toggle.attributes('aria-expanded')).toBe('false')
+    expect(document.body.classList.contains('mobile-nav-active')).toBe(false)
+  })
+
+  it('el enlace del carrito tiene nombre accesible "Carrito" (F2.3)', async () => {
+    vi.mocked(getToken).mockReturnValue(null)
+
+    wrapper = mount(HeaderComponent)
+    await wrapper.vm.$nextTick()
+
+    const enlace = wrapper.find('[data-cy="carrito-link"]')
+    expect(enlace.exists()).toBe(true)
+    expect(enlace.text()).toContain('Carrito')
+    // el texto visible está fuera del icono y el icono oculto para AT
+    expect(enlace.find('span').text()).toBe('Carrito')
+    const icono = enlace.find('i.bi-cart4')
+    expect(icono.attributes('aria-hidden')).toBe('true')
+    expect(icono.text()).toBe('')
+    // sin la errata del title vendido
+    expect(wrapper.html()).not.toContain('carito')
+  })
+
+  it('el logo del header no es un <h1> (F2.2)', async () => {
+    vi.mocked(getToken).mockReturnValue(null)
+
+    wrapper = mount(HeaderComponent)
+    await wrapper.vm.$nextTick()
+
+    expect(wrapper.find('h1').exists()).toBe(false)
+    expect(wrapper.find('.logo-text').text()).toBe('TFG - FFJ: AEP')
   })
 
   it('muestra los elementos de navegación principales', async () => {
@@ -140,7 +213,7 @@ describe('HeaderComponent', () => {
     // Verificar elementos de navegación principales
     expect(wrapper.text()).toContain('Home')
     expect(wrapper.text()).toContain('Categorias')
-    expect(wrapper.text()).toContain('carrito')
+    expect(wrapper.text()).toContain('Carrito')
     expect(wrapper.text()).toContain('TFG - FFJ: AEP')
   })
 

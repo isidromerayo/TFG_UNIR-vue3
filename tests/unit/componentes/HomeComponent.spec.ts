@@ -51,9 +51,14 @@ describe('HomeComponent', () => {
     })
 
     expect(wrapper.find('[data-testid="slider-component"]').exists()).toBe(true)
-    expect(wrapper.find('.cursos-destacados h1').text()).toBe('Cursos destacados')
-    expect(wrapper.find('.cursos-opiniones h1').text()).toBe('Opiniones')
-    expect(wrapper.find('.cursos-actualizaciones h1').text()).toBe('Ultimas actualizaciones')
+    // F2.2: home con un único <h1> (el del hero) y secciones en <h2>
+    expect(wrapper.find('.cursos-destacados h2').text()).toBe('Cursos destacados')
+    expect(wrapper.find('.cursos-opiniones h2').text()).toBe('Opiniones')
+    expect(wrapper.find('.cursos-actualizaciones h2').text()).toBe('Ultimas actualizaciones')
+    // con el hero stubbeado, el propio Home no aporta ningún <h1> extra
+    expect(wrapper.findAll('h1').length).toBe(0)
+    // y los títulos de tarjeta ya no saltan nivel (h4 -> h3)
+    expect(wrapper.findAll('h4').length).toBe(0)
   })
 
   it('fetches and displays courses, opinions, and updates', async () => {

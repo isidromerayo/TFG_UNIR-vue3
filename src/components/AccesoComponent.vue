@@ -4,12 +4,12 @@
         <div class="col-lg-8">
             <form class="form-signin" @submit.prevent="loginUsuario">
                 <div>
-                    <label for="inputEmail" class="sr-only">Email address</label>
+                    <label for="inputEmail" class="visually-hidden">Email address</label>
                     <input type="email" id="inputEmail" name="email" v-model="formLogin.email" class="form-control"
                         placeholder="Email address" required autofocus>
                 </div>
                 <div>
-                    <label for="inputPassword" class="sr-only">Password</label>
+                    <label for="inputPassword" class="visually-hidden">Password</label>
                     <input type="password" id="inputPassword" name="password" v-model="formLogin.password"
                         class="form-control" placeholder="Password" required>
                 </div>

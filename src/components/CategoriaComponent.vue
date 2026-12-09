@@ -12,7 +12,7 @@
                 </div>
                 <div>
                     <RouterLink :to="`/curso/${curso.id}`"><span>detalle del curso</span><i
-                    class="bi bi-arrow-right"></i></RouterLink>
+                    class="bi bi-arrow-right" aria-hidden="true"></i></RouterLink>
                 </div>
             </section>
             </template>

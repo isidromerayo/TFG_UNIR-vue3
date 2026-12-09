@@ -40,7 +40,7 @@ describe('SliderComponent', () => {
   });
 
   it('renders the component with correct title and description', () => {
-    expect(wrapper.find('h2').text()).toBe('Encuentra tu curso');
+    expect(wrapper.find('h1').text()).toBe('Encuentra tu curso');
     expect(wrapper.find('p').text()).toContain('Facere distinctio molestiae');
   });
 

@@ -4,7 +4,8 @@
     <div class="container">
       <div class="row gy-4 d-flex justify-content-between">
         <div class="col-lg-6 order-2 order-lg-1 d-flex flex-column justify-content-center">
-          <h2>Encuentra tu curso</h2>
+          <!-- F2.2: titular del hero = único <h1> del home -->
+          <h1>Encuentra tu curso</h1>
           <p>Facere distinctio molestiae nisi fugit tenetur repellat non praesentium nesciunt optio quis sit odio nemo
             quisquam. eius quos reiciendis eum vel eum voluptatem eum maiores eaque id optio ullam occaecati odio est
             possimus vel reprehenderit</p>

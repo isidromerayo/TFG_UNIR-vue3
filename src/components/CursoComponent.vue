@@ -1,6 +1,7 @@
 <template>
     <div class="container pagina-datos">
-        <h1>{{ curso?.titulo || (error ? 'Curso no disponible' : 'Cargando...') }}</h1>
+        <h1>{{ curso?.titulo || (error ? 'Curso no disponible' : 'Curso') }}</h1>
+        <p v-if="cargando" role="status">Cargando…</p>
         <p v-if="error" class="sin-resultados">No se ha podido cargar el curso. <RouterLink to="/home">Volver al inicio</RouterLink></p>
         <section v-else class="detalle-curso">
             <p>{{ curso?.descripcion }}</p>
@@ -33,6 +34,7 @@ export default defineComponent({
         const curso_id = route.params['id'] as string;
         const curso = ref<Curso | null>(null);
         const error = ref(false);
+        const cargando = ref(true);
         
         const store = useAppStore()
         
@@ -47,6 +49,8 @@ export default defineComponent({
             }).catch(error_ => {
                 console.log(error_)
                 error.value = true
+            }).finally(() => {
+                cargando.value = false
             })
         }
         const mensajeOk = () => {
@@ -59,6 +63,7 @@ export default defineComponent({
         return {
             curso,
             error,
+            cargando,
             mensajeOk,
             addCursoCarritoEvent,
         }

@@ -9,6 +9,7 @@
         <h2>Cursos a comprar</h2>
         <ul>
           <li v-for="item in carrito" class="curso-carrito" :key="item.curso.id">{{ item.curso.titulo }} - {{ item.precio }} <button class="btn btn-warning borrar-curso-carrito"
+              :aria-label="`Quitar del carrito ${item.curso.titulo}`"
               @click="borrarProducto(item)">borrar</button>
           </li>
         </ul>
@@ -68,8 +69,20 @@ export default defineComponent({
         });
       }
     }
+    // F2.12 (M8): la baja del carrito se confirma antes de mutar el store.
     const borrarProducto = (item:any) => {
-      store.removeCursoCarrito(item)
+      return Swal.fire({
+        title: `¿Quitar "${item.curso.titulo}" del carrito?`,
+        showCancelButton: true,
+        confirmButtonText: 'Quitar',
+        cancelButtonText: 'Cancelar'
+      }).then((result) => {
+        if (result.isConfirmed) {
+          store.removeCursoCarrito(item)
+        }
+      }).catch((error) => {
+        console.log(error)
+      })
     }
 
     return {

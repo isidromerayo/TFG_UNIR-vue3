@@ -1,0 +1,114 @@
+/**
+ * Capa propia de overrides sobre el CSS vendido (assets/css/main.css).
+ * Política del plan WIG (docs/plans/2026-12-07): el vendido NO se edita;
+ * cada bloque documenta la regla vendida que compensa.
+ */
+
+/*--------------------------------------------------------------
+# F2.7 Skip-link: la plantilla no define ninguno. Oculto hasta
+recibir foco de teclado.
+--------------------------------------------------------------*/
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: -9999px;
+  z-index: 99999;
+  padding: 0.5em 1em;
+  background: #fff;
+  color: var(--color-primary, #0d42ff);
+  border: 2px solid var(--color-primary, #0d42ff);
+  border-radius: 0 0 4px 0;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/*--------------------------------------------------------------
+# F2.7 Compensación del .fixed-top vendido: el destino del
+skip-link (#main) no debe quedar bajo el header fijo.
+--------------------------------------------------------------*/
+#main {
+  scroll-margin-top: 90px;
+}
+
+/*--------------------------------------------------------------
+# F2.6 Submenús de escritorio alcanzables por teclado.
+Vendido (assets/css/main.css ~411/423): .navbar .dropdown:hover>ul
+y .navbar .dropdown .dropdown:hover>ul solo abren con :hover.
+--------------------------------------------------------------*/
+@media (min-width: 1280px) {
+  .navbar .dropdown:focus-within>ul {
+    opacity: 1;
+    top: 100%;
+    visibility: visible;
+  }
+
+  .navbar .dropdown .dropdown:focus-within>ul {
+    opacity: 1;
+    top: 0;
+    left: 100%;
+    visibility: visible;
+  }
+}
+
+/*--------------------------------------------------------------
+# F2.1 Toggle móvil como <button> (el vendido espera <i>): se
+anulan los estilos de formulario del UA y se conserva el
+posicionamiento vendido de .mobile-nav-toggle.
+--------------------------------------------------------------*/
+button.mobile-nav-toggle {
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  line-height: 0;
+}
+
+/*--------------------------------------------------------------
+# F2.9 Logout como <button>: hereda la tipografía y colores de
+los enlaces de menú del vendido (.navbar ul a) para no romper
+el diseño.
+--------------------------------------------------------------*/
+.navbar ul .logout-enlace {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 10px 20px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font-family: var(--font-primary);
+  font-size: 14px;
+  font-weight: 600;
+  color: #9195a0;
+  text-align: left;
+}
+
+.navbar ul .logout-enlace:hover,
+.navbar ul .logout-enlace:focus {
+  color: var(--color-primary);
+}
+
+/*--------------------------------------------------------------
+# F3.11 Anillo de foco de teclado. Vendido (~1764):
+.hero form .form-control:hover/:focus { outline: none } sin
+reemplazo; se devuelve solo para :focus-visible (no al foco de
+ratón, como pide la guía).
+--------------------------------------------------------------*/
+.hero form .form-control:focus-visible {
+  outline: 2px solid var(--color-primary, #0d42ff) !important;
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-primary, #0d42ff);
+  outline-offset: 2px;
+}
