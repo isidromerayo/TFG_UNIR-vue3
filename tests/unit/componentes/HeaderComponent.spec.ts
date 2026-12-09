@@ -22,7 +22,8 @@ vi.mock('@/services/session', () => ({
 
 // Mock de router
 const mockRouter = {
-  push: vi.fn()
+  push: vi.fn(),
+  replace: vi.fn()
 }
 
 vi.mock('vue-router', () => ({
@@ -125,7 +126,9 @@ describe('HeaderComponent', () => {
     expect(removeToken).toHaveBeenCalled()
     expect(removeUser).toHaveBeenCalled()
     expect(Swal.fire).toHaveBeenCalledWith('Acceso', 'Cierre de sesion correcta')
-    expect(window.location.replace).toHaveBeenCalledWith('/home')
+    // SPA: navega con el router, sin recarga dura via location.replace
+    expect(mockRouter.replace).toHaveBeenCalledWith('/home')
+    expect(window.location.replace).not.toHaveBeenCalled()
   })
 
   it('muestra los elementos de navegación principales', async () => {

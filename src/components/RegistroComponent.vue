@@ -98,7 +98,7 @@ export default defineComponent({
                         console.log('Response:', response);
                         Swal.fire('Alta', 'Se ha registrado su usuario correctamente, recibirá un correo para confirmar el alta');
                         borrarForm()
-                        router.push("/acceso")  
+                        void router.push("/acceso")
                     }).catch(error => {
                         console.error('Error:', error);
                         Swal.fire(

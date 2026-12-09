@@ -5,7 +5,7 @@
         <div v-if="alumno" class="datos-alumno">
             {{ alumno.nombre }} {{ alumno.apellidos }}
         </div>
-        <div class="info-valoracion">
+        <div v-if="valoracion" class="info-valoracion">
             Valoración <span class="valoracion-puntos">{{valoracion.puntuacion}}/5</span> / Fecha <span class="fecha">{{ valoracion.fecha}}</span>
         </div>
         <div v-if="valoracion" class="info-comentario">
@@ -34,9 +34,9 @@ import api from '../utils/api';
 export default defineComponent({
     name: 'ValoracionComponent',
     setup() {
-        const alumno: any = ref({})
-        const curso: any = ref({})
-        const valoracion: any = ref({})
+        const alumno: any = ref(null)
+        const curso: any = ref(null)
+        const valoracion: any = ref(null)
 
         const route:any = useRoute();
 

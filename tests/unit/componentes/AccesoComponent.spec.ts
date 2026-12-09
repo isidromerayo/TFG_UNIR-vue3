@@ -14,8 +14,9 @@ vi.mock('sweetalert2', () => ({
 
 // Mock de router
 const push = vi.fn()
+const replace = vi.fn()
 vi.mock('vue-router', () => ({
-  useRouter: () => ({ push })
+  useRouter: () => ({ push, replace })
 }))
 
 // Mock de location
@@ -50,6 +51,9 @@ describe('AccesoComponent', () => {
     await vi.waitFor(() => {
       expect(Swal.fire).toHaveBeenCalledWith('Acceso', 'Logeado correctamente')
     })
+
+    // Navegación por el router (SPA), sin recarga via location.replace
+    expect(replace).toHaveBeenCalledWith('/mis-cursos')
   })
 
   it('muestra alerta de error al fallar el login', async () => {

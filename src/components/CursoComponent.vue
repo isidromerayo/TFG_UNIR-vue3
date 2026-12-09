@@ -1,7 +1,8 @@
 <template>
     <div class="container pagina-datos">
-        <h1>{{ curso?.titulo || 'Cargando...' }}</h1>
-        <section class="detalle-curso">
+        <h1>{{ curso?.titulo || (error ? 'Curso no disponible' : 'Cargando...') }}</h1>
+        <p v-if="error" class="sin-resultados">No se ha podido cargar el curso. <RouterLink to="/home">Volver al inicio</RouterLink></p>
+        <section v-else class="detalle-curso">
             <p>{{ curso?.descripcion }}</p>
             <p class="description">Valoración: <b>{{ curso?.valoracionMedia }}/5</b></p>
             <p class="description">Precio {{ curso?.precio }} </p>
@@ -17,7 +18,7 @@
 
 <script lang="ts">
 import { ref, defineComponent, onMounted } from 'vue';
-import { useRoute } from 'vue-router';
+import { useRoute, RouterLink } from 'vue-router';
 import api from '../utils/api';
 import Swal from 'sweetalert2';
 import { useAppStore } from '../stores/app'
@@ -25,11 +26,13 @@ import type { Curso } from '../types/models'
 
 export default defineComponent({
     name: "CursoComponent",
+    components: { RouterLink },
     props: ["carrito"],
     setup() {
         const route = useRoute()
         const curso_id = route.params['id'] as string;
         const curso = ref<Curso | null>(null);
+        const error = ref(false);
         
         const store = useAppStore()
         
@@ -41,8 +44,9 @@ export default defineComponent({
         const getCursosId = (curso_id: string) => {
             api.get(`cursos/${curso_id}`).then(response => {
                 curso.value = response.data
-            }).catch(error => {
-                console.log(error)
+            }).catch(error_ => {
+                console.log(error_)
+                error.value = true
             })
         }
         const mensajeOk = () => {
@@ -54,6 +58,7 @@ export default defineComponent({
         }
         return {
             curso,
+            error,
             mensajeOk,
             addCursoCarritoEvent,
         }

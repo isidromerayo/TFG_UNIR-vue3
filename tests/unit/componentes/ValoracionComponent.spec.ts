@@ -87,4 +87,23 @@ describe('ValoracionComponent', () => {
 
     expect(consoleSpy).toHaveBeenCalledTimes(3)
   })
+
+  it('no muestra "undefined" ni la puntuación antes de resolver', () => {
+    // Promesa que nunca resuelve: render previo a los datos
+    ;(axios.get as any).mockImplementation(() => new Promise(() => {}))
+    const consoleSpy = vi.spyOn(console, 'log').mockImplementation(() => {})
+
+    wrapper = mount(ValoracionComponent, {
+      global: {
+        stubs: {
+          RouterLink: { template: '<a><slot /></a>' }
+        }
+      }
+    })
+
+    expect(wrapper.text()).not.toContain('undefined')
+    expect(wrapper.text()).not.toContain('/5')
+    expect(wrapper.find('.info-valoracion').exists()).toBe(false)
+    consoleSpy.mockRestore()
+  })
 })

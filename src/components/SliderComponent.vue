@@ -38,7 +38,7 @@ export default defineComponent({
       const router = useRouter();
 
       const buscarCursos = () => {
-        router.push("/buscar/"+search.value)
+        void router.push("/buscar/"+search.value)
       }
 
       return {

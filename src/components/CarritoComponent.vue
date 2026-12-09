@@ -49,7 +49,7 @@ export default defineComponent({
       // mano: el interceptor de @/utils/api añade Authorization automáticamente.
       if (!getToken()) {
         Swal.fire({ title: 'Debe tener iniciada sesión para comprar' })
-        router.push("/acceso");
+        void router.push("/acceso");
       }
       else {
         Swal.fire({
@@ -60,7 +60,7 @@ export default defineComponent({
           if (result.isConfirmed) {
             console.log("inicio de transacción de compra")
             store.cleanCarrito()
-            router.push("/mis-cursos");
+            void router.push("/mis-cursos");
             Swal.fire('Compra','Procesada la compra correctamente');
           }
         }).catch((error) => {

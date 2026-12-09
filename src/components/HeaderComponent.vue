@@ -50,7 +50,7 @@
 
 <script lang="ts">
 
-import { RouterLink } from 'vue-router';
+import { RouterLink, useRouter } from 'vue-router';
 import api from '../utils/api';
 import { ref, defineComponent, onMounted, onUpdated } from 'vue';
 import Swal from 'sweetalert2';
@@ -61,6 +61,7 @@ import type { Categoria } from '../types/models'
 export default defineComponent({
   name: 'HeaderComponent',
   setup() {
+    const router = useRouter()
     const categorias = ref<Array<Categoria>>([])
     const isLoggedIn = ref(false);
 
@@ -82,7 +83,7 @@ export default defineComponent({
       removeToken()
       removeUser()
       Swal.fire('Acceso', 'Cierre de sesion correcta');
-      location.replace("/home")
+      void router.replace('/home')
     }
 
     return {

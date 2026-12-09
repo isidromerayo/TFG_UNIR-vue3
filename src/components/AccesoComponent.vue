@@ -23,6 +23,7 @@
 
 <script lang="ts">
 import { defineComponent, ref } from 'vue'
+import { useRouter } from 'vue-router'
 import { setUser , setToken } from '../services/session'
 
 import api from '../utils/api';
@@ -32,6 +33,7 @@ import Swal from 'sweetalert2';
 export default defineComponent({
     name: 'AccesoComponent',
     setup() {
+        const router = useRouter()
         const formLogin = ref({ email: '', password: '' })
         const formError = ref({});
 
@@ -42,8 +44,7 @@ export default defineComponent({
                 Swal.fire('Acceso', 'Logeado correctamente');
                 setToken(response.data.token);
                 setUser(JSON.stringify(response.data));
-                //router.push('/mis-cursos')
-                location.replace('/mis-cursos')
+                void router.replace('/mis-cursos')
             }).catch(error => {
                 // 401 credenciales · 403 sin permiso · 429 con Retry-After:
                 // el backend solo devuelve el token en el cuerpo del 200,

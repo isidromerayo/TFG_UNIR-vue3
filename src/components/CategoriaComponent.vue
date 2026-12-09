@@ -17,7 +17,7 @@
             </section>
             </template>
         </div>
-        <div class="sin-resultados" v-if="cursos.length < 0">
+        <div class="sin-resultados" v-if="cursosCargados && cursos.length === 0">
             Sin cursos en esta categoría
         </div>
     </div>
@@ -40,6 +40,7 @@ export default defineComponent({
     setup() {
         const categoria = ref<Categoria>()
         const cursos = ref<Array<Curso>>([])
+        const cursosCargados = ref(false)
 
         const { params}:{params:any} = useRoute();
 
@@ -62,12 +63,15 @@ export default defineComponent({
                 cursos.value = response.data._embedded.cursos
             }).catch(error => {
                 console.log(error)
+            }).finally(() => {
+                cursosCargados.value = true
             })
         }
 
         return {
             categoria,
             cursos,
+            cursosCargados,
             getCursosCategoriaId,
             getCategoriaId
         }

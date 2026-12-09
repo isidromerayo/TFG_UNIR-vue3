@@ -23,7 +23,7 @@ describe('MisDatosComponent', () => {
     
     vi.mocked(getUser).mockReturnValue(JSON.stringify(mockUser))
     
-    wrapper = mount(MisDatosComponent)
+    wrapper = mount(MisDatosComponent, { global: { stubs: { 'router-link': { template: '<a><slot /></a>' }, RouterLink: { template: '<a><slot /></a>' } } } })
     await wrapper.vm.$nextTick()
 
     // Verificar que se muestra el título
@@ -46,7 +46,7 @@ describe('MisDatosComponent', () => {
     
     vi.mocked(getUser).mockReturnValue(JSON.stringify(mockUser))
     
-    wrapper = mount(MisDatosComponent)
+    wrapper = mount(MisDatosComponent, { global: { stubs: { 'router-link': { template: '<a><slot /></a>' }, RouterLink: { template: '<a><slot /></a>' } } } })
     await wrapper.vm.$nextTick()
 
     // Verificar que se renderizan las etiquetas aunque los datos estén vacíos
@@ -67,7 +67,7 @@ describe('MisDatosComponent', () => {
     
     vi.mocked(getUser).mockReturnValue(JSON.stringify(mockUser))
     
-    wrapper = mount(MisDatosComponent)
+    wrapper = mount(MisDatosComponent, { global: { stubs: { 'router-link': { template: '<a><slot /></a>' }, RouterLink: { template: '<a><slot /></a>' } } } })
     await wrapper.vm.$nextTick()
 
     // Verificar estructura HTML
@@ -85,7 +85,7 @@ describe('MisDatosComponent', () => {
     
     vi.mocked(getUser).mockReturnValue(JSON.stringify(mockUser))
     
-    wrapper = mount(MisDatosComponent)
+    wrapper = mount(MisDatosComponent, { global: { stubs: { 'router-link': { template: '<a><slot /></a>' }, RouterLink: { template: '<a><slot /></a>' } } } })
     await wrapper.vm.$nextTick()
 
     // Verificar que maneja correctamente caracteres especiales
@@ -93,13 +93,25 @@ describe('MisDatosComponent', () => {
     expect(wrapper.text()).toContain('maría.josé@ñoño.es')
   })
 
-  it('maneja errores en el parsing de datos de usuario', async () => {
+  it('maneja datos de usuario corruptos sin lanzar y muestra el estado sin sesión', async () => {
     // Simular JSON inválido
     vi.mocked(getUser).mockReturnValue('invalid-json')
-    
-    // El componente debería manejar el error gracefully
+
+    let wrapper: any
+    // El componente debe degradar a "sin sesión" en lugar de explotar
     expect(() => {
-      wrapper = mount(MisDatosComponent)
-    }).toThrow() // JSON.parse lanzará un error con JSON inválido
+      wrapper = mount(MisDatosComponent, { global: { stubs: { 'router-link': { template: '<a><slot /></a>' }, RouterLink: { template: '<a><slot /></a>' } } } })
+    }).not.toThrow()
+    expect(wrapper.text()).toContain('No has iniciado sesión.')
+    expect(wrapper.text()).toContain('Accede a tu cuenta para ver tus datos')
+  })
+
+  it('getUser() vacío (sin sesión) muestra enlace a /acceso', () => {
+    vi.mocked(getUser).mockReturnValue('')
+
+    const wrapper = mount(MisDatosComponent, { global: { stubs: { 'router-link': { template: '<a><slot /></a>' }, RouterLink: { template: '<a><slot /></a>' } } } })
+
+    expect(wrapper.text()).toContain('No has iniciado sesión.')
+    expect(wrapper.text()).not.toContain('Nombre y apellidos')
   })
 })
