@@ -1,7 +1,11 @@
 <template>
     <div class="container pagina-datos">
         <h1>Búsqueda de nuestros cursos: <span class="destacar-palabra">{{ query_string }}</span></h1>
-        <div v-if="!cursos || cursos.length < 1" class="sin-resultados">
+        <div v-if="cargando" role="status" class="sin-resultados">Cargando…</div>
+        <div v-else-if="error" role="status" class="sin-resultados">No se han podido completar la búsqueda.
+            <button type="button" class="btn btn-link p-0" @click="buscarCursosPorTexto(query_string)">Reintentar</button>
+        </div>
+        <div v-else-if="!cursos || cursos.length < 1" class="sin-resultados">
             No hay resultados para el texto indicado, revise o refine la palabra de búsqueda…
             <p>
                 <RouterLink to="/home">Volver al inicio</RouterLink>
@@ -34,12 +38,19 @@ export default defineComponent({
         const route = useRoute()
         const query_string:any = ref(route.params.search);
         const cursos = ref()
+        const cargando = ref(true)
+        const error = ref(false)
 
-        const buscarCursosPorTexto = (query_string: string) => {
-            api.get(`cursos/search/findByTituloContaining?titulo=${query_string}`).then(response => {
+        const buscarCursosPorTexto = (texto: string) => {
+            cargando.value = true
+            error.value = false
+            api.get(`cursos/search/findByTituloContaining?titulo=${encodeURIComponent(texto)}`).then(response => {
                 cursos.value = response.data._embedded.cursos
-            }).catch((error: unknown) => {
-                console.log(error)
+            }).catch((err: unknown) => {
+                console.log(err)
+                error.value = true
+            }).finally(() => {
+                cargando.value = false
             })
         }
         
@@ -50,7 +61,10 @@ export default defineComponent({
 
         return {
             query_string,
-            cursos
+            cursos,
+            cargando,
+            error,
+            buscarCursosPorTexto
         }
 
     }

@@ -8,7 +8,7 @@
           <h2>Cursos destacados</h2>
         </div>
         <div v-if="cargandoCursos" role="status" class="sin-resultados">Cargando…</div>
-        <div v-else-if="errorCursos" class="sin-resultados">No se han podido cargar los cursos destacados.
+        <div v-else-if="errorCursos" role="status" class="sin-resultados">No se han podido cargar los cursos destacados.
           <button type="button" class="btn btn-link p-0" @click="cargarCursos">Reintentar</button>
         </div>
         <div v-else-if="cursos.length === 0" class="sin-resultados">Sin cursos destacados por ahora.</div>
@@ -36,7 +36,7 @@
           <h2>Opiniones</h2>
         </div>
         <div v-if="cargandoOpiniones" role="status" class="sin-resultados">Cargando…</div>
-        <div v-else-if="errorOpiniones" class="sin-resultados">No se han podido cargar las opiniones.
+        <div v-else-if="errorOpiniones" role="status" class="sin-resultados">No se han podido cargar las opiniones.
           <button type="button" class="btn btn-link p-0" @click="cargarOpiniones">Reintentar</button>
         </div>
         <div v-else-if="opiniones.length === 0" class="sin-resultados">Sin opiniones por ahora.</div>
@@ -60,7 +60,7 @@
           <h2>Últimas actualizaciones</h2>
         </div>
         <div v-if="cargandoActualizaciones" role="status" class="sin-resultados">Cargando…</div>
-        <div v-else-if="errorActualizaciones" class="sin-resultados">No se han podido cargar las actualizaciones.
+        <div v-else-if="errorActualizaciones" role="status" class="sin-resultados">No se han podido cargar las actualizaciones.
           <button type="button" class="btn btn-link p-0" @click="cargarActualizaciones">Reintentar</button>
         </div>
         <div v-else-if="actualizaciones.length === 0" class="sin-resultados">Sin actualizaciones recientes.</div>

@@ -37,7 +37,6 @@ export default defineComponent({
     setup() {
         const router = useRouter()
         const formLogin = ref({ email: '', password: '' })
-        const formError = ref({});
         // F3.3: sin doble-submit durante la peticion
         const enviando = ref(false)
 
@@ -50,7 +49,7 @@ export default defineComponent({
             enviando.value = true
             api.post(`auth`, formLogin.value).then(response => {
                 enviando.value = false
-                Swal.fire('Acceso', 'Logeado correctamente');
+                Swal.fire('Acceso', 'Sesión iniciada correctamente');
                 setToken(response.data.token);
                 setUser(JSON.stringify(response.data));
                 void router.replace('/mis-cursos')
@@ -68,7 +67,6 @@ export default defineComponent({
         return {
             loginUsuario,
             formLogin,
-            formError,
             enviando
         }
     }

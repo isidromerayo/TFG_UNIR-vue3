@@ -200,3 +200,15 @@ input {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+
+/*--------------------------------------------------------------
+# F6 - Tipografías: el vendido declara --font-* con familias
+(Inter/Open Sans/Poppins) que la app nunca carga (no hay @font-face
+ni <link> de CDNs). Se redefinen en la capa propia a la pila de
+fuentes del sistema para no prometer un render que no ocurre.
+--------------------------------------------------------------*/
+:root {
+  --font-default: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  --font-primary: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-secondary: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}

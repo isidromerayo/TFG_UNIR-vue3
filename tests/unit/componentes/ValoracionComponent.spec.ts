@@ -4,7 +4,8 @@ import ValoracionComponent from '@/components/ValoracionComponent.vue'
 import axios from 'axios'
 import { useRoute } from 'vue-router'
 vi.mock('vue-router', () => ({
-  useRoute: vi.fn()
+  useRoute: vi.fn(),
+  RouterLink: { template: '<a><slot /></a>' }
 }))
 
 describe('ValoracionComponent', () => {

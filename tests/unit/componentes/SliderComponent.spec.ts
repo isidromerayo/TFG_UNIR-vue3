@@ -76,16 +76,19 @@ describe('SliderComponent', () => {
     expect(mockPush).toHaveBeenCalledWith('/buscar/Vue.js');
   });
 
-  it('navigates to search URL with empty query when search is empty', async () => {
-    // Make sure the input is empty
+  it('no navega con busqueda vacia o en espacios (F6: /buscar/ rompia la ruta)', async () => {
     const input = wrapper.find('input[type="search"]');
     await input.setValue('');
-    
-    // Trigger the form submission
-    const form = wrapper.find('form');
-    await form.trigger('submit');
-    
-    // Check that the router push was called with empty search
-    expect(mockPush).toHaveBeenCalledWith('/buscar/');
+    await wrapper.find('form').trigger('submit');
+    await input.setValue('   ');
+    await wrapper.find('form').trigger('submit');
+    expect(mockPush).not.toHaveBeenCalled();
+  });
+
+  it('codifica la consulta en la URL (F6)', async () => {
+    const input = wrapper.find('input[type="search"]');
+    await input.setValue('c++ & moldaje');
+    await wrapper.find('form').trigger('submit');
+    expect(mockPush).toHaveBeenCalledWith('/buscar/c%2B%2B%20%26%20moldaje');
   });
 });

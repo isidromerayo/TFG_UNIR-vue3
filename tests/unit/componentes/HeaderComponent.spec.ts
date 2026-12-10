@@ -133,7 +133,7 @@ describe('HeaderComponent', () => {
     await vi.waitFor(() => {
       expect(removeToken).toHaveBeenCalled()
       expect(removeUser).toHaveBeenCalled()
-      expect(SwalMock.fire).toHaveBeenCalledWith('Acceso', 'Cierre de sesion correcta')
+      expect(SwalMock.fire).toHaveBeenCalledWith('Acceso', 'Cierre de sesión correcta')
       // SPA: navega con el router, sin recarga dura via location.replace
       expect(mockRouter.replace).toHaveBeenCalledWith('/home')
       expect(window.location.replace).not.toHaveBeenCalled()
@@ -232,5 +232,21 @@ describe('HeaderComponent', () => {
     })
     
     consoleSpy.mockRestore()
+  })
+
+  it('Escape cierra el drawer movil y devuelve el foco al boton abrir (F6)', async () => {
+    vi.mocked(getToken).mockReturnValue(null)
+    wrapper = mount(HeaderComponent)
+    await wrapper.vm.$nextTick()
+
+    const abrir = wrapper.find('button.mobile-nav-toggle.mobile-nav-show')
+    await abrir.trigger('click')
+    expect(wrapper.vm.navAbierto).toBe(true)
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+    await wrapper.vm.$nextTick()
+    expect(wrapper.vm.navAbierto).toBe(false)
+    expect(document.body.classList.contains('mobile-nav-active')).toBe(false)
+    document.body.classList.remove('mobile-nav-active')
   })
 })

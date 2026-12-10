@@ -11,12 +11,12 @@
 
       <!-- F2.1 (design D2): botón accesible con el estado en el componente;
            el vendor solo aporta el posicionamiento/swap visual por clases -->
-      <button type="button" class="mobile-nav-toggle mobile-nav-show" data-cy="mobile-nav-toggle"
+      <button ref="btnAbrir" type="button" class="mobile-nav-toggle mobile-nav-show" data-cy="mobile-nav-toggle"
         :class="{ 'd-none': navAbierto }" aria-controls="navbar" :aria-expanded="navAbierto ? 'true' : 'false'"
         :aria-label="navAbierto ? 'Cerrar menú' : 'Abrir menú'" @click="toggleNav">
         <i class="bi bi-list" aria-hidden="true"></i>
       </button>
-      <button type="button" class="mobile-nav-toggle mobile-nav-hide" data-cy="mobile-nav-close"
+      <button ref="btnCerrar" type="button" class="mobile-nav-toggle mobile-nav-hide" data-cy="mobile-nav-close"
         :class="{ 'd-none': !navAbierto }" aria-controls="navbar" :aria-expanded="navAbierto ? 'true' : 'false'" aria-label="Cerrar menú"
         @click="toggleNav">
         <i class="bi bi-x" aria-hidden="true"></i>
@@ -67,7 +67,7 @@
 
 import { RouterLink, useRouter, useRoute } from 'vue-router';
 import api from '../utils/api';
-import { ref, defineComponent, onMounted, onUpdated, watch } from 'vue';
+import { ref, defineComponent, onMounted, onUpdated, onBeforeUnmount, nextTick, watch } from 'vue';
 import Swal from 'sweetalert2';
 import { removeToken, getToken, removeUser } from '../services/session'
 import type { Categoria } from '../types/models'
@@ -87,11 +87,28 @@ export default defineComponent({
     // que en SPA puede bindarse sobre este botón tras el montaje; si no llegó
     // a bindarse (mount posterior a DOMContentLoaded), el toggle propio lo
     // sustituye con las mismas clases que consume el CSS vendido.
+    const btnAbrir = ref<HTMLButtonElement | null>(null)
+    const btnCerrar = ref<HTMLButtonElement | null>(null)
+
     function toggleNav(event: MouseEvent) {
       event.preventDefault()
       event.stopImmediatePropagation()
       const activo = document.body.classList.toggle('mobile-nav-active')
       navAbierto.value = activo
+      // F6: conservar el foco en el control visible tras el swap show/hide
+      nextTick(() => {
+        const objetivo = activo ? btnCerrar.value : btnAbrir.value
+        objetivo?.focus()
+      })
+    }
+
+    // F6: el drawer móvil se cierra con Escape (convención de drawers)
+    function alTeclado(event: KeyboardEvent) {
+      if (event.key === 'Escape' && navAbierto.value) {
+        document.body.classList.remove('mobile-nav-active')
+        navAbierto.value = false
+        nextTick(() => btnAbrir.value?.focus())
+      }
     }
 
     // Al navegar, el panel móvil debe cerrarse (el vendido lo hacía solo con
@@ -104,6 +121,7 @@ export default defineComponent({
     })
 
     onMounted(() => {
+      document.addEventListener('keydown', alTeclado)
       isLoggedIn.value = (getToken()) ? true : false;
       api.get(`categorias?sort=nombre&size=5`).then(response => {
         categorias.value = response.data._embedded.categorias
@@ -112,6 +130,9 @@ export default defineComponent({
       })
 
 
+    })
+    onBeforeUnmount(() => {
+      document.removeEventListener('keydown', alTeclado)
     })
     onUpdated(() => {
       isLoggedIn.value = (getToken()) ? true : false;
@@ -131,7 +152,7 @@ export default defineComponent({
         removeToken()
         removeUser()
         isLoggedIn.value = false
-        Swal.fire('Acceso', 'Cierre de sesion correcta');
+        Swal.fire('Acceso', 'Cierre de sesión correcta');
         void router.replace('/home')
       }).catch((error) => {
         console.log(error)

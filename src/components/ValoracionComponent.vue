@@ -1,7 +1,11 @@
 <template>
     <div class="container pagina-datos">
     <h1>Opinión</h1>
-    <section class="detalle_opinion">
+    <p v-if="cargando" role="status" class="sin-resultados">Cargando…</p>
+    <p v-else-if="error" role="status" class="sin-resultados">No se ha podido cargar la opinión.
+        <RouterLink to="/home">Volver al inicio</RouterLink>
+    </p>
+    <section v-else class="detalle_opinion">
         <div v-if="alumno" class="datos-alumno">
             {{ alumno.nombre }} {{ alumno.apellidos }}
         </div>
@@ -27,22 +31,36 @@
 
 <script lang="ts">
 import { defineComponent, onMounted, ref } from 'vue'
-import { useRoute } from 'vue-router';
+import { useRoute, RouterLink } from 'vue-router';
 
 import api from '../utils/api';
 import { formatoFechaTexto } from '../utils/format'
 
 export default defineComponent({
     name: 'ValoracionComponent',
+    components: { RouterLink },
     setup() {
         const alumno: any = ref(null)
         const curso: any = ref(null)
         const valoracion: any = ref(null)
+        const cargando = ref(true)
+        const error = ref(false)
+        let pendientes = 0
+        let fallaron = 0
 
         const route:any = useRoute();
 
+        const alTerminar = () => {
+            pendientes -= 1
+            if (pendientes <= 0) {
+                cargando.value = false
+                error.value = fallaron === 3
+            }
+        }
+
         onMounted(() => {
             const id = route.params.id;
+            pendientes = 3
             getValoracionPorId(id)
             getValoracionPorIdCurso(id)
             getValoracionPorIdUsuario(id)
@@ -53,27 +71,32 @@ export default defineComponent({
                 valoracion.value = response.data
             }).catch(error => {
                 console.log(error)
-            })     
+                fallaron += 1
+            }).finally(alTerminar)     
         }
         const getValoracionPorIdCurso = (id:string) => {
             api.get(`valoraciones/${id}/curso`).then(response => {
                 curso.value = response.data
             }).catch(error => {
                 console.log(error)
-            }) 
+                fallaron += 1
+            }).finally(alTerminar) 
         }
         const getValoracionPorIdUsuario = (id:string) => {
             api.get(`valoraciones/${id}/estudiante`).then(response => {
                 alumno.value = response.data
             }).catch(error => {
                 console.log(error)
-            }) 
+                fallaron += 1
+            }).finally(alTerminar) 
         }
 
         return {
             alumno,
             valoracion,
             curso,
+            cargando,
+            error,
             formatoFechaTexto
         }
     }

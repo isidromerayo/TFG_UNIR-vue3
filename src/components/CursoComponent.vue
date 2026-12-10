@@ -2,14 +2,14 @@
     <div class="container pagina-datos">
         <h1>{{ curso?.titulo || (error ? 'Curso no disponible' : 'Curso') }}</h1>
         <p v-if="cargando" role="status">Cargando…</p>
-        <p v-if="error" class="sin-resultados">No se ha podido cargar el curso. <RouterLink to="/home">Volver al inicio</RouterLink></p>
+        <p v-else-if="error" class="sin-resultados">No se ha podido cargar el curso. <RouterLink to="/home">Volver al inicio</RouterLink></p>
         <section v-else class="detalle-curso">
             <p>{{ curso?.descripcion }}</p>
             <p class="description">Valoración: <b>{{ curso?.valoracionMedia }}/5</b></p>
             <p class="description">Precio {{ formatoMonedaTexto(curso?.precio) }}</p>
             <p class="descripcion">Creado: {{ formatoFechaTexto(curso?.fechaCreacion) }} / actualizado: {{ formatoFechaTexto(curso?.fechaActualizacion) }}</p>
             <p v-if="curso?.instructor" class="info-instructor">Instructor: {{ curso.instructor.nombre }} {{
-                curso.instructor.apellidos }} <i>"{{ curso.instructor.descripcion }}"</i></p>
+                curso.instructor.apellidos }} <i>“{{ curso.instructor.descripcion }}”</i></p>
             <p><button v-if="curso" type="button" class="btn btn-primary borrar-form" @click="addCursoCarritoEvent(curso); mensajeOk()">Comprar
                     curso</button></p>
 

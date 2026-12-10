@@ -11,6 +11,11 @@
             <p>{{ curso.descripcion }}</p>
         </div>
     </section>
+    <section v-else-if="errorCursos" role="status" class="detalle-curso card">
+        <p>No se han podido cargar tus cursos.
+            <button type="button" class="btn btn-link p-0" @click="cargarCursos">Reintentar</button>
+        </p>
+    </section>
     <section v-else-if="cursosCargados" class="detalle-curso card">
         <p>No tienes cursos matriculados.</p>
     </section>
@@ -34,6 +39,7 @@ export default defineComponent({
     setup() {
         const cursos = ref<Array<Curso>>([])
         const cursosCargados = ref(false)
+        const errorCursos = ref(false)
         const tieneSesion = ref(!!getToken())
 
         const parseUsuario = () => {
@@ -46,26 +52,33 @@ export default defineComponent({
             }
         }
 
-        onMounted(() => {
+        const cargarCursos = () => {
             if (!tieneSesion.value) return
             const usuario = parseUsuario()
             if (!usuario?.id) {
                 cursosCargados.value = true
                 return
             }
+            cursosCargados.value = false
+            errorCursos.value = false
             api.get(`usuarios/${usuario.id}/cursos`).then(response => {
                 cursos.value = response.data
             }).catch(error => {
                 console.log(error)
+                errorCursos.value = true
             }).finally(() => {
                 cursosCargados.value = true
             })
-        })
+        }
+
+        onMounted(cargarCursos)
 
         return {
             cursos,
             cursosCargados,
-            tieneSesion
+            errorCursos,
+            tieneSesion,
+            cargarCursos
         }
     }
 })

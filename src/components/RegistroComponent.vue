@@ -65,6 +65,7 @@ import { useRouter } from 'vue-router';
 
 import * as Yup from 'yup'
 import api from '../utils/api';
+import { formatError } from '../utils/api-error';
 import Swal from 'sweetalert2';
 import {
     PASSWORD_LENGTH_HINT,
@@ -97,33 +98,29 @@ export default defineComponent({
             }
             formError.value = { nombre: '', apellidos: '', email: '', password: '' };
             loading.value = true;
-            console.log('Form data:', formData.value);
             try {
                 await schemaForm.validate(formData.value, { abortEarly: false, strict: false })
                 try {
-                    console.log('Sending POST request to usuarios');
-                    api.post(`usuarios`, formData.value).then(response => {
-                        console.log('Response:', response);
+                    api.post(`usuarios`, formData.value).then(() => {
                         loading.value = false
                         Swal.fire('Alta', 'Se ha registrado su usuario correctamente, recibirá un correo para confirmar el alta');
                         borrarForm()
                         void router.push("/acceso")
                     }).catch(error => {
-                        console.error('Error:', error);
                         loading.value = false
+                        // F6: ni crash ni undefined en errores de red (formatError tolera
+                        // response/data ausentes)
                         Swal.fire(
                             'Alta de usuario',
-                            'Ha habido problemas con su registro: ' + error.response.data.message,
+                            'Ha habido problemas con su registro: ' + formatError((error as any)?.response?.data ?? error),
                             'error'
                         )
-                        console.log(error.response.data.message)
                     })
                 } catch (error) {
                     console.error('Error:', error);
                     loading.value = false
                 }
             } catch (e: any) {
-                console.dir(e)
                 loading.value = false
                 e.inner.forEach((element:{[index: string]:any}) => {
                     formError.value[element.path] = element.message

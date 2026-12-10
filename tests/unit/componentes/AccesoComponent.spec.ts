@@ -49,7 +49,7 @@ describe('AccesoComponent', () => {
 
     // Esperar a que se resuelva la promesa
     await vi.waitFor(() => {
-      expect(Swal.fire).toHaveBeenCalledWith('Acceso', 'Logeado correctamente')
+      expect(Swal.fire).toHaveBeenCalledWith('Acceso', 'Sesión iniciada correctamente')
     })
 
     // Navegación por el router (SPA), sin recarga via location.replace

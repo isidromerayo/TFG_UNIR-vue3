@@ -108,4 +108,16 @@ describe('CursoComponent', () => {
     expect(wrapper.text()).not.toContain('undefined')
     consoleSpy.mockRestore()
   })
+
+  it('no pinta el detalle con huecos mientras carga (F6)', async () => {
+    ;(axios.get as any).mockReturnValue(new Promise(() => undefined))
+    const pinia = createTestingPinia({ stubActions: false })
+    setActivePinia(pinia)
+    ;(useRoute as any).mockReturnValue({ params: { id: '1' } })
+
+    const w = mount(CursoComponent, { global: { plugins: [pinia] } })
+
+    expect(w.find('[role="status"]').text()).toBe('Cargando…')
+    expect(w.find('section.detalle-curso').exists()).toBe(false)
+  })
 })
