@@ -206,4 +206,36 @@ describe('RegistroComponent', () => {
     const errorSpans = wrapper.findAll('.error-form')
     expect(errorSpans.length).toBeGreaterThan(0)
   })
+
+  it('declara autocomplete/spellcheck, vincula errores y bloquea doble-submit (F3)', async () => {
+    const w = mount(RegistroComponent)
+    const email = w.find('#email')
+    expect(email.attributes('autocomplete')).toBe('email')
+    expect(email.attributes('spellcheck')).toBe('false')
+    expect(w.find('#nombre').attributes('autocomplete')).toBe('given-name')
+    expect(w.find('#apellidos').attributes('autocomplete')).toBe('family-name')
+    expect(w.find('#pass').attributes('autocomplete')).toBe('new-password')
+    expect(w.find('#pass').attributes('aria-describedby')).toContain('pass-error')
+
+    // submit invalido: errores inline con role=alert vinculados
+    await w.find('form').trigger('submit')
+    await vi.waitFor(() => {
+      const err = w.find('#nombre-error')
+      expect(err.exists()).toBe(true)
+      expect(err.attributes('role')).toBe('alert')
+    })
+
+    // doble-submit: segunda llamada durante la peticion no repite el POST
+    ;(axios.post as any).mockReturnValue(new Promise(() => undefined))
+    const vm = w.vm as any
+    vm.formData.nombre = 'A'
+    vm.formData.apellidos = 'B'
+    vm.formData.email = 'a@b.co'
+    vm.formData.password = 'password123'
+    vm.onRegister()
+    vm.onRegister()
+    await vi.waitFor(() => {
+      expect((axios.post as any).mock.calls.filter((c: any[]) => c[0] === 'usuarios').length).toBe(1)
+    })
+  })
 })

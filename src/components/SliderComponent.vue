@@ -10,7 +10,7 @@
             quisquam. eius quos reiciendis eum vel eum voluptatem eum maiores eaque id optio ullam occaecati odio est
             possimus vel reprehenderit</p>
           <form action="" @submit.prevent="buscarCursos" class="form-search d-flex align-items-stretch mb-3">
-            <input type="text" class="form-control" v-model="search" placeholder="nombre del curso" aria-label="buscador de cursos" />
+            <input type="text" class="form-control" v-model="search" placeholder="nombre del curso" name="q" autocomplete="off" aria-label="buscador de cursos" />
             <button type="submit" class="btn btn-primary">Buscar</button>
           </form>
           <div class="row gy-4">

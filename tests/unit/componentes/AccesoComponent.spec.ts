@@ -144,4 +144,14 @@ describe('AccesoComponent', () => {
       )
     })
   })
-}) 
+
+  it('declara autocomplete y spellcheck en los campos (F3.1/F3.2)', () => {
+    const email = wrapper.find('#inputEmail')
+    expect(email.attributes('autocomplete')).toBe('email')
+    expect(email.attributes('spellcheck')).toBe('false')
+    const pass = wrapper.find('#inputPassword')
+    expect(pass.attributes('autocomplete')).toBe('current-password')
+    // F3.7: sin autofocus (mobile)
+    expect(email.attributes('autofocus')).toBeUndefined()
+  })
+})
