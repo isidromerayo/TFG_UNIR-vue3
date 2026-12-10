@@ -17,8 +17,8 @@
             <h3>{{ curso.titulo }}</h3>
             <p class="description">{{ curso.descripcion }}</p>
             <p class="description">valoración media: <b>{{ curso.valoracionMedia }}/5</b> / actualizado: {{
-              curso.fechaActualizacion }}</p>
-              <RouterLink :to="`/curso/${curso.id}`"><span>Detalle</span><i
+              formatoFechaTexto(curso.fechaActualizacion) }}</p>
+              <RouterLink :to="`/curso/${curso.id}`"><span>Ver detalle</span><i
                     class="bi bi-arrow-right" aria-hidden="true"></i></RouterLink>
           </div>
         </div>
@@ -57,7 +57,7 @@
 
       <div class="row gy-4 cursos-actualizaciones">
         <div>
-          <h2>Ultimas actualizaciones</h2>
+          <h2>Últimas actualizaciones</h2>
         </div>
         <div v-if="cargandoActualizaciones" role="status" class="sin-resultados">Cargando…</div>
         <div v-else-if="errorActualizaciones" class="sin-resultados">No se han podido cargar las actualizaciones.
@@ -66,7 +66,7 @@
         <div v-else-if="actualizaciones.length === 0" class="sin-resultados">Sin actualizaciones recientes.</div>
         <div class="col-lg-4 col-md-6 service-item d-flex" v-for="actualizacion in actualizaciones" :key="actualizacion.id">
           <div>
-            <p class="description">actualizado: <b>{{ actualizacion.fechaActualizacion }}</b></p>
+            <p class="description">actualizado: <b>{{ formatoFechaTexto(actualizacion.fechaActualizacion) }}</b></p>
             <h3>{{ actualizacion.titulo }} </h3>
             <p class="description">{{ actualizacion.descripcion }}</p>
             <RouterLink :to="`/curso/${actualizacion.id}`"><span>Detalle</span><i
@@ -85,6 +85,7 @@
 import SliderComponent from './SliderComponent.vue'
 import { RouterLink } from 'vue-router'
 import api from '../utils/api';
+import { formatoFechaTexto } from '../utils/format'
 import type { Actualizacion, Curso } from '../types/models'
 
 export default {
@@ -110,6 +111,7 @@ export default {
     this.cargarActualizaciones()
   },
   methods: {
+    formatoFechaTexto,
     cargarCursos() {
       this.cargandoCursos = true
       this.errorCursos = false

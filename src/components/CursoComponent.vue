@@ -6,8 +6,8 @@
         <section v-else class="detalle-curso">
             <p>{{ curso?.descripcion }}</p>
             <p class="description">Valoración: <b>{{ curso?.valoracionMedia }}/5</b></p>
-            <p class="description">Precio {{ curso?.precio }} </p>
-            <p class="descripcion">Creado: {{ curso?.fechaCreacion }}/ actualizado: {{ curso?.fechaActualizacion }}</p>
+            <p class="description">Precio {{ formatoMonedaTexto(curso?.precio) }}</p>
+            <p class="descripcion">Creado: {{ formatoFechaTexto(curso?.fechaCreacion) }} / actualizado: {{ formatoFechaTexto(curso?.fechaActualizacion) }}</p>
             <p v-if="curso?.instructor" class="info-instructor">Instructor: {{ curso.instructor.nombre }} {{
                 curso.instructor.apellidos }} <i>"{{ curso.instructor.descripcion }}"</i></p>
             <p><button v-if="curso" type="button" class="btn btn-primary borrar-form" @click="addCursoCarritoEvent(curso); mensajeOk()">Comprar
@@ -20,6 +20,7 @@
 <script lang="ts">
 import { ref, defineComponent, onMounted } from 'vue';
 import { useRoute, RouterLink } from 'vue-router';
+import { formatoMonedaTexto, formatoFechaTexto } from '../utils/format'
 import api from '../utils/api';
 import Swal from 'sweetalert2';
 import { useAppStore } from '../stores/app'
@@ -64,6 +65,8 @@ export default defineComponent({
             curso,
             error,
             cargando,
+            formatoMonedaTexto,
+            formatoFechaTexto,
             mensajeOk,
             addCursoCarritoEvent,
         }

@@ -24,7 +24,7 @@
       <nav id="navbar" data-cy="navbar" class="navbar" aria-label="Navegación principal">
         <ul>
           <li><router-link to="/home" active-class="active">Home</router-link></li>
-          <li class="dropdown"><router-link to="/categorias" active-class="active"><span>Categorias</span><i
+          <li class="dropdown"><router-link to="/categorias" active-class="active"><span>Categorías</span><i
                 class="bi bi-chevron-down dropdown-indicator" aria-hidden="true"></i></router-link>
             <ul>
               <template v-for="categoria in categorias" :key="categoria.id">
@@ -32,7 +32,7 @@
                   }}</router-link>
                 </li>
               </template>
-              <li><router-link to="/categorias">...</router-link></li>
+              <li><router-link to="/categorias">Ver todas</router-link></li>
             </ul>
           </li>
           <!-- F2.3: texto accesible fuera del icono; sin title con errata -->

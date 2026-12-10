@@ -6,7 +6,7 @@
   <div class="container mt-4">
     <div class="copyright">
       &copy; Copyright <strong><span>UNIR TFG - Frameworks frontend JavaScript: Análisis y estudio
-          práctico</span></strong>. All Rights Reserved
+          práctico</span></strong>. Todos los derechos reservados
     </div>
     <div class="credits">
       <!-- All the links in the footer should remain intact. -->

@@ -212,7 +212,7 @@ describe('HeaderComponent', () => {
 
     // Verificar elementos de navegación principales
     expect(wrapper.text()).toContain('Home')
-    expect(wrapper.text()).toContain('Categorias')
+    expect(wrapper.text()).toContain('Categorías')
     expect(wrapper.text()).toContain('Carrito')
     expect(wrapper.text()).toContain('TFG - FFJ: AEP')
   })

@@ -1,6 +1,6 @@
 <template>
   <div class="container pagina-datos">
-    <h1>Categorias de nuestros cursos</h1>
+    <h1>Categorías de nuestros cursos</h1>
     <div v-if="cargando" role="status" class="sin-resultados">Cargando…</div>
     <div v-else-if="error" class="sin-resultados">No se han podido cargar las categorías.
       <button type="button" class="btn btn-link p-0" @click="getCategoriasOrdenadasNombre">Reintentar</button>
@@ -12,7 +12,7 @@
       </div>
       <div>
         {{ categoria.descripcion }}
-        <RouterLink :to="`/categoria/${categoria.id}`"><span>ver cursos</span><i class="bi bi-arrow-right"
+        <RouterLink :to="`/categoria/${categoria.id}`"><span>Ver cursos</span><i class="bi bi-arrow-right"
             aria-hidden="true"></i>
         </RouterLink>
       </div>

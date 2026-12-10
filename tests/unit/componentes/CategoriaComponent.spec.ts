@@ -39,9 +39,10 @@ describe('CategoriaComponent', () => {
     await wrapper.vm.$nextTick()
     await wrapper.vm.$nextTick()
 
-    expect(wrapper.text()).toContain('Categoria Web')
+    expect(wrapper.text()).toContain('Categoría Web')
     expect(wrapper.text()).toContain('Vue 3')
     expect(wrapper.text()).toContain('Valoración media: 5')
+    expect(wrapper.text().replace(/[\u00A0\u202F]/g, ' ')).toContain('precio: 50,00 €')
   })
 
   it('handles API errors', async () => {

@@ -1,6 +1,6 @@
 <template>
     <div class="container pagina-datos">
-        <h1>Categoria <span class="destacar-palabra">{{ categoria?.nombre }}</span>, sus cursos...</h1>
+        <h1>Categoría <span class="destacar-palabra">{{ categoria?.nombre }}</span>, sus cursos…</h1>
         <div>
             <template  v-for="curso in cursos" :key="curso.id">
             <section class="listado-categorias">
@@ -8,10 +8,10 @@
                     <h2>{{ curso.titulo }}</h2>
                 </div>
                 <div>
-                    Valoración media: {{ curso.valoracionMedia }} / precio: {{ curso.precio }}
+                    Valoración media: {{ curso.valoracionMedia }} / precio: {{ formatoMonedaTexto(curso.precio) }}
                 </div>
                 <div>
-                    <RouterLink :to="`/curso/${curso.id}`"><span>detalle del curso</span><i
+                    <RouterLink :to="`/curso/${curso.id}`"><span>Detalle del curso</span><i
                     class="bi bi-arrow-right" aria-hidden="true"></i></RouterLink>
                 </div>
             </section>
@@ -27,6 +27,7 @@
 import { defineComponent,ref,onMounted } from 'vue';
 import api from '../utils/api';
 import { useRoute } from 'vue-router';
+import { formatoMonedaTexto } from '../utils/format'
 import type { Curso, Categoria } from '../types/models'
 
 export default defineComponent({
@@ -72,6 +73,7 @@ export default defineComponent({
             categoria,
             cursos,
             cursosCargados,
+            formatoMonedaTexto,
             getCursosCategoriaId,
             getCategoriaId
         }

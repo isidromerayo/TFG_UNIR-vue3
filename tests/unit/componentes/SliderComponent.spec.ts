@@ -41,11 +41,11 @@ describe('SliderComponent', () => {
 
   it('renders the component with correct title and description', () => {
     expect(wrapper.find('h1').text()).toBe('Encuentra tu curso');
-    expect(wrapper.find('p').text()).toContain('Facere distinctio molestiae');
+    expect(wrapper.find('p').text()).toContain('Compara valoraciones, precios y contenidos');
   });
 
   it('has a search input and button', () => {
-    const input = wrapper.find('input[type="text"]');
+    const input = wrapper.find('input[type="search"]');
     const button = wrapper.find('button[type="submit"]');
     
     expect(input.exists()).toBe(true);
@@ -54,7 +54,7 @@ describe('SliderComponent', () => {
   });
 
   it('updates search data when typing in the input', async () => {
-    const input = wrapper.find('input[type="text"]');
+    const input = wrapper.find('input[type="search"]');
     await input.setValue('Angular');
     await nextTick();
     
@@ -63,7 +63,7 @@ describe('SliderComponent', () => {
   });
 
   it('navigates to search URL when form is submitted with search term', async () => {
-    const input = wrapper.find('input[type="text"]');
+    const input = wrapper.find('input[type="search"]');
     const form = wrapper.find('form');
     
     // Set the input value directly in the input element
@@ -78,7 +78,7 @@ describe('SliderComponent', () => {
 
   it('navigates to search URL with empty query when search is empty', async () => {
     // Make sure the input is empty
-    const input = wrapper.find('input[type="text"]');
+    const input = wrapper.find('input[type="search"]');
     await input.setValue('');
     
     // Trigger the form submission

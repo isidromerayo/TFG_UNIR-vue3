@@ -6,7 +6,7 @@
             {{ alumno.nombre }} {{ alumno.apellidos }}
         </div>
         <div v-if="valoracion" class="info-valoracion">
-            Valoración <span class="valoracion-puntos">{{valoracion.puntuacion}}/5</span> / Fecha <span class="fecha">{{ valoracion.fecha}}</span>
+            Valoración <span class="valoracion-puntos">{{valoracion.puntuacion}}/5</span> / Fecha <span class="fecha">{{ formatoFechaTexto(valoracion.fecha) }}</span>
         </div>
         <div v-if="valoracion" class="info-comentario">
             {{ valoracion.comentario }}
@@ -15,7 +15,7 @@
             Curso de <RouterLink :to="`/curso/${curso.id}`" class="">
                 <span class="">{{ curso.titulo }}</span>
             </RouterLink> actualizado 
-            <span class="">{{ curso.fechaActualizacion}}</span> 
+            <span class="">{{ formatoFechaTexto(curso.fechaActualizacion) }}</span> 
             valoración media <span class="destacar-info">{{ curso.valoracionMedia }}</span>, 
             profesor/a <span v-if="curso.instructor">
                 {{ curso.instructor.nombre + ' ' +  curso.instructor.apellidos  }}</span>
@@ -30,6 +30,7 @@ import { defineComponent, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router';
 
 import api from '../utils/api';
+import { formatoFechaTexto } from '../utils/format'
 
 export default defineComponent({
     name: 'ValoracionComponent',
@@ -72,7 +73,8 @@ export default defineComponent({
         return {
             alumno,
             valoracion,
-            curso
+            curso,
+            formatoFechaTexto
         }
     }
 })

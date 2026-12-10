@@ -27,7 +27,7 @@ describe('CategoriasComponent', () => {
     await new Promise(resolve => setTimeout(resolve, 0))
     await wrapper.vm.$nextTick()
 
-    expect(wrapper.find('h1').text()).toBe('Categorias de nuestros cursos')
+    expect(wrapper.find('h1').text()).toBe('Categorías de nuestros cursos')
     const categoryItems = wrapper.findAll('.listado-categorias')
     expect(categoryItems).toHaveLength(2)
     expect(wrapper.text()).toContain('Programación')

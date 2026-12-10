@@ -6,11 +6,10 @@
         <div class="col-lg-6 order-2 order-lg-1 d-flex flex-column justify-content-center">
           <!-- F2.2: titular del hero = único <h1> del home -->
           <h1>Encuentra tu curso</h1>
-          <p>Facere distinctio molestiae nisi fugit tenetur repellat non praesentium nesciunt optio quis sit odio nemo
-            quisquam. eius quos reiciendis eum vel eum voluptatem eum maiores eaque id optio ullam occaecati odio est
-            possimus vel reprehenderit</p>
+          <p>Compara valoraciones, precios y contenidos de los cursos y encuentra el que mejor encaja con
+            lo que buscas.</p>
           <form action="" @submit.prevent="buscarCursos" class="form-search d-flex align-items-stretch mb-3">
-            <input type="text" class="form-control" v-model="search" placeholder="nombre del curso" name="q" autocomplete="off" aria-label="buscador de cursos" />
+            <input type="search" class="form-control" v-model="search" placeholder="nombre del curso" name="q" autocomplete="off" aria-label="buscador de cursos" />
             <button type="submit" class="btn btn-primary">Buscar</button>
           </form>
           <div class="row gy-4">

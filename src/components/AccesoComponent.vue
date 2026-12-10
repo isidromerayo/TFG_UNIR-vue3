@@ -4,18 +4,18 @@
         <div class="col-lg-8">
             <form class="form-signin" @submit.prevent="loginUsuario">
                 <div>
-                    <label for="inputEmail" class="visually-hidden">Email address</label>
+                    <label for="inputEmail" class="visually-hidden">Correo electrónico</label>
                     <input type="email" id="inputEmail" name="email" v-model="formLogin.email" class="form-control"
                         placeholder="ej. nombre@ejemplo.es" required spellcheck="false" autocomplete="email">
                 </div>
                 <div>
-                    <label for="inputPassword" class="visually-hidden">Password</label>
+                    <label for="inputPassword" class="visually-hidden">Contraseña</label>
                     <input type="password" id="inputPassword" name="password" v-model="formLogin.password"
                         class="form-control" required autocomplete="current-password">
                 </div>
                 <div>
                     <button class="btn btn-primary btn-login" type="submit" :disabled="enviando">
-                        <span v-if="enviando" class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>Acceso
+                        <span v-if="enviando" class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>Iniciar sesión
                     </button>
                 </div>
             </form>

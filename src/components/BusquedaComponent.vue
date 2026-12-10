@@ -2,9 +2,9 @@
     <div class="container pagina-datos">
         <h1>Búsqueda de nuestros cursos: <span class="destacar-palabra">{{ query_string }}</span></h1>
         <div v-if="!cursos || cursos.length < 1" class="sin-resultados">
-            No hay resultados para el texto indicado, revise o refine la palabra de búsqueda...
+            No hay resultados para el texto indicado, revise o refine la palabra de búsqueda…
             <p>
-                <RouterLink to="/home">volver al inicio</RouterLink>
+                <RouterLink to="/home">Volver al inicio</RouterLink>
             </p>
         </div>
         <section class="listado-categorias" v-for="curso in cursos" :key="curso.id">
@@ -14,7 +14,7 @@
             </div>
             <div>
                 {{ curso.descripcion }}
-                <RouterLink :to="`/curso/${curso.id}`" class=""><span>detalle del curso</span><i class="bi bi-arrow-right" aria-hidden="true"></i></RouterLink>
+                <RouterLink :to="`/curso/${curso.id}`" class=""><span>Detalle del curso</span><i class="bi bi-arrow-right" aria-hidden="true"></i></RouterLink>
             </div>
         </section>
 
