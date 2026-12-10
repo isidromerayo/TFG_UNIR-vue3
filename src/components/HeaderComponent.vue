@@ -3,8 +3,8 @@
     <div class="container-fluid container-xl d-flex align-items-center justify-content-between">
 
       <router-link to="/home" data-cy="logo-link" class="logo d-flex fix-home-menu align-items-center">
-        <img alt="Vue logo" src="@/assets/logo.svg" class="unir-logo" />
-        <img src="@/assets/img/Unir_2021_logo.svg" alt="Logo UNIR" class="unir-logo" />
+        <img alt="Vue logo" src="@/assets/logo.svg" class="unir-logo" width="40" height="40" />
+        <img src="@/assets/img/Unir_2021_logo.svg" alt="Logo UNIR" class="unir-logo" width="100" height="40" />
         <!-- F2.2: el logo no compite con el encabezado principal de la página -->
         <span class="logo-text">TFG - FFJ: AEP</span>
       </router-link>

@@ -131,3 +131,72 @@ perder contraste sobre el header.
 .total-carrito {
   font-variant-numeric: tabular-nums;
 }
+
+/*--------------------------------------------------------------
+# F5 (WIG) — tema, motion, tactil y UGC (capa propia)
+--------------------------------------------------------------*/
+
+/* F5.1 - Tema claro (la app no tiene toggle de tema: los estilos de
+   dark del scaffold de create-vue eran codigo muerto y se han
+   eliminado con src/assets/main.css y src/assets/base.css). */
+:root {
+  color-scheme: light;
+}
+
+/* F5.3 - prefers-reduced-motion: desactiva transiciones y animaciones
+   del vendido (preloader, keyframes del template, hover de enlaces). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* F5.4 - Tactil: sin doble-tap-zoom ni flash de toque; safe-area en
+   header/footer full-bleed. */
+button,
+a,
+input {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.header,
+.footer {
+  padding-left: max(0.75rem, env(safe-area-inset-left));
+  padding-right: max(0.75rem, env(safe-area-inset-right));
+}
+
+/* F5.4 - Scroll anidado: panel movil del navbar. */
+.navbar ul {
+  overscroll-behavior: contain;
+}
+
+/* F5.9 (M15) - UGC: titulos/descripciones largos no rompen las cards. */
+.service-item,
+.listado-categorias,
+.curso-carrito,
+.detalle_opinion {
+  min-width: 0;
+}
+
+.service-item > div {
+  min-width: 0;
+}
+
+.service-item h3,
+.listado-categorias h2,
+.curso-carrito {
+  overflow-wrap: anywhere;
+}
+
+.service-item .description {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
