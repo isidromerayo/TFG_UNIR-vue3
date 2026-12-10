@@ -8,14 +8,14 @@
                     <div class="col-md-6 form-group">
                         <label for="nombre" class="label">Nombre (*)</label>
                         <input type="text" class="form-control" id="nombre" name="nombre" v-model="formData.nombre"
-                            placeholder="indique su nombre" autocomplete="given-name" aria-describedby="nombre-error"
+                            autocomplete="given-name" aria-describedby="nombre-error"
                             :class="{ error: formError.nombre }" />
                         <span v-if="formError.nombre" id="nombre-error" role="alert" class="error-form">{{ formError.nombre }}</span>
                     </div>
                     <div class="col-md-8 form-group">
                         <label for="apellidos" class="label">Apellidos (*)</label>
                         <input type="text" class="form-control" id="apellidos" name="apellidos" v-model="formData.apellidos"
-                            placeholder="indique sus apellidos" autocomplete="family-name" aria-describedby="apellidos-error"
+                            autocomplete="family-name" aria-describedby="apellidos-error"
                             :class="{ error: formError.apellidos }" />
                             <span v-if="formError.apellidos" id="apellidos-error" role="alert" class="error-form">{{ formError.apellidos }}</span>
 
@@ -23,7 +23,7 @@
                     <div class="col-md-8 form-group">
                         <label for="email" class="label">Correo electrónico (*)</label>
                         <input type="email" class="form-control" id="email" name="email" v-model="formData.email"
-                            placeholder="indique su correo electrónico" autocomplete="email" spellcheck="false"
+                            placeholder="ej. nombre.apellido@ejemplo.es" autocomplete="email" spellcheck="false"
                             aria-describedby="email-error"
                             :class="{ error: formError.email }" />
                             <span v-if="formError.email" id="email-error" role="alert" class="error-form">{{ formError.email }}</span>
@@ -32,7 +32,7 @@
                     <div class="col-md-6 form-group">
                         <label for="pass" class="label">Contraseña (*)</label>
                         <input type="password" class="form-control" id="pass" name="pass" v-model="formData.password"
-                            placeholder="indique su contraseña" autocomplete="new-password"
+                            autocomplete="new-password"
                             aria-describedby="pass-hint pass-error"
                             :class="{ error: formError.password }" />
                             <small id="pass-hint" class="form-text text-muted">{{ passwordLengthHint }}</small>

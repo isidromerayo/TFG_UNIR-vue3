@@ -6,12 +6,12 @@
                 <div>
                     <label for="inputEmail" class="visually-hidden">Email address</label>
                     <input type="email" id="inputEmail" name="email" v-model="formLogin.email" class="form-control"
-                        placeholder="Email address" required spellcheck="false" autocomplete="email">
+                        placeholder="ej. nombre@ejemplo.es" required spellcheck="false" autocomplete="email">
                 </div>
                 <div>
                     <label for="inputPassword" class="visually-hidden">Password</label>
                     <input type="password" id="inputPassword" name="password" v-model="formLogin.password"
-                        class="form-control" placeholder="Password" required autocomplete="current-password">
+                        class="form-control" required autocomplete="current-password">
                 </div>
                 <div>
                     <button class="btn btn-primary btn-login" type="submit" :disabled="enviando">
