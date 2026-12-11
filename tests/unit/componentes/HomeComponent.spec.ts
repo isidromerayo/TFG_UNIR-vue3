@@ -56,9 +56,9 @@ describe('HomeComponent', () => {
     expect(wrapper.find('.cursos-opiniones h2').text()).toBe('Opiniones')
     expect(wrapper.find('.cursos-actualizaciones h2').text()).toBe('Últimas actualizaciones')
     // con el hero stubbeado, el propio Home no aporta ningún <h1> extra
-    expect(wrapper.findAll('h1').length).toBe(0)
+    expect(wrapper.findAll('h1')).toHaveLength(0)
     // y los títulos de tarjeta ya no saltan nivel (h4 -> h3)
-    expect(wrapper.findAll('h4').length).toBe(0)
+    expect(wrapper.findAll('h4')).toHaveLength(0)
   })
 
   it('fetches and displays courses, opinions, and updates', async () => {

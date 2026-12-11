@@ -20,10 +20,10 @@
         <div class="sin-resultados" v-if="cursosCargados && !cursosError && cursos.length === 0">
             Sin cursos en esta categoría
         </div>
-        <div class="sin-resultados" v-else-if="cursosError" role="status">
+        <output v-else-if="cursosError" class="sin-resultados status-bloque">
             No se han podido cargar los cursos de la categoría.
             <button type="button" class="btn btn-link p-0" @click="reintentarCursos">Reintentar</button>
-        </div>
+        </output>
     </div>
 </template>
 

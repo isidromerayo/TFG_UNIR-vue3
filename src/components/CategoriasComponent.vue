@@ -1,10 +1,10 @@
 <template>
   <div class="container pagina-datos">
     <h1>Categorías de nuestros cursos</h1>
-    <div v-if="cargando" role="status" class="sin-resultados">Cargando…</div>
-    <div v-else-if="error" role="status" class="sin-resultados">No se han podido cargar las categorías.
+    <output v-if="cargando" class="status-bloque sin-resultados">Cargando…</output>
+    <output v-else-if="error" class="sin-resultados status-bloque">No se han podido cargar las categorías.
       <button type="button" class="btn btn-link p-0" @click="getCategoriasOrdenadasNombre">Reintentar</button>
-    </div>
+    </output>
     <div v-else-if="categorias.length === 0" class="sin-resultados">Sin categorías por ahora.</div>
     <section class="listado-categorias" v-for="categoria in categorias" :key="categoria.id">
       <div>

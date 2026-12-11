@@ -235,7 +235,7 @@ describe('RegistroComponent', () => {
     vm.onRegister()
     vm.onRegister()
     await vi.waitFor(() => {
-      expect((axios.post as any).mock.calls.filter((c: any[]) => c[0] === 'usuarios').length).toBe(1)
+      expect((axios.post as any).mock.calls.filter((c: any[]) => c[0] === 'usuarios')).toHaveLength(1)
     })
   })
 })

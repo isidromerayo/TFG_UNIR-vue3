@@ -1,10 +1,10 @@
 <template>
     <div class="container pagina-datos">
         <h1>Búsqueda de nuestros cursos: <span class="destacar-palabra">{{ query_string }}</span></h1>
-        <div v-if="cargando" role="status" class="sin-resultados">Cargando…</div>
-        <div v-else-if="error" role="status" class="sin-resultados">No se han podido completar la búsqueda.
+        <output v-if="cargando" class="status-bloque sin-resultados">Cargando…</output>
+        <output v-else-if="error" class="sin-resultados status-bloque">No se han podido completar la búsqueda.
             <button type="button" class="btn btn-link p-0" @click="buscarCursosPorTexto(query_string)">Reintentar</button>
-        </div>
+        </output>
         <div v-else-if="!cursos || cursos.length < 1" class="sin-resultados">
             No hay resultados para el texto indicado, revise o refine la palabra de búsqueda…
             <p>

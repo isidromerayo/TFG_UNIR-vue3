@@ -68,7 +68,7 @@ describe('CategoriasComponent', () => {
       global: { stubs: { RouterLink: { template: '<a><slot /></a>' } } }
     })
 
-    const status = wrapper.find('[role="status"]')
+    const status = wrapper.find('output')
     expect(status.exists()).toBe(true)
     expect(status.text()).toBe('Cargando…')
   })

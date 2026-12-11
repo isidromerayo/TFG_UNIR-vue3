@@ -117,7 +117,7 @@ describe('CursoComponent', () => {
 
     const w = mount(CursoComponent, { global: { plugins: [pinia] } })
 
-    expect(w.find('[role="status"]').text()).toBe('Cargando…')
+    expect(w.find('output').text()).toBe('Cargando…')
     expect(w.find('section.detalle-curso').exists()).toBe(false)
   })
 })

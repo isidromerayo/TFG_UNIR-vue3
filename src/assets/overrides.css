@@ -141,6 +141,12 @@ perder contraste sobre el header.
    eliminado con src/assets/main.css y src/assets/base.css). */
 :root {
   color-scheme: light;
+
+  /* F6: el vendido declara --font-* con familias (Inter/Open Sans/Poppins)
+     que la app nunca carga; se redefinen a la pila del sistema. */
+  --font-default: system-ui, -apple-system, "Segoe UI", "Helvetica Neue", "Arial", "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  --font-primary: system-ui, -apple-system, "Segoe UI", "Arial", sans-serif;
+  --font-secondary: system-ui, -apple-system, "Segoe UI", "Arial", sans-serif;
 }
 
 /* F5.3 - prefers-reduced-motion: desactiva transiciones y animaciones
@@ -210,8 +216,9 @@ input {
 ni <link> de CDNs). Se redefinen en la capa propia a la pila de
 fuentes del sistema para no prometer un render que no ocurre.
 -------------------------------------------------------------- */
-:root {
-  --font-default: system-ui, -apple-system, "Segoe UI", "Helvetica Neue", "Arial", "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
-  --font-primary: system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-secondary: system-ui, -apple-system, "Segoe UI", sans-serif;
+
+/* output (papel status implicito) en bloque. */
+
+.status-bloque {
+  display: block;
 }

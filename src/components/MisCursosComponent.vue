@@ -11,10 +11,10 @@
             <p>{{ curso.descripcion }}</p>
         </div>
     </section>
-    <section v-else-if="errorCursos" role="status" class="detalle-curso card">
-        <p>No se han podido cargar tus cursos.
+    <section v-else-if="errorCursos" class="detalle-curso card">
+        <output class="status-bloque">No se han podido cargar tus cursos.
             <button type="button" class="btn btn-link p-0" @click="cargarCursos">Reintentar</button>
-        </p>
+        </output>
     </section>
     <section v-else-if="cursosCargados" class="detalle-curso card">
         <p>No tienes cursos matriculados.</p>

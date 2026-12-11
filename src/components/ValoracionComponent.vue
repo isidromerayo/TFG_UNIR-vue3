@@ -1,10 +1,10 @@
 <template>
     <div class="container pagina-datos">
     <h1>Opinión</h1>
-    <p v-if="cargando" role="status" class="sin-resultados">Cargando…</p>
-    <p v-else-if="error" role="status" class="sin-resultados">No se ha podido cargar la opinión.
+    <output v-if="cargando" class="status-bloque sin-resultados">Cargando…</output>
+    <output v-else-if="error" class="sin-resultados status-bloque">No se ha podido cargar la opinión.
         <RouterLink to="/home">Volver al inicio</RouterLink>
-    </p>
+    </output>
     <section v-else class="detalle_opinion ugc-bloque">
         <div v-if="alumno" class="datos-alumno">
             {{ alumno.nombre }} {{ alumno.apellidos }}

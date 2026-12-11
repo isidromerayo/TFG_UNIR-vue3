@@ -7,10 +7,10 @@
         <div>
           <h2>Cursos destacados</h2>
         </div>
-        <div v-if="cargandoCursos" role="status" class="sin-resultados">Cargando…</div>
-        <div v-else-if="errorCursos" role="status" class="sin-resultados">No se han podido cargar los cursos destacados.
+        <output v-if="cargandoCursos" class="status-bloque sin-resultados">Cargando…</output>
+        <output v-else-if="errorCursos" class="sin-resultados status-bloque">No se han podido cargar los cursos destacados.
           <button type="button" class="btn btn-link p-0" @click="cargarCursos">Reintentar</button>
-        </div>
+        </output>
         <div v-else-if="cursos.length === 0" class="sin-resultados">Sin cursos destacados por ahora.</div>
         <div class="col-lg-4 col-md-6 service-item d-flex" v-for="curso in cursos" :key="curso.id">
           <div>
@@ -35,10 +35,10 @@
         <div>
           <h2>Opiniones</h2>
         </div>
-        <div v-if="cargandoOpiniones" role="status" class="sin-resultados">Cargando…</div>
-        <div v-else-if="errorOpiniones" role="status" class="sin-resultados">No se han podido cargar las opiniones.
+        <output v-if="cargandoOpiniones" class="status-bloque sin-resultados">Cargando…</output>
+        <output v-else-if="errorOpiniones" class="sin-resultados status-bloque">No se han podido cargar las opiniones.
           <button type="button" class="btn btn-link p-0" @click="cargarOpiniones">Reintentar</button>
-        </div>
+        </output>
         <div v-else-if="opiniones.length === 0" class="sin-resultados">Sin opiniones por ahora.</div>
         <div class="col-lg-4 col-md-6 service-item d-flex" v-for="valoracion in opiniones" :key="valoracion.id">
           <div>
@@ -59,10 +59,10 @@
         <div>
           <h2>Últimas actualizaciones</h2>
         </div>
-        <div v-if="cargandoActualizaciones" role="status" class="sin-resultados">Cargando…</div>
-        <div v-else-if="errorActualizaciones" role="status" class="sin-resultados">No se han podido cargar las actualizaciones.
+        <output v-if="cargandoActualizaciones" class="status-bloque sin-resultados">Cargando…</output>
+        <output v-else-if="errorActualizaciones" class="sin-resultados status-bloque">No se han podido cargar las actualizaciones.
           <button type="button" class="btn btn-link p-0" @click="cargarActualizaciones">Reintentar</button>
-        </div>
+        </output>
         <div v-else-if="actualizaciones.length === 0" class="sin-resultados">Sin actualizaciones recientes.</div>
         <div class="col-lg-4 col-md-6 service-item d-flex" v-for="actualizacion in actualizaciones" :key="actualizacion.id">
           <div>
@@ -86,7 +86,7 @@ import SliderComponent from './SliderComponent.vue'
 import { RouterLink } from 'vue-router'
 import api from '../utils/api';
 import { formatoFechaTexto } from '../utils/format'
-import type { Actualizacion, Curso } from '../types/models'
+import type { Curso } from '../types/models'
 
 export default {
   name: "HomeComponent",

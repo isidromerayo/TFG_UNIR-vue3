@@ -65,7 +65,7 @@
 
 <script lang="ts">
 
-import { RouterLink, useRouter, useRoute } from 'vue-router';
+import { useRouter, useRoute } from 'vue-router';
 import api from '../utils/api';
 import { ref, defineComponent, onMounted, onUpdated, onBeforeUnmount, nextTick, watch } from 'vue';
 import Swal from 'sweetalert2';
