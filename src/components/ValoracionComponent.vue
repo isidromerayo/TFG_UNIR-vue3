@@ -5,7 +5,7 @@
     <p v-else-if="error" role="status" class="sin-resultados">No se ha podido cargar la opinión.
         <RouterLink to="/home">Volver al inicio</RouterLink>
     </p>
-    <section v-else class="detalle_opinion">
+    <section v-else class="detalle_opinion ugc-bloque">
         <div v-if="alumno" class="datos-alumno">
             {{ alumno.nombre }} {{ alumno.apellidos }}
         </div>
