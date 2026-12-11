@@ -4,20 +4,20 @@
  * cada bloque documenta la regla vendida que compensa.
  */
 
-/*--------------------------------------------------------------
+/* --------------------------------------------------------------
 # F2.7 Skip-link: la plantilla no define ninguno. Oculto hasta
 recibir foco de teclado.
---------------------------------------------------------------*/
+-------------------------------------------------------------- */
 .skip-link {
   position: absolute;
   top: 0;
   left: -9999px;
   z-index: 99999;
   padding: 0.5em 1em;
-  background: #fff;
-  color: var(--color-primary, #0d42ff);
-  border: 2px solid var(--color-primary, #0d42ff);
-  border-radius: 0 0 4px 0;
+  background: rgb(255 255 255);
+  color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+  border-radius: 0 0 4px;
   font-weight: 600;
 }
 
@@ -25,20 +25,20 @@ recibir foco de teclado.
   left: 0;
 }
 
-/*--------------------------------------------------------------
+/* --------------------------------------------------------------
 # F2.7 Compensación del .fixed-top vendido: el destino del
 skip-link (#main) no debe quedar bajo el header fijo.
---------------------------------------------------------------*/
+-------------------------------------------------------------- */
 #main {
   scroll-margin-top: 90px;
 }
 
-/*--------------------------------------------------------------
+/* --------------------------------------------------------------
 # F2.6 Submenús de escritorio alcanzables por teclado.
 Vendido (assets/css/main.css ~411/423): .navbar .dropdown:hover>ul
 y .navbar .dropdown .dropdown:hover>ul solo abren con :hover.
---------------------------------------------------------------*/
-@media (min-width: 1280px) {
+-------------------------------------------------------------- */
+@media (width >= 1280px) {
   .navbar .dropdown:focus-within>ul {
     opacity: 1;
     top: 100%;
@@ -53,12 +53,12 @@ y .navbar .dropdown .dropdown:hover>ul solo abren con :hover.
   }
 }
 
-/*--------------------------------------------------------------
+/* --------------------------------------------------------------
 # F2.1 Toggle móvil como <button> (el vendido espera <i>): se
 anulan los estilos de formulario del UA y se conserva el
 posicionamiento vendido de .mobile-nav-toggle.
---------------------------------------------------------------*/
-button.mobile-nav-toggle {
+-------------------------------------------------------------- */
+.mobile-nav-toggle {
   background: none;
   border: 0;
   padding: 0;
@@ -69,11 +69,11 @@ button.mobile-nav-toggle {
   line-height: 0;
 }
 
-/*--------------------------------------------------------------
+/* --------------------------------------------------------------
 # F2.9 Logout como <button>: hereda la tipografía y colores de
 los enlaces de menú del vendido (.navbar ul a) para no romper
 el diseño.
---------------------------------------------------------------*/
+-------------------------------------------------------------- */
 .navbar ul .logout-enlace {
   display: flex;
   align-items: center;
@@ -86,7 +86,7 @@ el diseño.
   font-family: var(--font-primary);
   font-size: 14px;
   font-weight: 600;
-  color: #9195a0;
+  color: rgb(145 149 160);
   text-align: left;
 }
 
@@ -95,29 +95,29 @@ el diseño.
   color: var(--color-primary);
 }
 
-/*--------------------------------------------------------------
+/* --------------------------------------------------------------
 # F3.11 Anillo de foco de teclado. Vendido (~1764):
 .hero form .form-control:hover/:focus { outline: none } sin
 reemplazo; se devuelve solo para :focus-visible (no al foco de
 ratón, como pide la guía).
---------------------------------------------------------------*/
+-------------------------------------------------------------- */
 .hero form .form-control:focus-visible {
-  outline: 2px solid var(--color-primary, #0d42ff) !important;
+  outline: 2px solid var(--color-primary);
   outline-offset: 2px;
   box-shadow: none;
 }
 
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid var(--color-primary, #0d42ff);
+  outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
 
-/*--------------------------------------------------------------
+/* --------------------------------------------------------------
 # F2.2 El vendido colorea el titulo del logo con .header .logo h1
 (main.css:302); al pasar a <span> se hereda su estilo para no
 perder contraste sobre el header.
---------------------------------------------------------------*/
+-------------------------------------------------------------- */
 .header .logo .logo-text {
   font-size: 30px;
   margin: 0;
@@ -132,9 +132,9 @@ perder contraste sobre el header.
   font-variant-numeric: tabular-nums;
 }
 
-/*--------------------------------------------------------------
+/* --------------------------------------------------------------
 # F5 (WIG) — tema, motion, tactil y UGC (capa propia)
---------------------------------------------------------------*/
+-------------------------------------------------------------- */
 
 /* F5.1 - Tema claro (la app no tiene toggle de tema: los estilos de
    dark del scaffold de create-vue eran codigo muerto y se han
@@ -145,6 +145,8 @@ perder contraste sobre el header.
 
 /* F5.3 - prefers-reduced-motion: desactiva transiciones y animaciones
    del vendido (preloader, keyframes del template, hover de enlaces). */
+/* stylelint-disable declaration-no-important -- el blanket es deliberado: gana
+   sobre los selectores del vendido sin reescribirlos (politica no-tocar-vendor) */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -155,6 +157,7 @@ perder contraste sobre el header.
     scroll-behavior: auto !important;
   }
 }
+/* stylelint-enable declaration-no-important */
 
 /* F5.4 - Tactil: sin doble-tap-zoom ni flash de toque; safe-area en
    header/footer full-bleed. */
@@ -201,14 +204,14 @@ input {
   overflow: hidden;
 }
 
-/*--------------------------------------------------------------
+/* --------------------------------------------------------------
 # F6 - Tipografías: el vendido declara --font-* con familias
 (Inter/Open Sans/Poppins) que la app nunca carga (no hay @font-face
 ni <link> de CDNs). Se redefinen en la capa propia a la pila de
 fuentes del sistema para no prometer un render que no ocurre.
---------------------------------------------------------------*/
+-------------------------------------------------------------- */
 :root {
-  --font-default: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
-  --font-primary: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-secondary: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-default: system-ui, -apple-system, "Segoe UI", "Roboto", "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  --font-primary: system-ui, -apple-system, "Segoe UI", "Roboto", sans-serif;
+  --font-secondary: system-ui, -apple-system, "Segoe UI", "Roboto", sans-serif;
 }

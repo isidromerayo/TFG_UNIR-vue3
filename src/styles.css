@@ -53,11 +53,11 @@
   padding-bottom: 0.5em;
 }
 .valoracion-puntos {
-  color: #8a6d00;
+  color: rgb(138 109 0);
   font-weight: bold;
 }
 .fecha {
-  color: #556b2f;
+  color: rgb(85 107 47);
   font-weight: bold;
   font-style: italic;
 }
@@ -90,7 +90,7 @@
 }
 
 .error-form {
-  color: #b3261e;
+  color: rgb(179 38 30);
   font-weight: bold;
 }
 .info-form {
