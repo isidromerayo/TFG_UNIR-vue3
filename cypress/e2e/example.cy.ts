@@ -3,8 +3,9 @@
 describe('My First Test', () => {
   it('visits the app root url', () => {
     cy.visit('/')
-    // The root URL redirects to /home which contains Homecoming component
-    // We check for the secondary header since it's the main content title
-    cy.contains('h1', 'Cursos destacados')
+    // The root URL redirects to /home. F2.2: the hero holds the only h1 of the
+    // page; section titles are h2 (static markup, independent of the API).
+    cy.contains('h1', 'Encuentra tu curso')
+    cy.contains('h2', 'Cursos destacados')
   })
 })

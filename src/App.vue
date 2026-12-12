@@ -5,8 +5,12 @@ import FooterComponent from './components/FooterComponent.vue'
 </script>
 
 <template>
+  <!-- F2.7: primer enfocable de la página; lleva el foco al contenido -->
+  <a class="skip-link" href="#main">Saltar al contenido</a>
   <HeaderComponent />
-  <RouterView />
+  <main id="main" tabindex="-1">
+    <RouterView />
+  </main>
   <FooterComponent />
 </template>
 

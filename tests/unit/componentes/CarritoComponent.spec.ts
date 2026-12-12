@@ -97,10 +97,31 @@ describe('CarritoComponent', () => {
     expect(wrapper.text()).toContain('No hay productos en el carrito')
   })
 
-  it('borra un producto del carrito', async () => {
+  it('no muta el store hasta confirmar la baja (F2.12)', async () => {
+    vi.mocked(Swal.fire).mockResolvedValue({ isConfirmed: true } as any)
     const item = { curso: { id: 1, titulo: 'Curso 1' }, precio: 100 }
-    await wrapper.vm.borrarProducto(item)
+
+    const promesa = wrapper.vm.borrarProducto(item)
+
+    // Antes de resolver la confirmación, el store no cambia
+    expect(store.removeCursoCarrito).not.toHaveBeenCalled()
+
+    await promesa
     expect(store.removeCursoCarrito).toHaveBeenCalledWith(item)
+  })
+
+  it('cancelar la confirmación deja el producto en el carrito (F2.12)', async () => {
+    vi.mocked(Swal.fire).mockResolvedValue({ isConfirmed: false } as any)
+    const item = { curso: { id: 1, titulo: 'Curso 1' }, precio: 100 }
+
+    await wrapper.vm.borrarProducto(item)
+
+    expect(store.removeCursoCarrito).not.toHaveBeenCalled()
+  })
+
+  it('el botón de baja anuncia qué producto quita (F2.12)', () => {
+    const boton = wrapper.find('button.borrar-curso-carrito')
+    expect(boton.attributes('aria-label')).toBe('Quitar del carrito Curso 1')
   })
 
   it('muestra el total correcto del carrito', () => {

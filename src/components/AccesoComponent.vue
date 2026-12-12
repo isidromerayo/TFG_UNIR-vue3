@@ -4,17 +4,19 @@
         <div class="col-lg-8">
             <form class="form-signin" @submit.prevent="loginUsuario">
                 <div>
-                    <label for="inputEmail" class="sr-only">Email address</label>
+                    <label for="inputEmail" class="visually-hidden">Correo electrónico</label>
                     <input type="email" id="inputEmail" name="email" v-model="formLogin.email" class="form-control"
-                        placeholder="Email address" required autofocus>
+                        placeholder="ej. nombre@ejemplo.es" required spellcheck="false" autocomplete="email">
                 </div>
                 <div>
-                    <label for="inputPassword" class="sr-only">Password</label>
+                    <label for="inputPassword" class="visually-hidden">Contraseña</label>
                     <input type="password" id="inputPassword" name="password" v-model="formLogin.password"
-                        class="form-control" placeholder="Password" required>
+                        class="form-control" required autocomplete="current-password">
                 </div>
                 <div>
-                    <button class="btn btn-primary btn-login" type="submit">Acceso</button>
+                    <button class="btn btn-primary btn-login" type="submit" :disabled="enviando">
+                        <span v-if="enviando" class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>Iniciar sesión
+                    </button>
                 </div>
             </form>
         </div>
@@ -23,6 +25,7 @@
 
 <script lang="ts">
 import { defineComponent, ref } from 'vue'
+import { useRouter } from 'vue-router'
 import { setUser , setToken } from '../services/session'
 
 import api from '../utils/api';
@@ -32,19 +35,26 @@ import Swal from 'sweetalert2';
 export default defineComponent({
     name: 'AccesoComponent',
     setup() {
+        const router = useRouter()
         const formLogin = ref({ email: '', password: '' })
-        const formError = ref({});
+        // F3.3: sin doble-submit durante la peticion
+        const enviando = ref(false)
 
         // Removed unused schemaForm assignment
 
         const loginUsuario = () => {
+            if (enviando.value) {
+                return
+            }
+            enviando.value = true
             api.post(`auth`, formLogin.value).then(response => {
-                Swal.fire('Acceso', 'Logeado correctamente');
+                enviando.value = false
+                Swal.fire('Acceso', 'Sesión iniciada correctamente');
                 setToken(response.data.token);
                 setUser(JSON.stringify(response.data));
-                //router.push('/mis-cursos')
-                location.replace('/mis-cursos')
+                void router.replace('/mis-cursos')
             }).catch(error => {
+                enviando.value = false
                 // 401 credenciales · 403 sin permiso · 429 con Retry-After:
                 // el backend solo devuelve el token en el cuerpo del 200,
                 // todos los fallos se discriman por estado HTTP aquí.
@@ -57,7 +67,7 @@ export default defineComponent({
         return {
             loginUsuario,
             formLogin,
-            formError,
+            enviando
         }
     }
 })

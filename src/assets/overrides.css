@@ -1,0 +1,224 @@
+/**
+ * Capa propia de overrides sobre el CSS vendido (assets/css/main.css).
+ * Política del plan WIG (docs/plans/2026-12-07): el vendido NO se edita;
+ * cada bloque documenta la regla vendida que compensa.
+ */
+
+/* --------------------------------------------------------------
+# F2.7 Skip-link: la plantilla no define ninguno. Oculto hasta
+recibir foco de teclado.
+-------------------------------------------------------------- */
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: -9999px;
+  z-index: 99999;
+  padding: 0.5em 1em;
+  background: rgb(255 255 255);
+  color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+  border-radius: 0 0 4px;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* --------------------------------------------------------------
+# F2.7 Compensación del .fixed-top vendido: el destino del
+skip-link (#main) no debe quedar bajo el header fijo.
+-------------------------------------------------------------- */
+#main {
+  scroll-margin-top: 90px;
+}
+
+/* --------------------------------------------------------------
+# F2.6 Submenús de escritorio alcanzables por teclado.
+Vendido (assets/css/main.css ~411/423): .navbar .dropdown:hover>ul
+y .navbar .dropdown .dropdown:hover>ul solo abren con :hover.
+-------------------------------------------------------------- */
+@media (width >= 1280px) {
+  .navbar .dropdown:focus-within>ul {
+    opacity: 1;
+    top: 100%;
+    visibility: visible;
+  }
+
+  .navbar .dropdown .dropdown:focus-within>ul {
+    opacity: 1;
+    top: 0;
+    left: 100%;
+    visibility: visible;
+  }
+}
+
+/* --------------------------------------------------------------
+# F2.1 Toggle móvil como <button> (el vendido espera <i>): se
+anulan los estilos de formulario del UA y se conserva el
+posicionamiento vendido de .mobile-nav-toggle.
+-------------------------------------------------------------- */
+.mobile-nav-toggle {
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  line-height: 0;
+}
+
+/* --------------------------------------------------------------
+# F2.9 Logout como <button>: hereda la tipografía y colores de
+los enlaces de menú del vendido (.navbar ul a) para no romper
+el diseño.
+-------------------------------------------------------------- */
+.navbar ul .logout-enlace {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 10px 20px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font-family: var(--font-primary);
+  font-size: 14px;
+  font-weight: 600;
+  color: rgb(145 149 160);
+  text-align: left;
+}
+
+.navbar ul .logout-enlace:hover,
+.navbar ul .logout-enlace:focus {
+  color: var(--color-primary);
+}
+
+/* --------------------------------------------------------------
+# F3.11 Anillo de foco de teclado. Vendido (~1764):
+.hero form .form-control:hover/:focus { outline: none } sin
+reemplazo; se devuelve solo para :focus-visible (no al foco de
+ratón, como pide la guía).
+-------------------------------------------------------------- */
+.hero form .form-control:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------
+# F2.2 El vendido colorea el titulo del logo con .header .logo h1
+(main.css:302); al pasar a <span> se hereda su estilo para no
+perder contraste sobre el header.
+-------------------------------------------------------------- */
+.header .logo .logo-text {
+  font-size: 30px;
+  margin: 0;
+  font-weight: 700;
+  color: var(--color-default);
+  font-family: var(--font-primary);
+}
+
+/* F4 (M6): cifras tabulares en la columna de importes del carrito. */
+.curso-carrito,
+.total-carrito {
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------
+# F5 (WIG) — tema, motion, tactil y UGC (capa propia)
+-------------------------------------------------------------- */
+
+/* F5.1 - Tema claro (la app no tiene toggle de tema: los estilos de
+   dark del scaffold de create-vue eran codigo muerto y se han
+   eliminado con src/assets/main.css y src/assets/base.css). */
+:root {
+  color-scheme: light;
+
+  /* F6: el vendido declara --font-* con familias (Inter/Open Sans/Poppins)
+     que la app nunca carga; se redefinen a la pila del sistema. */
+  --font-default: system-ui, -apple-system, "Segoe UI", "Helvetica Neue", "Arial", "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  --font-primary: system-ui, -apple-system, "Segoe UI", "Arial", sans-serif;
+  --font-secondary: system-ui, -apple-system, "Segoe UI", "Arial", sans-serif;
+}
+
+/* F5.3 - prefers-reduced-motion: desactiva transiciones y animaciones
+   del vendido (preloader, keyframes del template, hover de enlaces). */
+/* stylelint-disable declaration-no-important -- el blanket es deliberado: gana
+   sobre los selectores del vendido sin reescribirlos (politica no-tocar-vendor) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* stylelint-enable declaration-no-important */
+
+/* F5.4 - Tactil: sin doble-tap-zoom ni flash de toque; safe-area en
+   header/footer full-bleed. */
+button,
+a,
+input {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.header,
+.footer {
+  padding-left: max(0.75rem, env(safe-area-inset-left));
+  padding-right: max(0.75rem, env(safe-area-inset-right));
+}
+
+/* F5.4 - Scroll anidado: panel movil del navbar. */
+.navbar ul {
+  overscroll-behavior: contain;
+}
+
+/* F5.9 (M15) - UGC: titulos/descripciones largos no rompen las cards. */
+.service-item,
+.listado-categorias,
+.curso-carrito,
+.ugc-bloque {
+  min-width: 0;
+}
+
+.service-item > div {
+  min-width: 0;
+}
+
+.service-item h3,
+.listado-categorias h2,
+.curso-carrito {
+  overflow-wrap: anywhere;
+}
+
+.service-item .description {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* --------------------------------------------------------------
+# F6 - Tipografías: el vendido declara --font-* con familias
+(Inter/Open Sans/Poppins) que la app nunca carga (no hay @font-face
+ni <link> de CDNs). Se redefinen en la capa propia a la pila de
+fuentes del sistema para no prometer un render que no ocurre.
+-------------------------------------------------------------- */
+
+/* output (papel status implicito) en bloque. */
+
+.status-bloque {
+  display: block;
+}

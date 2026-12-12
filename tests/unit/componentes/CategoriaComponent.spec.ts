@@ -39,9 +39,10 @@ describe('CategoriaComponent', () => {
     await wrapper.vm.$nextTick()
     await wrapper.vm.$nextTick()
 
-    expect(wrapper.text()).toContain('Categoria Web')
+    expect(wrapper.text()).toContain('Categoría Web')
     expect(wrapper.text()).toContain('Vue 3')
     expect(wrapper.text()).toContain('Valoración media: 5')
+    expect(wrapper.text().replace(/[\u00A0\u202F]/g, ' ')).toContain('precio: 50,00 €')
   })
 
   it('handles API errors', async () => {
@@ -56,5 +57,32 @@ describe('CategoriaComponent', () => {
 
     await new Promise(resolve => setTimeout(resolve, 0))
     expect(consoleSpy).toHaveBeenCalled()
+  })
+
+  it('muestra el estado vacío cuando la categoría no tiene cursos', async () => {
+    ;(axios.get as any).mockImplementation((url: string) => {
+      if (url.endsWith('categorias/1')) return Promise.resolve({ data: mockCategoria })
+      if (url.endsWith('cursos')) return Promise.resolve({ data: { _embedded: { cursos: [] } } })
+      return Promise.reject(new Error('Not found'))
+    })
+
+    const wrapper = mount(CategoriaComponent, {
+      global: { stubs: { RouterLink: { template: '<a><slot /></a>' } } }
+    })
+
+    await vi.waitFor(() => {
+      expect(wrapper.text()).toContain('Sin cursos en esta categoría')
+    })
+  })
+
+  it('no muestra el estado vacío cuando hay cursos', async () => {
+    const wrapper = mount(CategoriaComponent, {
+      global: { stubs: { RouterLink: { template: '<a><slot /></a>' } } }
+    })
+
+    await vi.waitFor(() => {
+      expect(wrapper.text()).toContain('Vue 3')
+    })
+    expect(wrapper.text()).not.toContain('Sin cursos en esta categoría')
   })
 })

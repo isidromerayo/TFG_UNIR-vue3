@@ -11,7 +11,8 @@ vi.mock('sweetalert2', () => ({
   default: { fire: vi.fn() }
 }))
 vi.mock('vue-router', () => ({
-  useRoute: vi.fn()
+  useRoute: vi.fn(),
+  RouterLink: { template: '<a><slot /></a>' }
 }))
 
 describe('CursoComponent', () => {
@@ -90,5 +91,33 @@ describe('CursoComponent', () => {
     })
 
     expect(Swal.fire).toHaveBeenCalledWith({ title: 'Curso añadido al carrito' })
+  })
+
+  it('muestra estado de error y no queda en "Cargando" si el fetch falla', async () => {
+    const consoleSpy = vi.spyOn(console, 'log').mockImplementation(() => {})
+    ;(axios.get as any).mockRejectedValue(new Error('fallo de red'))
+    const pinia = createTestingPinia({ stubActions: false })
+    setActivePinia(pinia)
+
+    wrapper = mount(CursoComponent, { global: { plugins: [pinia] } })
+
+    await vi.waitFor(() => {
+      expect(wrapper.text()).toContain('No se ha podido cargar el curso.')
+    })
+    expect(wrapper.text()).not.toContain('Cargando')
+    expect(wrapper.text()).not.toContain('undefined')
+    consoleSpy.mockRestore()
+  })
+
+  it('no pinta el detalle con huecos mientras carga (F6)', async () => {
+    ;(axios.get as any).mockReturnValue(new Promise(() => undefined))
+    const pinia = createTestingPinia({ stubActions: false })
+    setActivePinia(pinia)
+    ;(useRoute as any).mockReturnValue({ params: { id: '1' } })
+
+    const w = mount(CursoComponent, { global: { plugins: [pinia] } })
+
+    expect(w.find('output').text()).toBe('Cargando…')
+    expect(w.find('section.detalle-curso').exists()).toBe(false)
   })
 })

@@ -1,10 +1,14 @@
 <template>
     <div class="container pagina-datos">
         <h1>Búsqueda de nuestros cursos: <span class="destacar-palabra">{{ query_string }}</span></h1>
-        <div v-if="!cursos || cursos.length < 1" class="sin-resultados">
-            No hay resultados para el texto indicado, revise o refine la palabra de búsqueda...
+        <output v-if="cargando" class="status-bloque sin-resultados">Cargando…</output>
+        <output v-else-if="error" class="sin-resultados status-bloque">No se han podido completar la búsqueda.
+            <button type="button" class="btn btn-link p-0" @click="buscarCursosPorTexto(query_string)">Reintentar</button>
+        </output>
+        <div v-else-if="!cursos || cursos.length < 1" class="sin-resultados">
+            No hay resultados para el texto indicado, revise o refine la palabra de búsqueda…
             <p>
-                <RouterLink to="/home">volver al inicio</RouterLink>
+                <RouterLink to="/home">Volver al inicio</RouterLink>
             </p>
         </div>
         <section class="listado-categorias" v-for="curso in cursos" :key="curso.id">
@@ -14,7 +18,7 @@
             </div>
             <div>
                 {{ curso.descripcion }}
-                <RouterLink :to="`/curso/${curso.id}`" class=""><span>detalle del curso</span><i class="bi bi-arrow-right"></i></RouterLink>
+                <RouterLink :to="`/curso/${curso.id}`" class=""><span>Detalle del curso</span><i class="bi bi-arrow-right" aria-hidden="true"></i></RouterLink>
             </div>
         </section>
 
@@ -34,12 +38,19 @@ export default defineComponent({
         const route = useRoute()
         const query_string:any = ref(route.params.search);
         const cursos = ref()
+        const cargando = ref(true)
+        const error = ref(false)
 
-        const buscarCursosPorTexto = (query_string: string) => {
-            api.get(`cursos/search/findByTituloContaining?titulo=${query_string}`).then(response => {
+        const buscarCursosPorTexto = (texto: string) => {
+            cargando.value = true
+            error.value = false
+            api.get(`cursos/search/findByTituloContaining?titulo=${encodeURIComponent(texto)}`).then(response => {
                 cursos.value = response.data._embedded.cursos
-            }).catch((error: unknown) => {
-                console.log(error)
+            }).catch((err: unknown) => {
+                console.log(err)
+                error.value = true
+            }).finally(() => {
+                cargando.value = false
             })
         }
         
@@ -50,7 +61,10 @@ export default defineComponent({
 
         return {
             query_string,
-            cursos
+            cursos,
+            cargando,
+            error,
+            buscarCursosPorTexto
         }
 
     }
