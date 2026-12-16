@@ -25,7 +25,8 @@
 - **Rolldown Bundler**: Disponible como reemplazo (opcional)
 - **Environment API**: Mejorado con nuevo hook `buildApp`
 
-### Impacto en Nuestro Proyecto
+### Impacto de Vitest 4.0 en Nuestro Proyecto
+
 - ✅ Vitest 4.0.16 es compatible
 - ⚠️ Necesitamos verificar versión de Node.js
 - ⚠️ Revisar si usamos Sass (no parece que lo usemos)
@@ -48,7 +49,8 @@
    - Vite: 5+ (vamos a 7 ✅)
    - Node.js: 18+ eliminado soporte para 14 y 16
 
-### Impacto en Nuestro Proyecto
+### Impacto de @vitejs/plugin-vue 6.0 en Nuestro Proyecto
+
 - ✅ Vue 3.5.26 es compatible
 - ⚠️ Revisar si usamos Reactivity Transform (probablemente no)
 - ⚠️ Revisar `vite.config.ts` para opciones deprecadas
@@ -57,7 +59,8 @@
 
 ## 🟢 vue-tsc 3.0 - Cambios
 
-### Cambios Principales
+### Cambios Principales de vue-tsc 3.0
+
 1. **Nuevas Opciones**:
    - `strictVModel` option
    - `strictCssModules` option
@@ -71,7 +74,8 @@
 
 4. **Refactor**: Comunicación con tsserver basada en request forwarding
 
-### Impacto en Nuestro Proyecto
+### Impacto de vue-tsc 3.0 en Nuestro Proyecto
+
 - ✅ Cambios principalmente son mejoras
 - ⚠️ Verificar si usamos `defineProp` (probablemente no)
 - ✅ Las nuevas opciones son opcionales

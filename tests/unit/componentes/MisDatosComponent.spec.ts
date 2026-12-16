@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { mount } from '@vue/test-utils'
+import { montar } from '../support/componentes'
 import MisDatosComponent from '@/components/MisDatosComponent.vue'
 import { getUser } from '@/services/session'
 
@@ -23,7 +23,7 @@ describe('MisDatosComponent', () => {
     
     vi.mocked(getUser).mockReturnValue(JSON.stringify(mockUser))
     
-    wrapper = mount(MisDatosComponent, { global: { stubs: { 'router-link': { template: '<a><slot /></a>' }, RouterLink: { template: '<a><slot /></a>' } } } })
+    wrapper = montar(MisDatosComponent)
     await wrapper.vm.$nextTick()
 
     // Verificar que se muestra el título
@@ -46,7 +46,7 @@ describe('MisDatosComponent', () => {
     
     vi.mocked(getUser).mockReturnValue(JSON.stringify(mockUser))
     
-    wrapper = mount(MisDatosComponent, { global: { stubs: { 'router-link': { template: '<a><slot /></a>' }, RouterLink: { template: '<a><slot /></a>' } } } })
+    wrapper = montar(MisDatosComponent)
     await wrapper.vm.$nextTick()
 
     // Verificar que se renderizan las etiquetas aunque los datos estén vacíos
@@ -67,7 +67,7 @@ describe('MisDatosComponent', () => {
     
     vi.mocked(getUser).mockReturnValue(JSON.stringify(mockUser))
     
-    wrapper = mount(MisDatosComponent, { global: { stubs: { 'router-link': { template: '<a><slot /></a>' }, RouterLink: { template: '<a><slot /></a>' } } } })
+    wrapper = montar(MisDatosComponent)
     await wrapper.vm.$nextTick()
 
     // Verificar estructura HTML
@@ -85,7 +85,7 @@ describe('MisDatosComponent', () => {
     
     vi.mocked(getUser).mockReturnValue(JSON.stringify(mockUser))
     
-    wrapper = mount(MisDatosComponent, { global: { stubs: { 'router-link': { template: '<a><slot /></a>' }, RouterLink: { template: '<a><slot /></a>' } } } })
+    wrapper = montar(MisDatosComponent)
     await wrapper.vm.$nextTick()
 
     // Verificar que maneja correctamente caracteres especiales
@@ -100,7 +100,7 @@ describe('MisDatosComponent', () => {
     let wrapper: any
     // El componente debe degradar a "sin sesión" en lugar de explotar
     expect(() => {
-      wrapper = mount(MisDatosComponent, { global: { stubs: { 'router-link': { template: '<a><slot /></a>' }, RouterLink: { template: '<a><slot /></a>' } } } })
+      wrapper = montar(MisDatosComponent)
     }).not.toThrow()
     expect(wrapper.text()).toContain('No has iniciado sesión.')
     expect(wrapper.text()).toContain('Accede a tu cuenta para ver tus datos')
@@ -109,7 +109,7 @@ describe('MisDatosComponent', () => {
   it('getUser() vacío (sin sesión) muestra enlace a /acceso', () => {
     vi.mocked(getUser).mockReturnValue('')
 
-    const wrapper = mount(MisDatosComponent, { global: { stubs: { 'router-link': { template: '<a><slot /></a>' }, RouterLink: { template: '<a><slot /></a>' } } } })
+    const wrapper = montar(MisDatosComponent)
 
     expect(wrapper.text()).toContain('No has iniciado sesión.')
     expect(wrapper.text()).not.toContain('Nombre y apellidos')

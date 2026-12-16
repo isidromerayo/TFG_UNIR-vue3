@@ -1,6 +1,15 @@
+---
 # Codacy configuration
+# Nota: si este fichero existe en la rama por defecto, Codacy lee los ignores
+# de exclude_paths y las "Ignore rules" de la UI quedan inactivas/read-only.
 # Workflow files reference GitHub secrets (SONAR_TOKEN, GITHUB_TOKEN) by name,
 # which triggers false positives in the secrets detector. CI config is not
 # application code, so it is excluded from analysis.
+# pnpm-lock.yaml es un lockfile generado: no es código fuente y su conteo de
+# líneas dispara el issue de Complejidad sin valor.
 exclude_paths:
   - .github/workflows/**
+  - pnpm-lock.yaml
+  # CSS/JS vendido (template Logis): no se modifica
+  - src/assets/css/**
+  - src/assets/js/**
