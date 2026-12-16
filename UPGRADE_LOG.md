@@ -116,7 +116,8 @@ Todas las actualizaciones seguras completadas sin problemas.
 
 ## 🟢 Fase 2: Actualizaciones Medias - COMPLETADA ✅
 
-### Actualizaciones Realizadas
+### Actualizaciones Realizadas (Fase 2)
+
 ```bash
 ✓ jsdom 26.1.0 → 27.4.0
 ✓ @types/jsdom 21.1.7 → 27.0.0
