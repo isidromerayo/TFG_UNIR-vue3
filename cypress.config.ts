@@ -2,8 +2,8 @@ import { defineConfig } from 'cypress'
 import registerCodeCoverageTasks from '@cypress/code-coverage/task'
 
 type CodeCoverageTask = (
-  on: Cypress.PluginEvents,
-  config: Cypress.PluginConfigOptions,
+  on: Parameters<typeof registerCodeCoverageTasks>[0],
+  config: Parameters<typeof registerCodeCoverageTasks>[1],
 ) => void
 
 const codeCoverageTask = registerCodeCoverageTasks as CodeCoverageTask

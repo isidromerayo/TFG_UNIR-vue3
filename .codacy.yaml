@@ -7,3 +7,5 @@
 exclude_paths:
   - .github/workflows/**
   - pnpm-lock.yaml
+  # CSS vendido (template Logis): no se modifica
+  - src/assets/css/**
