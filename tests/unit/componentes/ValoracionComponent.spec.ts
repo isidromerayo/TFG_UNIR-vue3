@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { mount, RouterLinkStub } from '@vue/test-utils'
+import { montar } from '../support/componentes'
 import ValoracionComponent from '@/components/ValoracionComponent.vue'
 import axios from 'axios'
 import { useRoute } from 'vue-router'
@@ -47,18 +47,7 @@ describe('ValoracionComponent', () => {
   })
 
   it('renders rating details correctly', async () => {
-    wrapper = mount(ValoracionComponent, {
-      global: {
-        stubs: {
-          'router-link': {
-            template: '<a><slot /></a>'
-          },
-          RouterLink: {
-            template: '<a><slot /></a>'
-          }
-        }
-      }
-    })
+    wrapper = montar(ValoracionComponent)
     
     await new Promise(resolve => setTimeout(resolve, 0))
     await wrapper.vm.$nextTick()
@@ -75,13 +64,7 @@ describe('ValoracionComponent', () => {
     const consoleSpy = vi.spyOn(console, 'log').mockImplementation(() => {})
     ;(axios.get as any).mockRejectedValue(new Error('API Error'))
 
-    wrapper = mount(ValoracionComponent, {
-      global: {
-        stubs: {
-          RouterLink: RouterLinkStub
-        }
-      }
-    })
+    wrapper = montar(ValoracionComponent)
 
     await new Promise(resolve => setTimeout(resolve, 0))
     await wrapper.vm.$nextTick()
@@ -94,13 +77,7 @@ describe('ValoracionComponent', () => {
     ;(axios.get as any).mockImplementation(() => new Promise(() => {}))
     const consoleSpy = vi.spyOn(console, 'log').mockImplementation(() => {})
 
-    wrapper = mount(ValoracionComponent, {
-      global: {
-        stubs: {
-          RouterLink: { template: '<a><slot /></a>' }
-        }
-      }
-    })
+    wrapper = montar(ValoracionComponent)
 
     expect(wrapper.text()).not.toContain('undefined')
     expect(wrapper.text()).not.toContain('/5')

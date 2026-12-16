@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { mount } from '@vue/test-utils'
+import { montar } from '../support/componentes'
 import CategoriasComponent from '@/components/CategoriasComponent.vue'
 import axios from 'axios'
 describe('CategoriasComponent', () => {
@@ -16,13 +16,7 @@ describe('CategoriasComponent', () => {
   })
 
   it('renders categories list correctly', async () => {
-    const wrapper = mount(CategoriasComponent, {
-      global: {
-        stubs: {
-          RouterLink: { template: '<a><slot /></a>' }
-        }
-      }
-    })
+    const wrapper = montar(CategoriasComponent)
 
     await new Promise(resolve => setTimeout(resolve, 0))
     await wrapper.vm.$nextTick()
@@ -37,9 +31,7 @@ describe('CategoriasComponent', () => {
   it('muestra el estado vacío cuando no hay categorías (F2.13)', async () => {
     ;(axios.get as any).mockResolvedValue({ data: { _embedded: { categorias: [] } } })
 
-    const wrapper = mount(CategoriasComponent, {
-      global: { stubs: { RouterLink: { template: '<a><slot /></a>' } } }
-    })
+    const wrapper = montar(CategoriasComponent)
 
     await vi.waitFor(() => {
       expect(wrapper.text()).toContain('Sin categorías por ahora.')
@@ -50,9 +42,7 @@ describe('CategoriasComponent', () => {
     const consoleSpy = vi.spyOn(console, 'log').mockImplementation(() => {})
     ;(axios.get as any).mockRejectedValue(new Error('API Error'))
 
-    const wrapper = mount(CategoriasComponent, {
-      global: { stubs: { RouterLink: { template: '<a><slot /></a>' } } }
-    })
+    const wrapper = montar(CategoriasComponent)
 
     await vi.waitFor(() => {
       expect(wrapper.text()).toContain('No se han podido cargar las categorías.')
@@ -64,9 +54,7 @@ describe('CategoriasComponent', () => {
   it('anuncia el estado de carga con role="status" (F2.8)', () => {
     ;(axios.get as any).mockReturnValue(new Promise(() => undefined))
 
-    const wrapper = mount(CategoriasComponent, {
-      global: { stubs: { RouterLink: { template: '<a><slot /></a>' } } }
-    })
+    const wrapper = montar(CategoriasComponent)
 
     const status = wrapper.find('output')
     expect(status.exists()).toBe(true)
@@ -77,11 +65,7 @@ describe('CategoriasComponent', () => {
     const consoleSpy = vi.spyOn(console, 'log').mockImplementation(() => {})
     ;(axios.get as any).mockRejectedValue(new Error('API Error'))
 
-    mount(CategoriasComponent, {
-      global: {
-        stubs: { RouterLink: true }
-      }
-    })
+    montar(CategoriasComponent)
 
     await new Promise(resolve => setTimeout(resolve, 0))
     expect(consoleSpy).toHaveBeenCalled()
