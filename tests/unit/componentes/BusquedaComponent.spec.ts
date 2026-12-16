@@ -156,11 +156,7 @@ describe('BusquedaComponent', () => {
     expect(routerLinks[1].attributes('to')).toBe('/curso/2');
   });
 
-  it('maneja correctamente cuando no hay resultados de búsqueda', async () => {
-    // Limpiar mocks anteriores
-    vi.clearAllMocks();
-    
-    // Simular una respuesta vacía de la API
+  const montarSinResultados = async (termino: string) => {
     mockedAxios.get.mockResolvedValueOnce({
       data: {
         _embedded: {
@@ -168,63 +164,38 @@ describe('BusquedaComponent', () => {
         }
       }
     });
-    
-    // Remontar el componente con un término de búsqueda que no devuelve resultados
-    await wrapper.unmount();
-    
-    const emptyResultsWrapper = mount(BusquedaComponent, {
+    const w = mount(BusquedaComponent, {
       global: {
         plugins: [createTestingPinia()],
         mocks: {
-          $route: { params: { search: 'termino_sin_resultados' } }
+          $route: { params: { search: termino } }
         },
         stubs: {
           RouterLink: RouterLinkStub
         }
       }
     });
-    
     await flushPromises();
-    
-    // Verificar que se muestra el mensaje de "sin resultados"
-    const sinResultados = emptyResultsWrapper.find('.sin-resultados');
+    return w;
+  };
+
+  it('muestra el mensaje de sin resultados y el enlace para volver al inicio', async () => {
+    const w = await montarSinResultados('termino_sin_resultados');
+
+    const sinResultados = w.find('.sin-resultados');
     expect(sinResultados.exists()).toBe(true);
-    
-    // Verificar que se muestra el mensaje de error
     expect(sinResultados.text()).toContain('No hay resultados para el texto indicado');
-    
-    // Verificar que hay un párrafo con un enlace RouterLink
+
     const parrafo = sinResultados.find('p');
     expect(parrafo.exists()).toBe(true);
-    
     const volverInicioLink = parrafo.findComponent(RouterLinkStub);
     expect(volverInicioLink.exists()).toBe(true);
-    
-    // Restaurar el wrapper original para los demás tests
-    wrapper = mount(BusquedaComponent, {
-      global: {
-        plugins: [createTestingPinia()],
-        mocks: {
-          $route: { params: { search: 'angular' } }
-        },
-        stubs: {
-          RouterLink: RouterLinkStub
-        }
-      }
-    });
-    
-    // Restaurar el mock de axios para los demás tests
-    mockedAxios.get.mockResolvedValueOnce({
-      data: {
-        _embedded: {
-          cursos: [
-            { id: 1, titulo: 'Curso de Angular', descripcion: 'Aprende Angular desde cero' },
-            { id: 2, titulo: 'Angular Avanzado', descripcion: 'Conceptos avanzados de Angular' }
-          ]
-        }
-      }
-    });
-    
-    await flushPromises();
+  });
+
+  it('no lista cursos cuando la búsqueda no devuelve resultados', async () => {
+    const w = await montarSinResultados('termino_sin_resultados');
+
+    expect(w.findAll('.listado-categorias')).toHaveLength(0);
+    expect(w.text()).toContain('No hay resultados para el texto indicado');
   });
 });

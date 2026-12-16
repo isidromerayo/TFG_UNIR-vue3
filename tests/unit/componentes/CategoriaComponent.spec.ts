@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { mount } from '@vue/test-utils'
+import { montar } from '../support/componentes'
 import CategoriaComponent from '@/components/CategoriaComponent.vue'
 import axios from 'axios'
 import { useRoute } from 'vue-router'
@@ -27,13 +27,7 @@ describe('CategoriaComponent', () => {
   })
 
   it('renders category details and courses', async () => {
-    const wrapper = mount(CategoriaComponent, {
-      global: {
-        stubs: {
-          RouterLink: { template: '<a><slot /></a>' }
-        }
-      }
-    })
+    const wrapper = montar(CategoriaComponent)
 
     await new Promise(resolve => setTimeout(resolve, 0))
     await wrapper.vm.$nextTick()
@@ -49,11 +43,7 @@ describe('CategoriaComponent', () => {
     const consoleSpy = vi.spyOn(console, 'log').mockImplementation(() => {})
     ;(axios.get as any).mockRejectedValue(new Error('API Error'))
 
-    mount(CategoriaComponent, {
-      global: {
-        stubs: { RouterLink: true }
-      }
-    })
+    montar(CategoriaComponent)
 
     await new Promise(resolve => setTimeout(resolve, 0))
     expect(consoleSpy).toHaveBeenCalled()
@@ -66,9 +56,7 @@ describe('CategoriaComponent', () => {
       return Promise.reject(new Error('Not found'))
     })
 
-    const wrapper = mount(CategoriaComponent, {
-      global: { stubs: { RouterLink: { template: '<a><slot /></a>' } } }
-    })
+    const wrapper = montar(CategoriaComponent)
 
     await vi.waitFor(() => {
       expect(wrapper.text()).toContain('Sin cursos en esta categoría')
@@ -76,9 +64,7 @@ describe('CategoriaComponent', () => {
   })
 
   it('no muestra el estado vacío cuando hay cursos', async () => {
-    const wrapper = mount(CategoriaComponent, {
-      global: { stubs: { RouterLink: { template: '<a><slot /></a>' } } }
-    })
+    const wrapper = montar(CategoriaComponent)
 
     await vi.waitFor(() => {
       expect(wrapper.text()).toContain('Vue 3')
