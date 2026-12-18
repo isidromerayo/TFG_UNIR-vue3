@@ -116,9 +116,11 @@ docker run --rm -p 8080:8080 isidromerayo/frontend-vue-tfg:0.3.1
 ```
 
 El workflow `Release` publica `isidromerayo/frontend-vue-tfg:<version>` y `:latest`
-en Docker Hub, crea el tag y la GitHub Release. El despliegue en el homelab
-(Coolify, `https://tfg-vue.estilolibre.eu`) lo gobierna la última release mediante
-un poller; la URL de la API se hornea en la build (`src/utils/constants.ts`).
+en Docker Hub, crea el tag y la GitHub Release. El workflow `Deploy to Coolify`
+(`.github/workflows/deploy.yml`) conecta por Tailscale, actualiza el tag de la
+aplicación y lanza el despliegue en Coolify (`https://tfg-vue.estilolibre.eu`). Si faltan
+los secretos de Tailscale o Coolify, el poller de la LAN sigue como respaldo. La URL de
+la API se hornea en la build (`src/utils/constants.ts`).
 
 ### Type Checking
 
