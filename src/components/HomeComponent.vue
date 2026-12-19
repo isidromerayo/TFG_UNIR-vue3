@@ -17,8 +17,8 @@
             <h3>{{ curso.titulo }}</h3>
             <p class="description">{{ curso.descripcion }}</p>
             <p class="description ui-card-meta">
-              <span class="ui-chip ui-chip--rating"><i class="bi bi-star-fill" aria-hidden="true"></i> valoración media: <b>{{ curso.valoracionMedia }}/5</b></span>
-              <span class="ui-chip ui-chip--date"><i class="bi bi-calendar3" aria-hidden="true"></i> actualizado: {{ formatoFechaTexto(curso.fechaActualizacion) }}</span>
+              <span class="ui-chip ui-chip-rating"><i class="bi bi-star-fill" aria-hidden="true"></i> valoración media: <b>{{ curso.valoracionMedia }}/5</b></span>
+              <span class="ui-chip ui-chip-date"><i class="bi bi-calendar3" aria-hidden="true"></i> actualizado: {{ formatoFechaTexto(curso.fechaActualizacion) }}</span>
             </p>
               <RouterLink :to="`/curso/${curso.id}`"><span>Ver detalle</span><i
                     class="bi bi-arrow-right" aria-hidden="true"></i></RouterLink>
@@ -44,7 +44,7 @@
         <div v-else-if="opiniones.length === 0" class="sin-resultados">Sin opiniones por ahora.</div>
         <div class="col-lg-4 col-md-6 service-item d-flex" v-for="valoracion in opiniones" :key="valoracion.id">
           <div class="ui-card">
-            <p class="description ui-card-meta"><span class="ui-chip ui-chip--rating"><i class="bi bi-star-fill" aria-hidden="true"></i> Valoración: <b>{{ valoracion.puntuacion }}/5</b></span></p>
+            <p class="description ui-card-meta"><span class="ui-chip ui-chip-rating"><i class="bi bi-star-fill" aria-hidden="true"></i> Valoración: <b>{{ valoracion.puntuacion }}/5</b></span></p>
             <p class="description">{{ valoracion.comentario }}</p>
             <RouterLink :to="`/valoracion/${valoracion.id}`"><span>Detalle</span><i class="bi bi-arrow-right" aria-hidden="true"></i></RouterLink>
           </div>
@@ -68,7 +68,7 @@
         <div v-else-if="actualizaciones.length === 0" class="sin-resultados">Sin actualizaciones recientes.</div>
         <div class="col-lg-4 col-md-6 service-item d-flex" v-for="actualizacion in actualizaciones" :key="actualizacion.id">
           <div class="ui-card">
-            <p class="description ui-card-meta"><span class="ui-chip ui-chip--date"><i class="bi bi-calendar3" aria-hidden="true"></i> actualizado: <b>{{ formatoFechaTexto(actualizacion.fechaActualizacion) }}</b></span></p>
+            <p class="description ui-card-meta"><span class="ui-chip ui-chip-date"><i class="bi bi-calendar3" aria-hidden="true"></i> actualizado: <b>{{ formatoFechaTexto(actualizacion.fechaActualizacion) }}</b></span></p>
             <h3>{{ actualizacion.titulo }} </h3>
             <p class="description">{{ actualizacion.descripcion }}</p>
             <RouterLink :to="`/curso/${actualizacion.id}`"><span>Detalle</span><i

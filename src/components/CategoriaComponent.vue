@@ -7,8 +7,8 @@
                     <h2>{{ curso.titulo }}</h2>
                     <p class="description" v-if="curso.descripcion">{{ curso.descripcion }}</p>
                     <p class="description ui-card-meta">
-                        <span class="ui-chip ui-chip--rating" v-if="curso.valoracionMedia !== undefined && curso.valoracionMedia !== null"><i class="bi bi-star-fill" aria-hidden="true"></i> Valoración media: <b>{{ curso.valoracionMedia }}/5</b></span>
-                        <span class="ui-chip ui-chip--price" v-if="curso.precio !== undefined && curso.precio !== null"><i class="bi bi-tag" aria-hidden="true"></i> precio: {{ formatoMonedaTexto(curso.precio) }}</span>
+                        <span class="ui-chip ui-chip-rating" v-if="curso.valoracionMedia !== undefined && curso.valoracionMedia !== null"><i class="bi bi-star-fill" aria-hidden="true"></i> Valoración media: <b>{{ curso.valoracionMedia }}/5</b></span>
+                        <span class="ui-chip ui-chip-price" v-if="curso.precio !== undefined && curso.precio !== null"><i class="bi bi-tag" aria-hidden="true"></i> precio: {{ formatoMonedaTexto(curso.precio) }}</span>
                     </p>
                     <RouterLink :to="`/curso/${curso.id}`" class="ui-link-arrow"><span>Detalle del curso</span><i
                     class="bi bi-arrow-right" aria-hidden="true"></i></RouterLink>

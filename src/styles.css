@@ -492,17 +492,17 @@ button:focus-visible {
 
 /* Variantes de chip: valoracion con acento y estrella; fecha en neutro. */
 
-.ui-chip--rating {
+.ui-chip-rating {
   background: var(--color-accent-soft);
   color: var(--color-accent-soft-ink);
 }
 
-.ui-chip--date {
+.ui-chip-date {
   background: rgb(243 244 246);
   color: rgb(75 85 99);
 }
 
-.ui-chip--price {
+.ui-chip-price {
   background: rgb(255 255 255);
   border: 1px solid rgb(229 231 235);
   color: var(--color-secondary);
@@ -595,6 +595,7 @@ button:focus-visible {
     width: 100%;
   }
 }
+
 /* Aire sobre las rejillas de tarjetas en vistas de datos. */
 
 .pagina-datos .row.gy-4 {

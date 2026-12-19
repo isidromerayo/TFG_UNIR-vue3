@@ -6,10 +6,10 @@
         <section v-else class="detalle-curso">
             <p class="detalle-descripcion">{{ curso?.descripcion }}</p>
             <div class="detalle-meta">
-                <span class="ui-chip ui-chip--rating"><i class="bi bi-star-fill" aria-hidden="true"></i> Valoración: <b>{{ curso?.valoracionMedia }}/5</b></span>
-                <span class="ui-chip ui-chip--price"><i class="bi bi-tag" aria-hidden="true"></i> Precio {{ formatoMonedaTexto(curso?.precio) }}</span>
-                <span class="ui-chip ui-chip--date"><i class="bi bi-calendar3" aria-hidden="true"></i> Creado: {{ formatoFechaTexto(curso?.fechaCreacion) }}</span>
-                <span class="ui-chip ui-chip--date"><i class="bi bi-calendar3" aria-hidden="true"></i> actualizado: {{ formatoFechaTexto(curso?.fechaActualizacion) }}</span>
+                <span class="ui-chip ui-chip-rating"><i class="bi bi-star-fill" aria-hidden="true"></i> Valoración: <b>{{ curso?.valoracionMedia }}/5</b></span>
+                <span class="ui-chip ui-chip-price"><i class="bi bi-tag" aria-hidden="true"></i> Precio {{ formatoMonedaTexto(curso?.precio) }}</span>
+                <span class="ui-chip ui-chip-date"><i class="bi bi-calendar3" aria-hidden="true"></i> Creado: {{ formatoFechaTexto(curso?.fechaCreacion) }}</span>
+                <span class="ui-chip ui-chip-date"><i class="bi bi-calendar3" aria-hidden="true"></i> actualizado: {{ formatoFechaTexto(curso?.fechaActualizacion) }}</span>
             </div>
             <p v-if="curso?.instructor" class="info-instructor detalle-instructor">
                 <i class="bi bi-person-circle" aria-hidden="true"></i>
