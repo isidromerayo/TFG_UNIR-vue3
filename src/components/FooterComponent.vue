@@ -15,6 +15,7 @@
       <!-- Purchase the pro version with working PHP/AJAX contact form: https://bootstrapmade.com/logis-bootstrap-logistics-website-template/ -->
       Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
     </div>
+    <p class="app-version">Versión v{{ appVersion }}</p>
   </div>
 </div>
 
@@ -27,6 +28,11 @@
 
 export default {
     name: "FooterComponent",
+    data() {
+        return {
+            appVersion: __APP_VERSION__,
+        }
+    },
     methods: {
     }
 }
