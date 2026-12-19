@@ -360,7 +360,7 @@ button:focus-visible {
   line-height: 1.4;
 }
 
-.ui-link-arrow {
+.ui-card > a {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
@@ -370,19 +370,19 @@ button:focus-visible {
   text-decoration: none;
 }
 
-.ui-link-arrow:hover,
-.ui-link-arrow:focus-visible {
+.ui-card > a:hover,
+.ui-card > a:focus-visible {
   color: var(--color-accent-hover);
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
 
-.ui-link-arrow i {
+.ui-card > a i {
   transition: transform 0.2s ease;
 }
 
-.ui-link-arrow:hover i,
-.ui-link-arrow:focus-visible i {
+.ui-card > a:hover i,
+.ui-card > a:focus-visible i {
   transform: translateX(3px);
 }
 

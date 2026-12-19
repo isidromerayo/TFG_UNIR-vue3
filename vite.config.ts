@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
 
 import { defineConfig } from 'vite'
@@ -9,9 +9,8 @@ import istanbul from 'vite-plugin-istanbul'
 // Version del build leida de package.json en tiempo de build: el workflow
 // Release actualiza package.json.version antes de construir la imagen, por
 // lo que coincide con el tag vX.Y.Z desplegado.
-const { version: appVersion } = JSON.parse(
-  readFileSync(new URL('./package.json', import.meta.url), 'utf8')
-) as { version: string }
+const require = createRequire(import.meta.url)
+const { version: appVersion } = require('./package.json') as { version: string }
 
 // https://vite.dev/config/
 export default defineConfig({

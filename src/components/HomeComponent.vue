@@ -20,7 +20,7 @@
               <span class="ui-chip">valoración media: <b>{{ curso.valoracionMedia }}/5</b></span>
               <span class="ui-chip">actualizado: {{ formatoFechaTexto(curso.fechaActualizacion) }}</span>
             </p>
-              <RouterLink :to="`/curso/${curso.id}`" class="ui-link-arrow"><span>Ver detalle</span><i
+              <RouterLink :to="`/curso/${curso.id}`"><span>Ver detalle</span><i
                     class="bi bi-arrow-right" aria-hidden="true"></i></RouterLink>
           </div>
         </div>
@@ -46,7 +46,7 @@
           <div class="ui-card">
             <p class="description ui-card-meta"><span class="ui-chip">Valoración: <b>{{ valoracion.puntuacion }}/5</b></span></p>
             <p class="description">{{ valoracion.comentario }}</p>
-            <RouterLink :to="`/valoracion/${valoracion.id}`" class="ui-link-arrow"><span>Detalle</span><i class="bi bi-arrow-right" aria-hidden="true"></i></RouterLink>
+            <RouterLink :to="`/valoracion/${valoracion.id}`"><span>Detalle</span><i class="bi bi-arrow-right" aria-hidden="true"></i></RouterLink>
           </div>
         </div>
 
@@ -71,7 +71,7 @@
             <p class="description ui-card-meta"><span class="ui-chip">actualizado: <b>{{ formatoFechaTexto(actualizacion.fechaActualizacion) }}</b></span></p>
             <h3>{{ actualizacion.titulo }} </h3>
             <p class="description">{{ actualizacion.descripcion }}</p>
-            <RouterLink :to="`/curso/${actualizacion.id}`" class="ui-link-arrow"><span>Detalle</span><i
+            <RouterLink :to="`/curso/${actualizacion.id}`"><span>Detalle</span><i
                     class="bi bi-arrow-right" aria-hidden="true"></i></RouterLink>
 
           </div>
