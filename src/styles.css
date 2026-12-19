@@ -188,8 +188,8 @@
   --color-accent-soft-ink: rgb(30 91 64);
   --radius-card: 0.75rem;
   --radius-pill: 999px;
-  --shadow-card: 0 2px 12px rgba(14, 29, 52, 0.08);
-  --shadow-card-hover: 0 8px 24px rgba(14, 29, 52, 0.14);
+  --shadow-card: 0 2px 12px rgb(14 29 52 / 8%);
+  --shadow-card-hover: 0 8px 24px rgb(14 29 52 / 14%);
   --space-section: clamp(2rem, 5vw, 4rem);
 }
 
@@ -199,7 +199,7 @@
   background-color: var(--color-accent);
 }
 
-@media (min-width: 1280px) {
+@media (width >= 1280px) {
   .navbar a,
   .navbar a:focus {
     color: var(--color-on-accent);
@@ -253,8 +253,8 @@ button:focus-visible {
   background-color: var(--color-accent-strong);
 }
 
-.hero:before {
-  background: linear-gradient(135deg, rgba(14, 29, 52, 0.92), rgba(42, 127, 93, 0.8));
+.hero::before {
+  background: linear-gradient(135deg, rgb(14 29 52 / 92%), rgb(42 127 93 / 80%));
 }
 
 .hero form .btn-primary {
@@ -281,7 +281,7 @@ button:focus-visible {
   color: var(--color-secondary);
 }
 
-.ui-section-title:before {
+.ui-section-title::before {
   content: "";
   position: absolute;
   top: 0.2em;
