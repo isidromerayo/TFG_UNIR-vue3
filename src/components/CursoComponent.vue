@@ -1,6 +1,6 @@
 <template>
     <div class="container pagina-datos">
-        <h1>{{ curso?.titulo || (error ? 'Curso no disponible' : 'Curso') }}</h1>
+        <h1 class="ui-section-title">{{ curso?.titulo || (error ? 'Curso no disponible' : 'Curso') }}</h1>
         <output v-if="!curso?.titulo && !error" class="sin-resultados status-bloque">Cargando…</output>
         <p v-else-if="error" class="sin-resultados">No se ha podido cargar el curso. <RouterLink to="/home">Volver al inicio</RouterLink></p>
         <section v-else class="detalle-curso">

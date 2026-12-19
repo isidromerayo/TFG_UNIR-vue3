@@ -595,4 +595,9 @@ button:focus-visible {
     width: 100%;
   }
 }
+/* Aire sobre las rejillas de tarjetas en vistas de datos. */
+
+.pagina-datos .row.gy-4 {
+  margin-top: 1rem;
+}
 

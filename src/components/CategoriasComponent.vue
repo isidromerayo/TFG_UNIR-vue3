@@ -1,6 +1,6 @@
 <template>
   <div class="container pagina-datos">
-    <h1>Categorías de nuestros cursos</h1>
+    <h1 class="ui-section-title">Categorías de nuestros cursos</h1>
     <output v-if="cargando" class="status-bloque sin-resultados">Cargando…</output>
     <output v-else-if="error" class="sin-resultados status-bloque">No se han podido cargar las categorías.
       <button type="button" class="btn btn-link p-0" @click="getCategoriasOrdenadasNombre">Reintentar</button>
