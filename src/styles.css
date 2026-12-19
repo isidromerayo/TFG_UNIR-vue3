@@ -425,10 +425,38 @@ button:focus-visible {
   text-underline-offset: 0.2em;
 }
 
+/* Pie compacto: menos aire vertical y version junto a credits. */
+
+.footer {
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+}
+
+.footer .container.mt-4 {
+  margin-top: 0;
+}
+
+.footer .copyright {
+  line-height: 1.4;
+}
+
+.footer .credits {
+  padding-top: 0;
+}
+
+.footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem 1rem;
+  margin-top: 0.25rem;
+}
+
 /* Pie: version desplegada visible. */
 
 .app-version {
-  margin: 0.5rem 0 0;
+  margin: 0;
   text-align: center;
   color: rgb(255 255 255);
   font-size: 0.8125rem;
