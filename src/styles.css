@@ -73,8 +73,15 @@
   margin-bottom: 0.5em;
 }
 .destacar-palabra {
-  color: #778fe5;
-  font-style: italic;
+  display: inline;
+  padding: 0.05em 0.35em;
+  border-radius: 0.35rem;
+  background: var(--color-accent-soft);
+  color: var(--color-accent-soft-ink);
+  font-style: normal;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  box-decoration-break: clone;
 }
 .destacar-info {
   font-weight: bolder;
@@ -513,18 +520,6 @@ button:focus-visible {
   line-height: 1;
 }
 
-/* Texto buscado/categoria destacado con el acento del framework. */
-
-.destacar-palabra {
-  display: inline;
-  padding: 0.05em 0.35em;
-  border-radius: 0.35rem;
-  background: var(--color-accent-soft);
-  color: var(--color-accent-soft-ink);
-  font-style: normal;
-  font-weight: 700;
-  box-decoration-break: clone;
-}
 
 /* Detalle de curso: ficha consistente con las tarjetas. */
 
