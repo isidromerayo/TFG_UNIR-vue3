@@ -176,16 +176,16 @@
 
 /* ---- Identidad visual (change frontend-visual-identity-refresh) ----
    Tokens y acabados comunes a los tres frontends; el color de acento es
-   el del framework (Vue verde #42b883). Solo capa propia: el vendor
+   el del framework (Vue verde rgb(66 184 131)). Solo capa propia: el vendor
    no se toca. */
 
 :root {
-  --color-accent: #42b883;
-  --color-on-accent: #0a0d13;
-  --color-accent-hover: #36a071;
-  --color-accent-strong: #2a7f5d;
-  --color-accent-soft: #e6f6ee;
-  --color-accent-soft-ink: #1e5b40;
+  --color-accent: rgb(66 184 131);
+  --color-on-accent: rgb(10 13 19);
+  --color-accent-hover: rgb(54 160 113);
+  --color-accent-strong: rgb(42 127 93);
+  --color-accent-soft: rgb(230 246 238);
+  --color-accent-soft-ink: rgb(30 91 64);
   --radius-card: 0.75rem;
   --radius-pill: 999px;
   --shadow-card: 0 2px 12px rgba(14, 29, 52, 0.08);
@@ -218,7 +218,7 @@
 .navbar .get-a-quote,
 .navbar .get-a-quote:focus {
   background: var(--color-accent-strong);
-  color: #fff;
+  color: rgb(255 255 255);
 }
 
 .navbar .get-a-quote:hover,
@@ -313,8 +313,8 @@ button:focus-visible {
   height: 100%;
   min-width: 0;
   padding: 1.5rem;
-  background: #fff;
-  border: 1px solid #e5e7eb;
+  background: rgb(255 255 255);
+  border: 1px solid rgb(229 231 235);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-card);
   transition: box-shadow 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
@@ -336,7 +336,7 @@ button:focus-visible {
 
 .ui-card .description {
   margin: 0;
-  color: #374151;
+  color: rgb(55 65 81);
   font-size: 0.9375rem;
 }
 
@@ -391,8 +391,8 @@ button:focus-visible {
 .listado-categorias {
   margin-bottom: 1rem;
   padding: 1.5rem;
-  background: #fff;
-  border: 1px solid #e5e7eb;
+  background: rgb(255 255 255);
+  border: 1px solid rgb(229 231 235);
   border-top: 4px solid var(--color-accent);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-card);
@@ -430,7 +430,7 @@ button:focus-visible {
 .app-version {
   margin: 0.5rem 0 0;
   text-align: center;
-  color: #fff;
+  color: rgb(255 255 255);
   font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.02em;
