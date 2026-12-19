@@ -11,16 +11,19 @@
                 <RouterLink to="/home">Volver al inicio</RouterLink>
             </p>
         </div>
-        <section class="listado-categorias" v-for="curso in cursos" :key="curso.id">
-            <div>
-
-                <h2>{{ curso.titulo }}</h2>
+        <div v-if="cursos && cursos.length > 0" class="row gy-4">
+            <div class="col-lg-4 col-md-6" v-for="curso in cursos" :key="curso.id">
+                <section class="ui-card listado-categorias">
+                    <h2>{{ curso.titulo }}</h2>
+                    <p class="description">{{ curso.descripcion }}</p>
+                    <p class="description ui-card-meta">
+                        <span class="ui-chip ui-chip--rating" v-if="curso.valoracionMedia !== undefined && curso.valoracionMedia !== null"><i class="bi bi-star-fill" aria-hidden="true"></i> Valoración media: <b>{{ curso.valoracionMedia }}/5</b></span>
+                        <span class="ui-chip ui-chip--price" v-if="curso.precio !== undefined && curso.precio !== null"><i class="bi bi-tag" aria-hidden="true"></i> precio: {{ formatoMonedaTexto(curso.precio) }}</span>
+                    </p>
+                    <RouterLink :to="`/curso/${curso.id}`" class="ui-link-arrow"><span>Detalle del curso</span><i class="bi bi-arrow-right" aria-hidden="true"></i></RouterLink>
+                </section>
             </div>
-            <div>
-                {{ curso.descripcion }}
-                <RouterLink :to="`/curso/${curso.id}`" class=""><span>Detalle del curso</span><i class="bi bi-arrow-right" aria-hidden="true"></i></RouterLink>
-            </div>
-        </section>
+        </div>
 
     </div>
 </template>
@@ -30,6 +33,7 @@ import { defineComponent, onMounted, computed, ref } from 'vue';
 
 import { useRoute } from 'vue-router';
 import api from '../utils/api';
+import { formatoMonedaTexto } from '../utils/format';
 
 
 export default defineComponent({
@@ -64,7 +68,8 @@ export default defineComponent({
             cursos,
             cargando,
             error,
-            buscarCursosPorTexto
+            buscarCursosPorTexto,
+            formatoMonedaTexto
         }
 
     }

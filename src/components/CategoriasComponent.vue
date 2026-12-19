@@ -6,17 +6,17 @@
       <button type="button" class="btn btn-link p-0" @click="getCategoriasOrdenadasNombre">Reintentar</button>
     </output>
     <div v-else-if="categorias.length === 0" class="sin-resultados">Sin categorías por ahora.</div>
-    <section class="listado-categorias" v-for="categoria in categorias" :key="categoria.id">
-      <div>
-        <h2>{{ categoria.nombre }}</h2>
+    <div v-else class="row gy-4">
+      <div class="col-lg-4 col-md-6" v-for="categoria in categorias" :key="categoria.id">
+        <section class="ui-card listado-categorias">
+          <h2>{{ categoria.nombre }}</h2>
+          <p class="description">{{ categoria.descripcion }}</p>
+          <RouterLink :to="`/categoria/${categoria.id}`" class="ui-link-arrow"><span>Ver cursos</span><i
+              class="bi bi-arrow-right" aria-hidden="true"></i>
+          </RouterLink>
+        </section>
       </div>
-      <div>
-        {{ categoria.descripcion }}
-        <RouterLink :to="`/categoria/${categoria.id}`"><span>Ver cursos</span><i class="bi bi-arrow-right"
-            aria-hidden="true"></i>
-        </RouterLink>
-      </div>
-    </section>
+    </div>
 
   </div>
 </template>

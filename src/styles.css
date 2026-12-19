@@ -364,6 +364,7 @@ button:focus-visible {
   transform: translateY(-2px);
 }
 
+.ui-card h2,
 .ui-card h3 {
   margin: 0;
   font-size: 1.125rem;
@@ -423,30 +424,19 @@ button:focus-visible {
   transform: translateX(3px);
 }
 
-/* Listados (categorias, categoria, busqueda): misma tarjeta que portada. */
+/* Listados (categorias, categoria, busqueda): tarjeta identica a portada. */
 
 .listado-categorias {
-  margin-bottom: 1rem;
-  padding: 1.5rem;
-  background: rgb(255 255 255);
-  border: 1px solid rgb(229 231 235);
-  border-top: 4px solid var(--color-accent);
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow-card);
-  transition: box-shadow 0.25s ease, transform 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  height: 100%;
 }
 
-.listado-categorias:hover,
-.listado-categorias:focus-within {
-  box-shadow: var(--shadow-card-hover);
-  transform: translateY(-2px);
-}
-
-.listado-categorias h2 {
-  margin-bottom: 0.5rem;
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--color-secondary);
+.listado-categorias .description {
+  line-height: 1.5;
+  max-height: 6.75em;
+  overflow: hidden;
 }
 
 .listado-categorias a {
@@ -513,6 +503,12 @@ button:focus-visible {
   color: rgb(75 85 99);
 }
 
+.ui-chip--price {
+  background: rgb(255 255 255);
+  border: 1px solid rgb(229 231 235);
+  color: var(--color-secondary);
+}
+
 .ui-chip i {
   font-size: 0.75rem;
   line-height: 1;
@@ -558,18 +554,6 @@ button:focus-visible {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem 0.75rem;
-}
-
-.detalle-precio {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.2rem 0.85rem;
-  border: 1px solid rgb(229 231 235);
-  border-radius: var(--radius-pill);
-  background: rgb(255 255 255);
-  color: var(--color-secondary);
-  font-size: 1rem;
-  font-weight: 700;
 }
 
 .detalle-instructor {
