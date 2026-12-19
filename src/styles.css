@@ -215,6 +215,32 @@
   }
 }
 
+/* Movil: enlaces claros sobre el panel oscuro del drawer y toggles legibles. */
+
+@media (width < 1280px) {
+  .navbar a,
+  .navbar a:focus {
+    color: rgb(255 255 255 / 85%);
+  }
+
+  .navbar a:hover,
+  .navbar .active,
+  .navbar .active:focus,
+  .navbar li:hover > a {
+    color: rgb(255 255 255);
+  }
+
+  .mobile-nav-show {
+    color: var(--color-on-accent);
+    font-size: 1.75rem;
+  }
+
+  .mobile-nav-hide {
+    color: rgb(255 255 255);
+    font-size: 2rem;
+  }
+}
+
 .navbar .get-a-quote,
 .navbar .get-a-quote:focus {
   background: var(--color-accent-strong);
