@@ -73,8 +73,15 @@
   margin-bottom: 0.5em;
 }
 .destacar-palabra {
-  color: #778fe5;
-  font-style: italic;
+  display: inline;
+  padding: 0.05em 0.35em;
+  border-radius: 0.35rem;
+  background: var(--color-accent-soft);
+  color: var(--color-accent-soft-ink);
+  font-style: normal;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  box-decoration-break: clone;
 }
 .destacar-info {
   font-weight: bolder;
@@ -320,14 +327,25 @@ button:focus-visible {
 
 /* Secciones de portada: sin marcos de color plano; ritmo vertical comun. */
 
+/* Portada compacta: menos aire vertical entre apartados. */
+
+.featured-services.portada-cards {
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+}
+
+.featured-services .service-item {
+  margin-bottom: 0;
+}
+
 .cursos-destacados,
 .cursos-opiniones,
 .cursos-actualizaciones {
   border: 0;
   border-radius: 0;
-  margin-bottom: var(--space-section);
-  padding-top: 0.5rem;
-  padding-bottom: 0.5rem;
+  margin-bottom: 0;
+  padding-top: 0;
+  padding-bottom: 0;
 }
 
 /* Tarjetas: superficie, radio y sombra comunes en portada y listados. */
@@ -353,6 +371,7 @@ button:focus-visible {
   transform: translateY(-2px);
 }
 
+.ui-card h2,
 .ui-card h3 {
   margin: 0;
   font-size: 1.125rem;
@@ -412,30 +431,18 @@ button:focus-visible {
   transform: translateX(3px);
 }
 
-/* Listados (categorias, categoria, busqueda): misma tarjeta que portada. */
+/* Listados (categorias, categoria, busqueda): tarjeta identica a portada. */
 
 .listado-categorias {
-  margin-bottom: 1rem;
-  padding: 1.5rem;
-  background: rgb(255 255 255);
-  border: 1px solid rgb(229 231 235);
-  border-top: 4px solid var(--color-accent);
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow-card);
-  transition: box-shadow 0.25s ease, transform 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  height: 100%;
 }
 
-.listado-categorias:hover,
-.listado-categorias:focus-within {
-  box-shadow: var(--shadow-card-hover);
-  transform: translateY(-2px);
-}
-
-.listado-categorias h2 {
-  margin-bottom: 0.5rem;
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--color-secondary);
+.listado-categorias .description {
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 .listado-categorias a {
@@ -489,3 +496,104 @@ button:focus-visible {
   font-weight: 600;
   letter-spacing: 0.02em;
 }
+
+/* Variantes de chip: valoracion con acento y estrella; fecha en neutro. */
+
+.ui-chip-rating {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-soft-ink);
+}
+
+.ui-chip-date {
+  background: rgb(243 244 246);
+  color: rgb(75 85 99);
+}
+
+.ui-chip-price {
+  background: rgb(255 255 255);
+  border: 1px solid rgb(229 231 235);
+  color: var(--color-secondary);
+}
+
+.ui-chip i {
+  font-size: 0.75rem;
+  line-height: 1;
+}
+
+
+/* Detalle de curso: ficha consistente con las tarjetas. */
+
+.detalle-curso {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: rgb(255 255 255);
+  border: 1px solid rgb(229 231 235);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.detalle-descripcion {
+  max-width: 70ch;
+  margin: 0;
+  color: rgb(55 65 81);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.detalle-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.detalle-instructor {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 1rem 1.25rem;
+  border: 0;
+  border-left: 4px solid var(--color-accent);
+  border-radius: var(--radius-card);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-soft-ink);
+  font-style: normal;
+}
+
+.detalle-instructor > i {
+  margin-top: 0.15rem;
+  font-size: 1.25rem;
+}
+
+.detalle-acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.detalle-acciones .btn-primary {
+  padding: 0.65rem 1.5rem;
+  font-weight: 600;
+}
+
+@media (width < 768px) {
+  .detalle-acciones {
+    justify-content: stretch;
+  }
+
+  .detalle-acciones .btn-primary {
+    width: 100%;
+  }
+}
+
+/* Aire sobre las rejillas de tarjetas en vistas de datos. */
+
+.pagina-datos .row.gy-4 {
+  margin-top: 1rem;
+}
+
