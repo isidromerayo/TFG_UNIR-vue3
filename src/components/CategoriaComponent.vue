@@ -1,6 +1,6 @@
 <template>
     <div class="container pagina-datos">
-        <h1>Categoría <span v-if="categoria?.nombre" class="destacar-palabra">{{ categoria.nombre }}</span><span v-else>…</span>, sus cursos…</h1>
+        <h1>Categoría <span v-if="categoria?.nombre" class="destacar-palabra">{{ categoria.nombre }}</span><span v-else>…</span></h1>
         <div v-if="cursos && cursos.length > 0" class="row gy-4">
             <div class="col-lg-4 col-md-6" v-for="curso in cursos" :key="curso.id">
                 <section class="ui-card listado-categorias">

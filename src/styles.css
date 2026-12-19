@@ -435,8 +435,7 @@ button:focus-visible {
 
 .listado-categorias .description {
   line-height: 1.5;
-  max-height: 6.75em;
-  overflow: hidden;
+  overflow-wrap: anywhere;
 }
 
 .listado-categorias a {
