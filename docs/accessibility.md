@@ -39,6 +39,14 @@ Salida: `reports/a11y/` (gitignored) con `index.html` (resumen), un HTML por URL
 Código de salida de `pa11y-ci`: `0` sin errores WCAG, `≠0` con errores o URLs fallidas.
 **Es informativo**: no existe gate de a11y en el pipeline de merge.
 
+## Antes de crear una PR (regla obligatoria)
+
+Antes de abrir cualquier PR hay que ejecutar `pnpm a11y` con el backend en `:8080` y el dev
+server (`:5173`) levantados, y exigir **8/8 URLs y 0 errores**. Si falla, no se abre la PR: se
+corrige antes. El resultado (`✔ 8/8 URLs passed`) se indica en la descripción de la PR.
+`a11y.yml` es informativo y no es gate de merge; esta comprobación es responsabilidad de quien abre
+la PR.
+
 ### Ejecución puntual de una URL
 
 ```bash
