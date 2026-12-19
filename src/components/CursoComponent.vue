@@ -4,15 +4,21 @@
         <output v-if="!curso?.titulo && !error" class="sin-resultados status-bloque">Cargando…</output>
         <p v-else-if="error" class="sin-resultados">No se ha podido cargar el curso. <RouterLink to="/home">Volver al inicio</RouterLink></p>
         <section v-else class="detalle-curso">
-            <p>{{ curso?.descripcion }}</p>
-            <p class="description">Valoración: <b>{{ curso?.valoracionMedia }}/5</b></p>
-            <p class="description">Precio {{ formatoMonedaTexto(curso?.precio) }}</p>
-            <p class="descripcion">Creado: {{ formatoFechaTexto(curso?.fechaCreacion) }} / actualizado: {{ formatoFechaTexto(curso?.fechaActualizacion) }}</p>
-            <p v-if="curso?.instructor" class="info-instructor">Instructor: {{ curso.instructor.nombre }} {{
-                curso.instructor.apellidos }} <i>“{{ curso.instructor.descripcion }}”</i></p>
-            <p><button v-if="curso" type="button" class="btn btn-primary borrar-form" @click="addCursoCarritoEvent(curso); mensajeOk()">Comprar
-                    curso</button></p>
-
+            <p class="detalle-descripcion">{{ curso?.descripcion }}</p>
+            <div class="detalle-meta">
+                <span class="ui-chip ui-chip--rating"><i class="bi bi-star-fill" aria-hidden="true"></i> Valoración: <b>{{ curso?.valoracionMedia }}/5</b></span>
+                <span class="detalle-precio">Precio {{ formatoMonedaTexto(curso?.precio) }}</span>
+                <span class="ui-chip ui-chip--date"><i class="bi bi-calendar3" aria-hidden="true"></i> Creado: {{ formatoFechaTexto(curso?.fechaCreacion) }}</span>
+                <span class="ui-chip ui-chip--date"><i class="bi bi-calendar3" aria-hidden="true"></i> actualizado: {{ formatoFechaTexto(curso?.fechaActualizacion) }}</span>
+            </div>
+            <p v-if="curso?.instructor" class="info-instructor detalle-instructor">
+                <i class="bi bi-person-circle" aria-hidden="true"></i>
+                <span><strong>Instructor:</strong> {{ curso.instructor.nombre }} {{ curso.instructor.apellidos }} <i>“{{ curso.instructor.descripcion }}”</i></span>
+            </p>
+            <div class="detalle-acciones">
+                <button v-if="curso" type="button" class="btn btn-primary" @click="addCursoCarritoEvent(curso); mensajeOk()">Comprar
+                    curso</button>
+            </div>
         </section>
     </div>
 </template>
