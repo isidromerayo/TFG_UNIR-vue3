@@ -1,9 +1,16 @@
+import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
 
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import vueDevTools from 'vite-plugin-vue-devtools'
 import istanbul from 'vite-plugin-istanbul'
+
+// Version del build leida de package.json en tiempo de build: el workflow
+// Release actualiza package.json.version antes de construir la imagen, por
+// lo que coincide con el tag vX.Y.Z desplegado.
+const require = createRequire(import.meta.url)
+const { version: appVersion } = require('./package.json') as { version: string }
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -37,7 +44,8 @@ export default defineConfig({
   },
   define: {
     // Enable coverage instrumentation in development and test environments
-    __COVERAGE__: process.env.NODE_ENV === 'development' || process.env.NODE_ENV === 'test' || process.env.CYPRESS_COVERAGE === 'true'
+    __COVERAGE__: process.env.NODE_ENV === 'development' || process.env.NODE_ENV === 'test' || process.env.CYPRESS_COVERAGE === 'true',
+    __APP_VERSION__: JSON.stringify(appVersion)
   },
   build: {
     // Enable source maps for coverage

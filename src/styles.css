@@ -173,3 +173,265 @@
   font-weight: bold;
   padding-bottom: 0.25em;
 }
+
+/* ---- Identidad visual (change frontend-visual-identity-refresh) ----
+   Tokens y acabados comunes a los tres frontends; el color de acento es
+   el del framework (Vue verde rgb(66 184 131)). Solo capa propia: el vendor
+   no se toca. */
+
+:root {
+  --color-accent: rgb(66 184 131);
+  --color-on-accent: rgb(10 13 19);
+  --color-accent-hover: rgb(54 160 113);
+  --color-accent-strong: rgb(42 127 93);
+  --color-accent-soft: rgb(230 246 238);
+  --color-accent-soft-ink: rgb(30 91 64);
+  --radius-card: 0.75rem;
+  --radius-pill: 999px;
+  --shadow-card: 0 2px 12px rgb(14 29 52 / 8%);
+  --shadow-card-hover: 0 8px 24px rgb(14 29 52 / 14%);
+  --space-section: clamp(2rem, 5vw, 4rem);
+}
+
+/* Header: fondo de acento del framework y tinta legible sobre el. */
+
+.header.color-vue-verde {
+  background-color: var(--color-accent);
+}
+
+@media (width >= 1280px) {
+  .navbar a,
+  .navbar a:focus {
+    color: var(--color-on-accent);
+  }
+
+  .navbar a:hover,
+  .navbar .active,
+  .navbar .active:focus,
+  .navbar li:hover > a {
+    color: var(--color-on-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+}
+
+.navbar .get-a-quote,
+.navbar .get-a-quote:focus {
+  background: var(--color-accent-strong);
+  color: rgb(255 255 255);
+}
+
+.navbar .get-a-quote:hover,
+.navbar .get-a-quote:focus:hover {
+  background: var(--color-accent-hover);
+  color: var(--color-on-accent);
+}
+
+/* Foco de teclado y botones primarios con el acento del framework. */
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-accent-strong);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--color-accent);
+  --bs-btn-border-color: var(--color-accent);
+  --bs-btn-hover-bg: var(--color-accent-hover);
+  --bs-btn-hover-border-color: var(--color-accent-hover);
+  --bs-btn-active-bg: var(--color-accent-strong);
+  --bs-btn-active-border-color: var(--color-accent-strong);
+  --bs-btn-color: var(--color-on-accent);
+  --bs-btn-hover-color: var(--color-on-accent);
+  --bs-btn-active-color: var(--color-on-accent);
+}
+
+/* Hero: overlay con el acento del framework (texto blanco legible). */
+
+.hero {
+  background-color: var(--color-accent-strong);
+}
+
+.hero::before {
+  background: linear-gradient(135deg, rgb(14 29 52 / 92%), rgb(42 127 93 / 80%));
+}
+
+.hero form .btn-primary {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 600;
+}
+
+.hero form .btn-primary:hover,
+.hero form .btn-primary:focus {
+  background-color: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+  color: var(--color-on-accent);
+}
+
+/* Titulos de seccion con barra de acento. */
+
+.ui-section-title {
+  position: relative;
+  margin-bottom: 1.25rem;
+  padding-left: 0.75rem;
+  font-weight: 700;
+  color: var(--color-secondary);
+}
+
+.ui-section-title::before {
+  content: "";
+  position: absolute;
+  top: 0.2em;
+  bottom: 0.2em;
+  left: 0;
+  width: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+}
+
+/* Secciones de portada: sin marcos de color plano; ritmo vertical comun. */
+
+.cursos-destacados,
+.cursos-opiniones,
+.cursos-actualizaciones {
+  border: 0;
+  border-radius: 0;
+  margin-bottom: var(--space-section);
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+/* Tarjetas: superficie, radio y sombra comunes en portada y listados. */
+
+.ui-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  height: 100%;
+  min-width: 0;
+  padding: 1.5rem;
+  background: rgb(255 255 255);
+  border: 1px solid rgb(229 231 235);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+}
+
+.ui-card:hover,
+.ui-card:focus-within {
+  border-color: var(--color-accent-strong);
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-2px);
+}
+
+.ui-card h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--color-secondary);
+}
+
+.ui-card .description {
+  margin: 0;
+  color: rgb(55 65 81);
+  font-size: 0.9375rem;
+}
+
+.ui-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.ui-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-soft-ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.ui-card > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: auto;
+  color: var(--color-accent-strong);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.ui-card > a:hover,
+.ui-card > a:focus-visible {
+  color: var(--color-accent-hover);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.ui-card > a i {
+  transition: transform 0.2s ease;
+}
+
+.ui-card > a:hover i,
+.ui-card > a:focus-visible i {
+  transform: translateX(3px);
+}
+
+/* Listados (categorias, categoria, busqueda): misma tarjeta que portada. */
+
+.listado-categorias {
+  margin-bottom: 1rem;
+  padding: 1.5rem;
+  background: rgb(255 255 255);
+  border: 1px solid rgb(229 231 235);
+  border-top: 4px solid var(--color-accent);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.listado-categorias:hover,
+.listado-categorias:focus-within {
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-2px);
+}
+
+.listado-categorias h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-secondary);
+}
+
+.listado-categorias a {
+  color: var(--color-accent-strong);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.listado-categorias a:hover,
+.listado-categorias a:focus-visible {
+  color: var(--color-accent-hover);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Pie: version desplegada visible. */
+
+.app-version {
+  margin: 0.5rem 0 0;
+  text-align: center;
+  color: rgb(255 255 255);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}

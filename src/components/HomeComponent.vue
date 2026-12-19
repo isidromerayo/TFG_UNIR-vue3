@@ -5,7 +5,7 @@
 
       <div class="row gy-4 cursos-destacados">
         <div>
-          <h2>Cursos destacados</h2>
+          <h2 class="ui-section-title">Cursos destacados</h2>
         </div>
         <output v-if="cargandoCursos" class="status-bloque sin-resultados">Cargando…</output>
         <output v-else-if="errorCursos" class="sin-resultados status-bloque">No se han podido cargar los cursos destacados.
@@ -13,11 +13,13 @@
         </output>
         <div v-else-if="cursos.length === 0" class="sin-resultados">Sin cursos destacados por ahora.</div>
         <div class="col-lg-4 col-md-6 service-item d-flex" v-for="curso in cursos" :key="curso.id">
-          <div>
+          <div class="ui-card">
             <h3>{{ curso.titulo }}</h3>
             <p class="description">{{ curso.descripcion }}</p>
-            <p class="description">valoración media: <b>{{ curso.valoracionMedia }}/5</b> / actualizado: {{
-              formatoFechaTexto(curso.fechaActualizacion) }}</p>
+            <p class="description ui-card-meta">
+              <span class="ui-chip">valoración media: <b>{{ curso.valoracionMedia }}/5</b></span>
+              <span class="ui-chip">actualizado: {{ formatoFechaTexto(curso.fechaActualizacion) }}</span>
+            </p>
               <RouterLink :to="`/curso/${curso.id}`"><span>Ver detalle</span><i
                     class="bi bi-arrow-right" aria-hidden="true"></i></RouterLink>
           </div>
@@ -33,7 +35,7 @@
 
       <div class="row gy-4 cursos-opiniones">
         <div>
-          <h2>Opiniones</h2>
+          <h2 class="ui-section-title">Opiniones</h2>
         </div>
         <output v-if="cargandoOpiniones" class="status-bloque sin-resultados">Cargando…</output>
         <output v-else-if="errorOpiniones" class="sin-resultados status-bloque">No se han podido cargar las opiniones.
@@ -41,8 +43,8 @@
         </output>
         <div v-else-if="opiniones.length === 0" class="sin-resultados">Sin opiniones por ahora.</div>
         <div class="col-lg-4 col-md-6 service-item d-flex" v-for="valoracion in opiniones" :key="valoracion.id">
-          <div>
-            <p class="description">Valoración: <b>{{ valoracion.puntuacion }}/5</b></p>
+          <div class="ui-card">
+            <p class="description ui-card-meta"><span class="ui-chip">Valoración: <b>{{ valoracion.puntuacion }}/5</b></span></p>
             <p class="description">{{ valoracion.comentario }}</p>
             <RouterLink :to="`/valoracion/${valoracion.id}`"><span>Detalle</span><i class="bi bi-arrow-right" aria-hidden="true"></i></RouterLink>
           </div>
@@ -57,7 +59,7 @@
 
       <div class="row gy-4 cursos-actualizaciones">
         <div>
-          <h2>Últimas actualizaciones</h2>
+          <h2 class="ui-section-title">Últimas actualizaciones</h2>
         </div>
         <output v-if="cargandoActualizaciones" class="status-bloque sin-resultados">Cargando…</output>
         <output v-else-if="errorActualizaciones" class="sin-resultados status-bloque">No se han podido cargar las actualizaciones.
@@ -65,8 +67,8 @@
         </output>
         <div v-else-if="actualizaciones.length === 0" class="sin-resultados">Sin actualizaciones recientes.</div>
         <div class="col-lg-4 col-md-6 service-item d-flex" v-for="actualizacion in actualizaciones" :key="actualizacion.id">
-          <div>
-            <p class="description">actualizado: <b>{{ formatoFechaTexto(actualizacion.fechaActualizacion) }}</b></p>
+          <div class="ui-card">
+            <p class="description ui-card-meta"><span class="ui-chip">actualizado: <b>{{ formatoFechaTexto(actualizacion.fechaActualizacion) }}</b></span></p>
             <h3>{{ actualizacion.titulo }} </h3>
             <p class="description">{{ actualizacion.descripcion }}</p>
             <RouterLink :to="`/curso/${actualizacion.id}`"><span>Detalle</span><i

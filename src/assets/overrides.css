@@ -116,13 +116,14 @@ button:focus-visible {
 /* --------------------------------------------------------------
 # F2.2 El vendido colorea el titulo del logo con .header .logo h1
 (main.css:302); al pasar a <span> se hereda su estilo para no
-perder contraste sobre el header.
+perder contraste sobre el header. La tinta sale del token de
+identidad visual (oscura sobre el verde de Vue).
 -------------------------------------------------------------- */
 .header .logo .logo-text {
   font-size: 30px;
   margin: 0;
   font-weight: 700;
-  color: var(--color-default);
+  color: var(--color-on-accent);
   font-family: var(--font-primary);
 }
 
