@@ -52,7 +52,7 @@ Alertas abiertas de cualquier herramienta en *Code scanning*: 0.
   dismissals de este documento.
 - No se desactivan reglas ni lenguajes completos para ocultar hallazgos.
 
-### Dismissals registrados
+### Dismissals de este change
 
 | Alerta | Regla | Severidad | Ruta | Motivo | Alcance | Fecha / PR |
 |---|---|---|---|---|---|---|
