@@ -53,6 +53,9 @@ importers:
       axios:
         specifier: ^1.22.0
         version: 1.22.0
+      domutils:
+        specifier: 3.2.2
+        version: 3.2.2
       pinia:
         specifier: ^4.1.1
         version: 4.1.1(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue@3.5.47(typescript@5.9.3))
