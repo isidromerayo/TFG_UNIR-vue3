@@ -12,6 +12,7 @@ RUN corepack enable
 # Copiar primero los manifiestos para que la capa de dependencias se cachee
 # mientras no cambien package.json / pnpm-lock.yaml.
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
+COPY patches ./patches
 RUN pnpm install --frozen-lockfile
 
 COPY . .
