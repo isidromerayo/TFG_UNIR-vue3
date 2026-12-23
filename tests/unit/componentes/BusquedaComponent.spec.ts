@@ -147,13 +147,13 @@ describe('BusquedaComponent', () => {
     expect(titulos[0].text()).toContain('Curso de Angular');
     expect(titulos[1].text()).toContain('Angular Avanzado');
     
-    // Verificar que los enlaces RouterLink están presentes (usando el nombre del componente en minúsculas con guión)
-    const routerLinks = wrapper.findAll('router-link-stub');
+    // Verificar que los enlaces RouterLink están presentes
+    const routerLinks = wrapper.findAllComponents(RouterLinkStub);
     expect(routerLinks.length).toBe(2);
     
     // Verificar que los enlaces tienen las rutas correctas
-    expect(routerLinks[0].attributes('to')).toBe('/curso/1');
-    expect(routerLinks[1].attributes('to')).toBe('/curso/2');
+    expect(routerLinks[0].props('to')).toBe('/curso/1');
+    expect(routerLinks[1].props('to')).toBe('/curso/2');
   });
 
   const montarSinResultados = async (termino: string) => {
