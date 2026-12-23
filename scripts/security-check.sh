@@ -12,6 +12,12 @@ YELLOW='\033[1;33m'
 BLUE='\033[0;34m'
 NC='\033[0m' # No Color
 
+# Versiones de seguridad del proyecto (CVE Lite CLI, OSV Scanner)
+if [ -f .security-tools.env ]; then
+    # shellcheck disable=SC1091
+    . ./.security-tools.env
+fi
+
 echo -e "${BLUE}╔══════════════════════════════════════════════════════════╗${NC}"
 echo -e "${BLUE}║  🔒 Auditoría de Seguridad Multi-Herramienta            ║${NC}"
 echo -e "${BLUE}║  Proyecto: TFG_UNIR-vue3                                 ║${NC}"
@@ -152,8 +158,8 @@ if command -v osv-scanner &> /dev/null; then
     fi
 else
     echo -e "${YELLOW}⚠️  OSV Scanner not installed${NC}"
-    echo "   Instala v2.8.0 (binario fijado):"
-    echo "     curl -fsSL https://github.com/google/osv-scanner/releases/download/v2.8.0/osv-scanner_linux_amd64 -o ~/.local/bin/osv-scanner"
+    echo "   Instala v${OSV_VERSION:?OSV_VERSION no definido (.security-tools.env)} (binario fijado):"
+    echo "     curl -fsSL https://github.com/google/osv-scanner/releases/download/v${OSV_VERSION}/osv-scanner_linux_amd64 -o ~/.local/bin/osv-scanner"
     echo "     chmod +x ~/.local/bin/osv-scanner"
 fi
 
