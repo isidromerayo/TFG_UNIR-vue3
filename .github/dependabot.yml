@@ -60,6 +60,10 @@ updates:
       prefix-development: "chore"
       include: "scope"
 
+    ignore:
+      - dependency-name: "cypress"
+        update-types: ["version-update:semver-major"]
+
   # Mantener actualizadas las acciones usadas por los workflows
   - package-ecosystem: "github-actions"
     directory: "/"
