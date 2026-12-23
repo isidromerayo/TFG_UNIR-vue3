@@ -316,3 +316,70 @@ jobs:
           path: trivy-report.json
           retention-days: 30
           if-no-files-found: warn
+
+  cve-lite:
+    name: CVE Lite CLI (dependencias JS/TS)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+      pull-requests: write
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Cargar versiones de seguridad
+        id: tools
+        run: |
+          grep -vE "^\s*(#|$)" .security-tools.env >> "$GITHUB_ENV"
+          echo "cve_lite_version=$(sed -n 's/^CVE_LITE_VERSION=//p' .security-tools.env | tail -1 | tr -d '[:space:]')" >> "$GITHUB_OUTPUT"
+
+      # Gate duro: CRITICAL/HIGH de producción por encima de .cve-lite/baseline.json.
+      # Sin pnpm install: el CLI trabaja sobre pnpm-lock.yaml. La higiene de overrides
+      # queda parcial en CI (OA004/OA006/OA008/OA009 no evaluables sin node_modules, D7)
+      # y es informativa. continue-on-error permite publicar la evidencia aunque el gate falle.
+      - name: CVE Lite scan
+        id: cve-lite
+        continue-on-error: true
+        uses: OWASP/cve-lite-cli@8081f6f9e2c11e8723e5838ed7b9feb177c78321 # v1.50.0
+        with:
+          version: ${{ steps.tools.outputs.cve_lite_version }}
+          node-version: "24.24.0"
+          path: "."
+          prod-only: "true"
+          fail-on: high
+          sarif: "true"
+          output: ./reports/cve-lite
+          delta: ${{ github.event_name == 'pull_request' && 'true' || 'false' }}
+          check-overrides: "true"
+          check-maintenance: "true"
+          incomplete-policy: "warn"
+          exclude: |
+            coverage
+            reports
+            dist
+
+      - name: Upload SARIF a Code Scanning
+        if: always() && hashFiles('reports/cve-lite/*.sarif') != ''
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          sarif_file: reports/cve-lite
+
+      - name: Upload CVE Lite reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: cve-lite-reports
+          path: reports/cve-lite
+          retention-days: 30
+          if-no-files-found: warn
+
+      # La action no declara outputs:; primero se publica la evidencia y despues se
+      # decide el veredicto del gate con el outcome del step de escaneo.
+      - name: Comprobar resultado del gate
+        if: always() && steps.cve-lite.outcome != 'success'
+        run: |
+          echo "::error::CVE Lite CLI ha encontrado vulnerabilidades CRITICAL/HIGH de producción por encima de .cve-lite/baseline.json (o el escaneo no se ha completado). Revisar el log del step, el SARIF y el comentario delta de la PR."
+          exit 1
