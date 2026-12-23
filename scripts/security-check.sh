@@ -152,8 +152,8 @@ if command -v osv-scanner &> /dev/null; then
     fi
 else
     echo -e "${YELLOW}⚠️  OSV Scanner not installed${NC}"
-    echo "   Instala v2.7.1 (binario fijado):"
-    echo "     curl -fsSL https://github.com/google/osv-scanner/releases/download/v2.7.1/osv-scanner_linux_amd64 -o ~/.local/bin/osv-scanner"
+    echo "   Instala v2.8.0 (binario fijado):"
+    echo "     curl -fsSL https://github.com/google/osv-scanner/releases/download/v2.8.0/osv-scanner_linux_amd64 -o ~/.local/bin/osv-scanner"
     echo "     chmod +x ~/.local/bin/osv-scanner"
 fi
 
