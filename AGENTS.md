@@ -84,6 +84,7 @@ pnpm lint && pnpm type-check && pnpm test-headless && pnpm cypress:component && 
 
 ```bash
 pnpm security           # multi-tool audit script (pnpm audit, npm audit, outdated, optional snyk/osv)
+pnpm security:cve-lite  # CVE Lite CLI gate (prod) + baseline + overrides locales
 pnpm security:accepted  # revisa los advisories aceptados (sin parche) contra OSV
 pnpm security:audit     # pnpm audit
 pnpm security:outdated  # pnpm outdated
@@ -134,3 +135,10 @@ pnpm security:outdated  # pnpm outdated
 - Versiones en `.sca-tools.env`; imágenes base fijadas por digest y renovadas por Dependabot (`docker`).
 - Excepciones en `.grype.yaml`, siempre registradas en `docs/security/accepted-advisories.md`.
 - Detalle: `docs/security/sca-tooling.md`.
+
+## CVE Lite CLI (OWASP)
+
+- Versión fijada en `.security-tools.env` (`CVE_LITE_VERSION=1.50.0`); job `cve-lite` en `security.yml` con `OWASP/cve-lite-cli` fijada a SHA (`v1.50.0`), SARIF a Code Scanning y comentario delta en PR.
+- `pnpm security:cve-lite` ejecuta el gate local `--prod-only --fail-on high` sobre `.cve-lite/baseline.json` y escribe `reports/cve-lite/`.
+- Sólo se acepta un advisory **sin parche**, con `reason` + `expires` en `.cve-lite/baseline.json` y espejo en `docs/security/accepted-advisories.md`; `pnpm security:accepted` lo revisa.
+- Límites: los 42 overrides viven en `pnpm-workspace.yaml` y CVE Lite CLI 1.50.0 **no lee** ese bloque (auditoría manual documentada); hallazgos dev-only fuera del gate; higiene parcial en CI; sin modo `fix` en CI. Detalle en `docs/security/cve-lite-cli.md` y línea base en `docs/security/cve-lite-baseline.md`.

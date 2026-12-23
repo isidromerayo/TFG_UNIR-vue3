@@ -237,6 +237,25 @@ else
     echo -e "${YELLOW}⚠️  syft/grype no instalados. Ver https://oss.anchore.com/docs/installation/${NC}"
 fi
 
+# 9. CVE Lite CLI (gate de producción sobre baseline)
+print_section "9️⃣  CVE Lite CLI (dependencias JS/TS)"
+
+CVE_LITE_RC=0
+if [ -x ./scripts/security-cve-lite.sh ]; then
+    ./scripts/security-cve-lite.sh || CVE_LITE_RC=$?
+else
+    echo -e "${YELLOW}⚠️  scripts/security-cve-lite.sh no encontrado${NC}"
+    CVE_LITE_RC=4
+fi
+
+if [ "$CVE_LITE_RC" -eq 0 ]; then
+    echo -e "${GREEN}✅ CVE Lite CLI: gate superado${NC}"
+else
+    echo -e "${RED}❌ CVE Lite CLI: veredicto exit $CVE_LITE_RC${NC}"
+    TOTAL_VULNS=$((TOTAL_VULNS + 1))
+    TOOLS_FAILED=$((TOOLS_FAILED + 1))
+fi
+
 # Resumen final
 print_section "📊 Resumen Final"
 
@@ -261,6 +280,12 @@ if command -v syft &> /dev/null && command -v grype &> /dev/null; then
     echo "  • Syft + Grype: ✅"
 else
     echo "  • Syft + Grype: ⚠️  (not installed)"
+fi
+
+if [ "${CVE_LITE_RC:-0}" -eq 0 ]; then
+    echo "  • CVE Lite CLI: ✅"
+else
+    echo "  • CVE Lite CLI: ❌ (exit ${CVE_LITE_RC:-?})"
 fi
 
 if command -v trivy &> /dev/null; then
@@ -297,6 +322,7 @@ else
     [ -f snyk-report.json ] && echo "  • snyk-report.json"
     [ -f osv-report.json ] && echo "  • osv-report.json"
     [ -f trivy-report.json ] && echo "  • trivy-report.json"
+    [ -f reports/cve-lite/prod.json ] && echo "  • reports/cve-lite/prod.json"
     echo ""
     echo -e "${RED}╔══════════════════════════════════════════════════════╗${NC}"
     echo -e "${RED}║  ⚠️  Security audit failed - action required!       ║${NC}"
