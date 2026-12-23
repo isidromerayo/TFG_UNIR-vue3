@@ -92,12 +92,18 @@ pnpm security:outdated  # pnpm outdated
 
 ## Branch & PR workflow
 
-- Branch naming: `feat/<name>`, `fix/<name>`, `chore/<name>`, `security/<name>`.
+- Branch naming: `feat/<name>`, `fix/<name>`, `chore/<name>`, `docs/<name>`, `test/<name>`, `security/<name>`.
 - Always branch for features, fixes, refactors, and security changes.
 - Direct push to `main` is allowed only for trivial doc/config edits or automated Dependabot patch bumps.
 - A PR is required before merging any branch into `main`.
 - Pre-commit order must pass on the branch before opening a PR.
 - PR description must include summary of changes, affected areas, and testing steps performed.
+
+### Commits
+
+- Follow the `codely-git-conventional-commit` skill for every commit: `type[!](scope): summary` (types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `build`, `ci`, `chore`, `revert`, `test`). Summary and body in imperative present tense, lowercase first letter, no trailing period; the body explains the why, not the what.
+- Agent-authored commits must include the trailer `Co-Authored-By: <tool> - <model.name> <model.version> (<reasoning_effort>) <email>`, e.g. `Co-Authored-By: opencode - DeepSeek V4.1 Flash 1214 (medium) <noreply@opencode.ai>`.
+- Squash merges take the PR title/body as the commit message on `main`: repeat the same `Co-Authored-By` trailer at the end of the PR body so it survives the squash.
 
 ## Documentation policy
 
