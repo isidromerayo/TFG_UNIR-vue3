@@ -54,14 +54,14 @@ Aplicación web frontend desarrollada en Vue 3 con Vite para un sistema de gesti
 
 ## 🚀 Tecnologías
 
-- **Framework**: Vue 3.5.33
-- **Build Tool**: Vite 7.3.6
+- **Framework**: Vue 3.5.48
+- **Build Tool**: Vite 8.4.4
 - **Language**: TypeScript 5.9.3 (Strict Mode)
 - **Package Manager**: pnpm
-- **Router**: Vue Router 4.6.4
-- **State Management**: Pinia 4.0.3
-- **HTTP Client**: Axios 1.21.0 (instancia compartida en `src/utils/api.ts` — timeout, interceptors y retry para métodos idempotentes)
-- **UI/Alerts**: SweetAlert2 11.26.26
+- **Router**: Vue Router 5.7.6
+- **State Management**: Pinia 4.1.1
+- **HTTP Client**: Axios 1.22.0 (instancia compartida en `src/utils/api.ts` — timeout, interceptors y retry para métodos idempotentes)
+- **UI/Alerts**: SweetAlert2 11.26.28
 - **Testing**: Vitest + Testing Library, Cypress (E2E & Component Testing)
 
 ## 📦 Instalación
