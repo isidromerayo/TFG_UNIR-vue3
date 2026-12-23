@@ -337,9 +337,8 @@ jobs:
           echo "cve_lite_version=$(sed -n 's/^CVE_LITE_VERSION=//p' .security-tools.env | tail -1 | tr -d '[:space:]')" >> "$GITHUB_OUTPUT"
 
       # Gate duro: CRITICAL/HIGH de producción por encima de .cve-lite/baseline.json.
-      # Sin pnpm install: el CLI trabaja sobre pnpm-lock.yaml. La higiene de overrides
-      # queda parcial en CI (OA004/OA006/OA008/OA009 no evaluables sin node_modules, D7)
-      # y es informativa. continue-on-error permite publicar la evidencia aunque el gate falle.
+      # Sin pnpm install: el CLI trabaja sobre pnpm-lock.yaml. continue-on-error permite
+      # publicar la evidencia aunque el gate falle; la higiene va en un step aparte.
       - name: CVE Lite scan
         id: cve-lite
         continue-on-error: true
@@ -353,8 +352,29 @@ jobs:
           sarif: "true"
           output: ./reports/cve-lite
           delta: ${{ github.event_name == 'pull_request' && 'true' || 'false' }}
-          check-overrides: "true"
+          incomplete-policy: "warn"
+          exclude: |
+            coverage
+            reports
+            dist
+
+      # Higiene de overrides y mantenimiento: informativa y separada del gate.
+      # `--fail-on` del scan cuenta también los hallazgos de higiene; por eso se usa
+      # el modo dedicado `overrides: true` (ignora su exit 1 sin overrides-fail-on) y
+      # `check-maintenance` en una invocación sin fail-on. Sin node_modules (CI) la
+      # higiene es parcial (OA004/OA006/OA008/OA009 no evaluables, D7).
+      - name: CVE Lite hygiene audit (informativa)
+        id: cve-lite-hygiene
+        if: always()
+        continue-on-error: true
+        uses: OWASP/cve-lite-cli@8081f6f9e2c11e8723e5838ed7b9feb177c78321 # v1.50.0
+        with:
+          version: ${{ steps.tools.outputs.cve_lite_version }}
+          node-version: "24.24.0"
+          path: "."
+          prod-only: "true"
           check-maintenance: "true"
+          overrides: "true"
           incomplete-policy: "warn"
           exclude: |
             coverage
