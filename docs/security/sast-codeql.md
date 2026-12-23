@@ -35,8 +35,13 @@ gh api repos/isidromerayo/TFG_UNIR-vue3/code-scanning/analyses?per_page=20
 | CodeQL `/language:javascript-typescript` | 0 | 87 | 0 |
 | CodeQL `/language:actions` | 0 | 17 | 0 |
 
-`Analyze (actions)` sin hallazgos: no hay correcciones ni dismissals nuevos por este cambio.
-Alertas abiertas de cualquier herramienta en *Code scanning*: 0.
+`Analyze (actions)` no reportó hallazgos en el análisis del PR. El primer análisis de `main` tras el
+merge (2026-12-23) detectó 7 alertas `actions/missing-workflow-permissions` (medium) en
+`node.js.yml` y `tests.yml`; se corrigieron añadiendo `permissions: contents: read` a nivel de
+workflow en ambos (`coverage-report` conserva `pull-requests: write`) y `contents: read` +
+`pull-requests: read` en el job `sonarqube`.
+
+Alertas abiertas tras la corrección: 0.
 
 ### Alertas CodeQL históricas (cerradas, anteriores a este cambio)
 
