@@ -3,32 +3,45 @@ import { mount } from '@vue/test-utils'
 import { createTestingPinia } from '@pinia/testing'
 import { useAppStore } from '@/stores/app'
 import CarritoComponent from '@/components/CarritoComponent.vue'
-import { getToken, getUser } from '@/services/session'
+import { getToken, getUserId } from '@/services/session'
 import { API_URL } from '@/utils/constants'
 import axios from 'axios'
 import Swal from 'sweetalert2'
 import { setActivePinia } from 'pinia'
 
-// Mock de vue-router
 const mockPush = vi.fn()
 vi.mock('vue-router', () => ({
-  useRouter: () => ({
-    push: mockPush
-  })
+  useRouter: () => ({ push: mockPush })
 }))
 
-// Mock de sweetalert2
 vi.mock('sweetalert2', () => ({
-  default: {
-    fire: vi.fn()
-  }
+  default: { fire: vi.fn() }
 }))
 
-// Mock de session
 vi.mock('@/services/session', () => ({
   getToken: vi.fn(),
-  getUser: vi.fn()
+  getUserId: vi.fn()
 }))
+
+const item = (id: number) => ({
+  curso: { id, titulo: `Curso ${id}` },
+  precio: 100 * id
+})
+
+const confirmar = (isConfirmed = true) =>
+  vi.mocked(Swal.fire).mockResolvedValue({ isConfirmed } as any)
+
+const montarCarrito = (carrito = [item(1), item(2)], totalCarrito = 300) => {
+  const pinia = createTestingPinia({
+    initialState: { app: { carrito, totalCarrito } },
+    stubActions: false,
+  })
+  setActivePinia(pinia)
+  return {
+    pinia,
+    wrapper: mount(CarritoComponent, { global: { plugins: [pinia] } })
+  }
+}
 
 describe('CarritoComponent', () => {
   let wrapper: any
@@ -37,29 +50,10 @@ describe('CarritoComponent', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     vi.mocked(getToken).mockReturnValue('fake-token')
-    vi.mocked(getUser).mockReturnValue(JSON.stringify({ id: 5 }))
-    vi.mocked(Swal.fire).mockResolvedValue({ isConfirmed: true, isDenied: false, isDismissed: false } as any)
-
-    const pinia = createTestingPinia({
-      initialState: {
-        app: {
-          carrito: [
-            { curso: { id: 1, titulo: 'Curso 1' }, precio: 100 },
-            { curso: { id: 2, titulo: 'Curso 2' }, precio: 200 }
-          ],
-          totalCarrito: 300
-        }
-      },
-      stubActions: false,
-    })
-    setActivePinia(pinia)
-
-    wrapper = mount(CarritoComponent, {
-      global: {
-        plugins: [pinia],
-      }
-    })
-
+    vi.mocked(getUserId).mockReturnValue(5)
+    confirmar()
+    const montado = montarCarrito()
+    wrapper = montado.wrapper
     store = useAppStore()
   })
 
@@ -77,10 +71,7 @@ describe('CarritoComponent', () => {
   })
 
   it('envía una sola URI por curso aunque esté repetido en el carrito', async () => {
-    store.carrito = [
-      { curso: { id: 1, titulo: 'Curso 1' }, precio: 100 },
-      { curso: { id: 1, titulo: 'Curso 1' }, precio: 100 }
-    ]
+    store.carrito = [item(1), item(1)]
 
     await wrapper.vm.comprar()
 
@@ -92,7 +83,7 @@ describe('CarritoComponent', () => {
   })
 
   it('no compra si el usuario cancela la confirmación', async () => {
-    vi.mocked(Swal.fire).mockResolvedValue({ isConfirmed: false } as any)
+    confirmar(false)
 
     await wrapper.vm.comprar()
 
@@ -112,7 +103,7 @@ describe('CarritoComponent', () => {
   })
 
   it('no compra si no se puede identificar el usuario', async () => {
-    vi.mocked(getUser).mockReturnValue('')
+    vi.mocked(getUserId).mockReturnValue(null)
 
     await wrapper.vm.comprar()
 
@@ -152,52 +143,39 @@ describe('CarritoComponent', () => {
     await primera
   })
 
-  it('ignora el rechazo del diálogo de confirmación sin comprar', async () => {
-    vi.mocked(Swal.fire).mockRejectedValue(new Error('dialog closed'))
+  it('gestiona el rechazo del diálogo de confirmación sin comprar', async () => {
+    vi.mocked(Swal.fire)
+      .mockRejectedValueOnce(new Error('dialog closed'))
+      .mockResolvedValueOnce({} as any)
 
     await wrapper.vm.comprar()
 
     expect(axios.post).not.toHaveBeenCalled()
+    expect(Swal.fire).toHaveBeenLastCalledWith('Compra', 'No se ha podido procesar la compra', 'error')
   })
 
   it('muestra mensaje cuando el carrito está vacío', () => {
-    const pinia = createTestingPinia({
-      initialState: {
-        app: {
-          carrito: [],
-          totalCarrito: 0
-        }
-      }
-    })
-    setActivePinia(pinia)
-
-    wrapper = mount(CarritoComponent, {
-      global: {
-        plugins: [pinia],
-      }
-    })
+    wrapper = montarCarrito([], 0).wrapper
 
     expect(wrapper.text()).toContain('No hay productos en el carrito')
   })
 
   it('no muta el store hasta confirmar la baja (F2.12)', async () => {
-    vi.mocked(Swal.fire).mockResolvedValue({ isConfirmed: true } as any)
-    const item = { curso: { id: 1, titulo: 'Curso 1' }, precio: 100 }
+    const producto = item(1)
 
-    const promesa = wrapper.vm.borrarProducto(item)
+    const promesa = wrapper.vm.borrarProducto(producto)
 
     // Antes de resolver la confirmación, el store no cambia
     expect(store.removeCursoCarrito).not.toHaveBeenCalled()
 
     await promesa
-    expect(store.removeCursoCarrito).toHaveBeenCalledWith(item)
+    expect(store.removeCursoCarrito).toHaveBeenCalledWith(producto)
   })
 
   it('cancelar la confirmación deja el producto en el carrito (F2.12)', async () => {
-    vi.mocked(Swal.fire).mockResolvedValue({ isConfirmed: false } as any)
-    const item = { curso: { id: 1, titulo: 'Curso 1' }, precio: 100 }
+    confirmar(false)
 
-    await wrapper.vm.borrarProducto(item)
+    await wrapper.vm.borrarProducto(item(1))
 
     expect(store.removeCursoCarrito).not.toHaveBeenCalled()
   })

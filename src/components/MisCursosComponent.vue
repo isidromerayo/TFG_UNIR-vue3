@@ -27,7 +27,7 @@ import { defineComponent, ref, onMounted } from 'vue'
 import { RouterLink } from 'vue-router'
 
 import api from '../utils/api'
-import { getToken, getUser } from '../services/session'
+import { getToken, getUserId } from '../services/session'
 import type { Curso } from '../types/models'
 
 // Nota de diseño: el interceptor de @/utils/api añade ya Authorization:
@@ -42,26 +42,16 @@ export default defineComponent({
         const errorCursos = ref(false)
         const tieneSesion = ref(!!getToken())
 
-        const parseUsuario = () => {
-            const raw = getUser()
-            if (!raw) return null
-            try {
-                return JSON.parse(raw) as { id?: number }
-            } catch {
-                return null
-            }
-        }
-
         const cargarCursos = () => {
             if (!tieneSesion.value) return
-            const usuario = parseUsuario()
-            if (!usuario?.id) {
+            const usuarioId = getUserId()
+            if (!usuarioId) {
                 cursosCargados.value = true
                 return
             }
             cursosCargados.value = false
             errorCursos.value = false
-            api.get(`usuarios/${usuario.id}/cursos`).then(response => {
+            api.get(`usuarios/${usuarioId}/cursos`).then(response => {
                 cursos.value = response.data
             }).catch(error => {
                 console.log(error)

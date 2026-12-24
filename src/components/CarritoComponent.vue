@@ -28,11 +28,10 @@
 import { defineComponent, computed, ref } from 'vue';
 import { useAppStore } from '../stores/app';
 import Swal from 'sweetalert2';
-import { getToken, getUser } from '../services/session'
+import { getToken, getUserId } from '../services/session'
+import { registrarCompra } from '../services/compra'
 import { useRouter } from 'vue-router';
 import { formatoMonedaTexto } from '../utils/format'
-import api from '../utils/api';
-import { API_URL } from '../utils/constants';
 
 
 export default defineComponent({
@@ -47,52 +46,28 @@ export default defineComponent({
     const router = useRouter();
     const enviando = ref(false);
 
-    const parseUsuario = (): { id?: number } | null => {
-      const raw = getUser();
-      if (!raw) return null;
-      try {
-        return JSON.parse(raw) as { id?: number };
-      } catch {
-        return null;
-      }
-    };
-
     const comprar = async () => {
       if (enviando.value) return;
 
       // La comprobación de sesión es solo para la UX de redirección; la
       // petición de compra lleva Authorization vía interceptor de @/utils/api.
-      const usuarioId = parseUsuario()?.id;
+      const usuarioId = getUserId();
       if (!getToken() || !usuarioId) {
         void Swal.fire({ title: 'Debe tener iniciada sesión para comprar' })
         void router.push("/acceso");
         return;
       }
 
-      // Un mismo curso repetido en el carrito solo se envía una vez.
-      const ids = store.carrito
-        .map((item) => item.curso.id)
-        .filter((id, index, all) => all.indexOf(id) === index);
-      const uriList = ids.map((id) => `${API_URL}cursos/${id}`).join('\n');
-
-      let confirmacion;
+      enviando.value = true;
       try {
-        confirmacion = await Swal.fire({
+        const confirmacion = await Swal.fire({
           title: '¿Estás seguro de realizar la compra?',
           text: "No se puede deshacer",
           showCancelButton: true
         });
-      } catch (error) {
-        console.error('Error en compra:', error);
-        return;
-      }
-      if (!confirmacion.isConfirmed) return;
+        if (!confirmacion.isConfirmed) return;
 
-      enviando.value = true;
-      try {
-        await api.post(`usuarios/${usuarioId}/misCursosComprados`, uriList, {
-          headers: { 'Content-Type': 'text/uri-list' }
-        });
+        await registrarCompra(usuarioId, store.carrito);
         store.cleanCarrito();
         await router.push("/mis-cursos");
         await Swal.fire('Compra', 'Procesada la compra correctamente');

@@ -15,12 +15,24 @@ export function removeToken():void {
 export function setUser(user: string):void {
     localStorage.setItem(USER, user)
 }
-export  function getUser():string {
+export function getUser():string {
     const usrTmp = localStorage.getItem(USER);
     if ( usrTmp === undefined || usrTmp === null) {
         return '';
     }
     return usrTmp;
+}
+
+/** Devuelve el id numérico del usuario persistido, o null si falta/corrupto. */
+export function getUserId(): number | null {
+    const raw = getUser();
+    if (!raw) return null;
+    try {
+        const parsed = JSON.parse(raw) as { id?: unknown };
+        return typeof parsed.id === 'number' ? parsed.id : null;
+    } catch {
+        return null;
+    }
 }
 export function removeUser():void {
     localStorage.removeItem(USER);
