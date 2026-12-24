@@ -15,7 +15,7 @@
         </ul>
         <div class="total-carrito">Total: <span class="destacar-info">{{ formatoMonedaTexto(totalCompra) }}</span></div>
         <div class="boton-comprar">
-          <button class="btn btn-primary" @click="comprar">Finalizar compra</button>
+          <button class="btn btn-primary" @click="comprar" :disabled="enviando">Finalizar compra</button>
 
         </div>
       </div>
@@ -25,12 +25,14 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, computed } from 'vue';
+import { defineComponent, computed, ref } from 'vue';
 import { useAppStore } from '../stores/app';
 import Swal from 'sweetalert2';
-import { getToken } from '../services/session'
+import { getToken, getUser } from '../services/session'
 import { useRouter } from 'vue-router';
 import { formatoMonedaTexto } from '../utils/format'
+import api from '../utils/api';
+import { API_URL } from '../utils/constants';
 
 
 export default defineComponent({
@@ -43,31 +45,62 @@ export default defineComponent({
     const totalCompra = computed(() => store.totalCarrito)
 
     const router = useRouter();
+    const enviando = ref(false);
 
-    const comprar = () => {
-
-      // La comprobación de sesión es solo para la UX de redirección; cuando la
-      // compra llame a /api/usuarios/… no hará falta adjuntar el token a
-      // mano: el interceptor de @/utils/api añade Authorization automáticamente.
-      if (!getToken()) {
-        Swal.fire({ title: 'Debe tener iniciada sesión para comprar' })
-        void router.push("/acceso");
+    const parseUsuario = (): { id?: number } | null => {
+      const raw = getUser();
+      if (!raw) return null;
+      try {
+        return JSON.parse(raw) as { id?: number };
+      } catch {
+        return null;
       }
-      else {
-        Swal.fire({
+    };
+
+    const comprar = async () => {
+      if (enviando.value) return;
+
+      // La comprobación de sesión es solo para la UX de redirección; la
+      // petición de compra lleva Authorization vía interceptor de @/utils/api.
+      const usuarioId = parseUsuario()?.id;
+      if (!getToken() || !usuarioId) {
+        void Swal.fire({ title: 'Debe tener iniciada sesión para comprar' })
+        void router.push("/acceso");
+        return;
+      }
+
+      // Un mismo curso repetido en el carrito solo se envía una vez.
+      const ids = store.carrito
+        .map((item) => item.curso.id)
+        .filter((id, index, all) => all.indexOf(id) === index);
+      const uriList = ids.map((id) => `${API_URL}cursos/${id}`).join('\n');
+
+      let confirmacion;
+      try {
+        confirmacion = await Swal.fire({
           title: '¿Estás seguro de realizar la compra?',
           text: "No se puede deshacer",
           showCancelButton: true
-        }).then((result) => {
-          if (result.isConfirmed) {
-            console.log("inicio de transacción de compra")
-            store.cleanCarrito()
-            void router.push("/mis-cursos");
-            Swal.fire('Compra','Procesada la compra correctamente');
-          }
-        }).catch((error) => {
-          console.log(error)
         });
+      } catch (error) {
+        console.error('Error en compra:', error);
+        return;
+      }
+      if (!confirmacion.isConfirmed) return;
+
+      enviando.value = true;
+      try {
+        await api.post(`usuarios/${usuarioId}/misCursosComprados`, uriList, {
+          headers: { 'Content-Type': 'text/uri-list' }
+        });
+        store.cleanCarrito();
+        await router.push("/mis-cursos");
+        await Swal.fire('Compra', 'Procesada la compra correctamente');
+      } catch (error) {
+        console.error('Error en compra:', error);
+        await Swal.fire('Compra', 'No se ha podido procesar la compra', 'error');
+      } finally {
+        enviando.value = false;
       }
     }
     // F2.12 (M8): la baja del carrito se confirma antes de mutar el store.
@@ -91,6 +124,7 @@ export default defineComponent({
       comprar,
       borrarProducto,
       totalCompra,
+      enviando,
       formatoMonedaTexto
     }
   }

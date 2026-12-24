@@ -3,7 +3,9 @@ import { mount } from '@vue/test-utils'
 import { createTestingPinia } from '@pinia/testing'
 import { useAppStore } from '@/stores/app'
 import CarritoComponent from '@/components/CarritoComponent.vue'
-import { getToken } from '@/services/session'
+import { getToken, getUser } from '@/services/session'
+import { API_URL } from '@/utils/constants'
+import axios from 'axios'
 import Swal from 'sweetalert2'
 import { setActivePinia } from 'pinia'
 
@@ -24,7 +26,8 @@ vi.mock('sweetalert2', () => ({
 
 // Mock de session
 vi.mock('@/services/session', () => ({
-  getToken: vi.fn()
+  getToken: vi.fn(),
+  getUser: vi.fn()
 }))
 
 describe('CarritoComponent', () => {
@@ -33,6 +36,9 @@ describe('CarritoComponent', () => {
 
   beforeEach(() => {
     vi.clearAllMocks()
+    vi.mocked(getToken).mockReturnValue('fake-token')
+    vi.mocked(getUser).mockReturnValue(JSON.stringify({ id: 5 }))
+    vi.mocked(Swal.fire).mockResolvedValue({ isConfirmed: true, isDenied: false, isDismissed: false } as any)
 
     const pinia = createTestingPinia({
       initialState: {
@@ -57,15 +63,42 @@ describe('CarritoComponent', () => {
     store = useAppStore()
   })
 
-  it('muestra alerta de éxito al realizar la compra correctamente', async () => {
-    vi.mocked(getToken).mockReturnValue('fake-token')
-    vi.mocked(Swal.fire).mockResolvedValue({ isConfirmed: true, isDenied: false, isDismissed: false } as any)
-
+  it('registra la compra en el backend, limpia el carrito y navega', async () => {
     await wrapper.vm.comprar()
 
+    expect(axios.post).toHaveBeenCalledWith(
+      'usuarios/5/misCursosComprados',
+      `${API_URL}cursos/1\n${API_URL}cursos/2`,
+      { headers: { 'Content-Type': 'text/uri-list' } }
+    )
     expect(store.cleanCarrito).toHaveBeenCalled()
     expect(mockPush).toHaveBeenCalledWith('/mis-cursos')
     expect(Swal.fire).toHaveBeenCalledWith('Compra', 'Procesada la compra correctamente')
+  })
+
+  it('envía una sola URI por curso aunque esté repetido en el carrito', async () => {
+    store.carrito = [
+      { curso: { id: 1, titulo: 'Curso 1' }, precio: 100 },
+      { curso: { id: 1, titulo: 'Curso 1' }, precio: 100 }
+    ]
+
+    await wrapper.vm.comprar()
+
+    expect(axios.post).toHaveBeenCalledWith(
+      'usuarios/5/misCursosComprados',
+      `${API_URL}cursos/1`,
+      { headers: { 'Content-Type': 'text/uri-list' } }
+    )
+  })
+
+  it('no compra si el usuario cancela la confirmación', async () => {
+    vi.mocked(Swal.fire).mockResolvedValue({ isConfirmed: false } as any)
+
+    await wrapper.vm.comprar()
+
+    expect(axios.post).not.toHaveBeenCalled()
+    expect(store.cleanCarrito).not.toHaveBeenCalled()
+    expect(mockPush).not.toHaveBeenCalled()
   })
 
   it('redirige a acceso cuando no hay token', async () => {
@@ -75,6 +108,56 @@ describe('CarritoComponent', () => {
 
     expect(Swal.fire).toHaveBeenCalledWith({ title: 'Debe tener iniciada sesión para comprar' })
     expect(mockPush).toHaveBeenCalledWith('/acceso')
+    expect(axios.post).not.toHaveBeenCalled()
+  })
+
+  it('no compra si no se puede identificar el usuario', async () => {
+    vi.mocked(getUser).mockReturnValue('')
+
+    await wrapper.vm.comprar()
+
+    expect(Swal.fire).toHaveBeenCalledWith({ title: 'Debe tener iniciada sesión para comprar' })
+    expect(mockPush).toHaveBeenCalledWith('/acceso')
+    expect(axios.post).not.toHaveBeenCalled()
+  })
+
+  it('si falla el backend conserva el carrito, no navega y avisa', async () => {
+    vi.mocked(axios.post).mockRejectedValue(new Error('500'))
+
+    await wrapper.vm.comprar()
+
+    expect(store.cleanCarrito).not.toHaveBeenCalled()
+    expect(mockPush).not.toHaveBeenCalled()
+    expect(Swal.fire).toHaveBeenLastCalledWith('Compra', 'No se ha podido procesar la compra', 'error')
+    expect(wrapper.vm.enviando).toBe(false)
+  })
+
+  it('bloquea un segundo envío mientras la compra está en curso', async () => {
+    let resolver: (value: unknown) => void = () => undefined
+    const pendiente = new Promise((resolve) => {
+      resolver = resolve
+    })
+    vi.mocked(axios.post).mockReturnValue(pendiente as any)
+
+    const primera = wrapper.vm.comprar()
+    await vi.waitFor(() => {
+      expect(axios.post).toHaveBeenCalledTimes(1)
+    })
+    await wrapper.vm.comprar()
+
+    expect(axios.post).toHaveBeenCalledTimes(1)
+    expect(wrapper.find('button.btn-primary').attributes('disabled')).toBeDefined()
+
+    resolver({ data: {} })
+    await primera
+  })
+
+  it('ignora el rechazo del diálogo de confirmación sin comprar', async () => {
+    vi.mocked(Swal.fire).mockRejectedValue(new Error('dialog closed'))
+
+    await wrapper.vm.comprar()
+
+    expect(axios.post).not.toHaveBeenCalled()
   })
 
   it('muestra mensaje cuando el carrito está vacío', () => {
