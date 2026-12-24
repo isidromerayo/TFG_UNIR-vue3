@@ -15,7 +15,7 @@
         </ul>
         <div class="total-carrito">Total: <span class="destacar-info">{{ formatoMonedaTexto(totalCompra) }}</span></div>
         <div class="boton-comprar">
-          <button class="btn btn-primary" @click="comprar">Finalizar compra</button>
+          <button class="btn btn-primary" @click="comprar" :disabled="enviando">Finalizar compra</button>
 
         </div>
       </div>
@@ -25,10 +25,11 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, computed } from 'vue';
+import { defineComponent, computed, ref } from 'vue';
 import { useAppStore } from '../stores/app';
 import Swal from 'sweetalert2';
-import { getToken } from '../services/session'
+import { getToken, getUserId } from '../services/session'
+import { registrarCompra } from '../services/compra'
 import { useRouter } from 'vue-router';
 import { formatoMonedaTexto } from '../utils/format'
 
@@ -43,31 +44,38 @@ export default defineComponent({
     const totalCompra = computed(() => store.totalCarrito)
 
     const router = useRouter();
+    const enviando = ref(false);
 
-    const comprar = () => {
+    const comprar = async () => {
+      if (enviando.value) return;
 
-      // La comprobación de sesión es solo para la UX de redirección; cuando la
-      // compra llame a /api/usuarios/… no hará falta adjuntar el token a
-      // mano: el interceptor de @/utils/api añade Authorization automáticamente.
-      if (!getToken()) {
-        Swal.fire({ title: 'Debe tener iniciada sesión para comprar' })
+      // La comprobación de sesión es solo para la UX de redirección; la
+      // petición de compra lleva Authorization vía interceptor de @/utils/api.
+      const usuarioId = getUserId();
+      if (!getToken() || !usuarioId) {
+        void Swal.fire({ title: 'Debe tener iniciada sesión para comprar' })
         void router.push("/acceso");
+        return;
       }
-      else {
-        Swal.fire({
+
+      enviando.value = true;
+      try {
+        const confirmacion = await Swal.fire({
           title: '¿Estás seguro de realizar la compra?',
           text: "No se puede deshacer",
           showCancelButton: true
-        }).then((result) => {
-          if (result.isConfirmed) {
-            console.log("inicio de transacción de compra")
-            store.cleanCarrito()
-            void router.push("/mis-cursos");
-            Swal.fire('Compra','Procesada la compra correctamente');
-          }
-        }).catch((error) => {
-          console.log(error)
         });
+        if (!confirmacion.isConfirmed) return;
+
+        await registrarCompra(usuarioId, store.carrito);
+        store.cleanCarrito();
+        await router.push("/mis-cursos");
+        await Swal.fire('Compra', 'Procesada la compra correctamente');
+      } catch (error) {
+        console.error('Error en compra:', error);
+        await Swal.fire('Compra', 'No se ha podido procesar la compra', 'error');
+      } finally {
+        enviando.value = false;
       }
     }
     // F2.12 (M8): la baja del carrito se confirma antes de mutar el store.
@@ -91,6 +99,7 @@ export default defineComponent({
       comprar,
       borrarProducto,
       totalCompra,
+      enviando,
       formatoMonedaTexto
     }
   }
