@@ -349,7 +349,7 @@ Análisis estático de seguridad en push a `main` y PRs:
 
 Auditoría de seguridad multi-herramienta:
 - Ejecución diaria automática (2 AM UTC), push a `main` y PRs a `main`
-- Herramientas: pnpm audit, npm audit, outdated check, Snyk (opcional vía `SNYK_TOKEN`), OSV Scanner (`google/osv-scanner-action/osv-scanner-action@<sha>`, serie v2.5.0)
+- Herramientas: pnpm audit, npm audit, outdated check, Snyk (opcional vía `SNYK_TOKEN`), OSV Scanner (`google/osv-scanner-action/osv-scanner-action@<sha>`, versión v2.8.1)
 - Sube reportes como artifacts y crea issues/comentarios automáticos en caso de vulnerabilidades (permisos `issues: write` y `pull-requests: write`)
 - Pasos con secretos (`SNYK_TOKEN`) protegidos con `if: env.X != ''` (los secretos no son válidos en condiciones `if:`)
 
