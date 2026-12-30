@@ -345,6 +345,10 @@ Se ejecuta automáticamente en:
 Análisis estático de seguridad en push a `main` y PRs:
 - `github/codeql-action/init@<sha>` + `analyze@<sha>` con el análisis `javascript-typescript` y SARIF subido al tab **Security → Code Scanning**.
 
+#### Notify Monorepo (notify-monorepo.yml)
+
+Envía un evento `repository_dispatch` (`submodule-updated`) al monorepo en cada push a `main` para actualizar su puntero de submódulo. Requiere el secreto `MONOREPO_DISPATCH_TOKEN` con permiso de escritura sobre `isidromerayo/TFG_UNIR-monorepo`.
+
 #### Security Workflow (security.yml)
 
 Auditoría de seguridad multi-herramienta:

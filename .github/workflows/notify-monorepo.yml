@@ -1,0 +1,56 @@
+# Notifica al monorepo (evento repository_dispatch: submodule-updated)
+# tras cada push a main, para que actualice el puntero de este submódulo.
+#
+# Hardening (Aikido "Template Injection in GitHub Workflows", 04-12-2026):
+# los contextos de GitHub interpolables por el usuario (head_commit.message,
+# pusher.name, etc.) NO se interpolan directamente en `run:` ni en el JSON del
+# payload: se pasan por `env:` y se serializan con `jq -n --arg`, que escapa el
+# contenido y garantiza un client-payload JSON válido.
+
+name: Notify Monorepo on Main Update
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:  # Permite ejecución manual
+
+permissions: {}  # no usa GITHUB_TOKEN: el dispatch usa MONOREPO_DISPATCH_TOKEN
+
+jobs:
+  notify-monorepo:
+    name: Notify Monorepo to Update Submodules
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Build client payload
+      id: payload
+      env:
+        GH_REF: ${{ github.ref }}
+        GH_SHA: ${{ github.sha }}
+        GH_MESSAGE: ${{ github.event.head_commit.message }}
+        GH_PUSHER: ${{ github.event.pusher.name }}
+        GH_TIMESTAMP: ${{ github.event.head_commit.timestamp }}
+      run: |
+        # workflow_dispatch no trae head_commit/pusher: cadenas vacias.
+        jq -n -c \
+          --arg repository "TFG_UNIR-vue3" \
+          --arg ref "$GH_REF" \
+          --arg sha "$GH_SHA" \
+          --arg commit_message "$GH_MESSAGE" \
+          --arg pusher "$GH_PUSHER" \
+          --arg timestamp "$GH_TIMESTAMP" \
+          '{repository: $repository, ref: $ref, sha: $sha, commit_message: $commit_message, pusher: $pusher, timestamp: $timestamp}' \
+          > "$RUNNER_TEMP/client-payload.json"
+        {
+          echo 'payload<<PAYLOAD_EOF'
+          cat "$RUNNER_TEMP/client-payload.json"
+          echo 'PAYLOAD_EOF'
+        } >> "$GITHUB_OUTPUT"
+
+    - name: Notify monorepo repository
+      uses: peter-evans/repository-dispatch@3f40440ec41d4ddbb8d5547227de8c83cd0ca85d  # v4.0.2
+      with:
+        token: ${{ secrets.MONOREPO_DISPATCH_TOKEN }}
+        repository: isidromerayo/TFG_UNIR-monorepo
+        event-type: submodule-updated
+        client-payload: ${{ steps.payload.outputs.payload }}
