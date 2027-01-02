@@ -63,6 +63,12 @@ updates:
     ignore:
       - dependency-name: "cypress"
         update-types: ["version-update:semver-major"]
+      # Gestionados por overrides del workspace (fix(deps) overrides-seguridad): no abrir PRs que los re-bajen
+      - dependency-name: "glob"
+      - dependency-name: "minimatch"
+      - dependency-name: "css-what"
+      - dependency-name: "postcss-selector-parser"
+      - dependency-name: "semver"
 
   # Mantener actualizadas las acciones usadas por los workflows
   - package-ecosystem: "github-actions"
