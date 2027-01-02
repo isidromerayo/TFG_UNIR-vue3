@@ -342,7 +342,7 @@ jobs:
       - name: CVE Lite scan
         id: cve-lite
         continue-on-error: true
-        uses: OWASP/cve-lite-cli@8081f6f9e2c11e8723e5838ed7b9feb177c78321 # v1.50.0
+        uses: OWASP/cve-lite-cli@d18101154f24c587e9742636d84cc47cf44af1e0 # v1.51.1
         with:
           version: ${{ steps.tools.outputs.cve_lite_version }}
           node-version: "24.24.0"
@@ -367,7 +367,7 @@ jobs:
         id: cve-lite-hygiene
         if: always()
         continue-on-error: true
-        uses: OWASP/cve-lite-cli@8081f6f9e2c11e8723e5838ed7b9feb177c78321 # v1.50.0
+        uses: OWASP/cve-lite-cli@d18101154f24c587e9742636d84cc47cf44af1e0 # v1.51.1
         with:
           version: ${{ steps.tools.outputs.cve_lite_version }}
           node-version: "24.24.0"
